@@ -9,6 +9,7 @@ import {
 import { AdminProvider, useAdmin } from "./admin-context";
 import { LoginForm } from "./login-form";
 import { Button } from "./ui";
+import { asset } from "@/lib/format";
 
 export const ADMIN_NAV = [
   { href: "/admin", label: "Inicio", Icon: LayoutDashboard },
@@ -81,7 +82,7 @@ function Gate({ children }: { children: React.ReactNode }) {
 
       {/* Lateral escritorio */}
       <aside className="fixed inset-y-0 left-0 hidden w-72 flex-col border-r border-stone-200 bg-white p-5 lg:flex">
-        <div className="mb-6 rounded-2xl bg-[#120a06] p-4"><Image src="/brand/logo.webp" alt="Mi Choza" width={694} height={183} className="h-auto w-full" /></div>
+        <div className="mb-6 rounded-2xl bg-[#120a06] p-4"><Image src={asset("/brand/logo.webp")} alt="Mi Choza" width={694} height={183} className="h-auto w-full" /></div>
         {nav}
         <p className="mt-4 truncate text-xs text-stone-400">{session.user.email}</p>
       </aside>
@@ -92,7 +93,7 @@ function Gate({ children }: { children: React.ReactNode }) {
           <div className="absolute inset-0 bg-stone-950/40" onClick={() => setOpen(false)} />
           <aside className="absolute inset-y-0 left-0 flex w-[82vw] max-w-xs flex-col bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl">
             <div className="mb-6 flex items-center gap-3">
-              <div className="flex-1 rounded-2xl bg-[#120a06] p-3"><Image src="/brand/logo.webp" alt="Mi Choza" width={694} height={183} className="h-auto w-full" /></div>
+              <div className="flex-1 rounded-2xl bg-[#120a06] p-3"><Image src={asset("/brand/logo.webp")} alt="Mi Choza" width={694} height={183} className="h-auto w-full" /></div>
               <button type="button" onClick={() => setOpen(false)} className="grid size-10 place-items-center rounded-xl hover:bg-stone-100" aria-label="Cerrar menú"><X className="size-5" /></button>
             </div>
             {nav}

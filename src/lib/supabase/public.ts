@@ -1,10 +1,13 @@
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-/** Cliente sin sesión para lecturas públicas en el servidor (cacheables). */
-export function publicClient() {
-  return createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
-    { auth: { persistSession: false, autoRefreshToken: false } },
-  );
+let browserSingleton: SupabaseClient | null = null;
+
+/** Cliente sin sesión para lecturas públicas (al compilar y en el navegador). */
+export function publicClient(): SupabaseClient {
+  if (typeof window !== "undefined" && browserSingleton) return browserSingleton;
+  const c = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+  });
+  if (typeof window !== "undefined") browserSingleton = c;
+  return c;
 }

@@ -1,7 +1,9 @@
-import { redirect } from "next/navigation";
 import { getMenus } from "@/lib/data";
+import { RedirectTo } from "@/components/site/redirect-to";
+
+export const metadata = { robots: { index: false } };
 
 export default async function MenuIndex() {
   const menus = await getMenus();
-  redirect(`/menu/${menus[0]?.slug ?? "mi-choza"}`);
+  return <RedirectTo href={`/menu/${menus[0]?.slug ?? "mi-choza"}`} />;
 }

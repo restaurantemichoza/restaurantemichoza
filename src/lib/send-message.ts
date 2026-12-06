@@ -1,8 +1,4 @@
-"use server";
-import { updateTag } from "next/cache";
-import { createClient } from "@supabase/supabase-js";
-import { publicClient } from "@/lib/supabase/public";
-import { CONTENT_TAG } from "@/lib/data";
+import { publicClient } from "./supabase/public";
 
 export type FormState = { ok: boolean; message: string } | null;
 
@@ -11,7 +7,10 @@ const clean = (v: FormDataEntryValue | null, max: number) => {
   return s ? s.slice(0, max) : null;
 };
 
-/** Guarda un mensaje del formulario público (contacto, reserva o cotización de evento). */
+/**
+ * Guarda un mensaje del formulario público (contacto, reserva o cotización de evento)
+ * directamente en Supabase. La base de datos solo permite insertar mensajes nuevos (RLS).
+ */
 export async function sendMessage(_prev: FormState, form: FormData): Promise<FormState> {
   // Campo trampa para bots: los humanos no lo ven
   if (clean(form.get("website"), 200)) return { ok: true, message: "¡Gracias! Le contactaremos pronto." };
@@ -37,20 +36,4 @@ export async function sendMessage(_prev: FormState, form: FormData): Promise<For
     return { ok: false, message: "No pudimos enviar su mensaje. Intente de nuevo o escríbanos por WhatsApp." };
   }
   return { ok: true, message: "¡Mensaje enviado! Le responderemos lo antes posible." };
-}
-
-/**
- * Llamado desde el panel después de guardar cambios: refresca el sitio público al instante.
- * Verifica que quien lo llama sea administrador.
- */
-export async function refreshSite(accessToken: string): Promise<{ ok: boolean }> {
-  if (!accessToken) return { ok: false };
-  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, {
-    auth: { persistSession: false, autoRefreshToken: false },
-    global: { headers: { Authorization: `Bearer ${accessToken}` } },
-  });
-  const { data, error } = await sb.rpc("is_admin");
-  if (error || data !== true) return { ok: false };
-  updateTag(CONTENT_TAG);
-  return { ok: true };
 }

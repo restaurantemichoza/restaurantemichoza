@@ -1,0 +1,63 @@
+# Publica el sitio en GitHub Pages.
+# Se ejecuta al subir cambios, todos los días (para refrescar el HTML que lee Google)
+# y manualmente desde la pestaña Actions → "Publicar sitio" → Run workflow.
+name: Publicar sitio
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 9 * * *" # todos los días, 3:17 a. m. hora de Nicaragua
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - run: npm ci
+
+      - name: Compilar
+        run: npx next build
+        env:
+          # Datos públicos de Supabase (no son secretos: la seguridad la da RLS)
+          NEXT_PUBLIC_SUPABASE_URL: https://titkgoqfebhmuydyltsw.supabase.co
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_26Ajr7v9F27kJ6kXTBRmfg_aaBVailc
+          # Carpeta y URL que asigna GitHub Pages (vacía si se usa dominio propio)
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+
+      # Sin este archivo GitHub Pages ignora la carpeta _next
+      - run: touch out/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

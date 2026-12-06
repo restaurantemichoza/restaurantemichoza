@@ -8,6 +8,7 @@ import { NAV } from "./nav-links";
 import { ThemeToggle } from "./theme-toggle";
 import { telHref, waHref } from "@/lib/format";
 import { WhatsAppIcon } from "@/components/ui/brand-icons";
+import { asset } from "@/lib/format";
 
 export function HeaderClient({ phone, whatsapp }: { phone: string | null; whatsapp: string | null }) {
   const pathname = usePathname();
@@ -39,7 +40,7 @@ export function HeaderClient({ phone, whatsapp }: { phone: string | null; whatsa
     >
       <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-4 sm:h-20 sm:px-6 lg:px-8">
         <Link href="/" className="relative z-10 flex shrink-0 items-center" aria-label="Restaurante Mi Choza — inicio">
-          <Image src="/brand/logo.webp" alt="Restaurante Mi Choza" width={694} height={183} priority className="h-10 w-auto sm:h-12" />
+          <Image src={asset("/brand/logo.webp")} alt="Restaurante Mi Choza" width={694} height={183} priority className="h-10 w-auto sm:h-12" />
         </Link>
 
         <nav aria-label="Principal" className="hidden lg:block">

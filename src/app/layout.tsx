@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter, Oswald } from "next/font/google";
 import "./globals.css";
 import { THEME_SCRIPT } from "@/components/site/theme-toggle";
+import { asset } from "@/lib/format";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap", axes: ["SOFT", "opsz"] });
@@ -11,8 +12,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://michozarestaurante.com"),
   applicationName: "Restaurante Mi Choza",
   icons: {
-    icon: [{ url: "/brand/icon-192.png", sizes: "192x192", type: "image/png" }],
-    apple: [{ url: "/brand/icon-180.png", sizes: "180x180" }],
+    icon: [{ url: asset("/brand/icon-192.png"), sizes: "192x192", type: "image/png" }],
+    apple: [{ url: asset("/brand/icon-180.png"), sizes: "180x180" }],
   },
 };
 

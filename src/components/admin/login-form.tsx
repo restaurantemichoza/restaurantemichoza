@@ -4,6 +4,7 @@ import { useState } from "react";
 import { CircleAlert, LoaderCircle, LogIn, Mail } from "lucide-react";
 import { useAdmin } from "./admin-context";
 import { inputCls } from "./ui";
+import { asset, BASE_PATH } from "@/lib/format";
 
 export function LoginForm() {
   const { sb } = useAdmin();
@@ -25,7 +26,7 @@ export function LoginForm() {
   const forgot = async () => {
     if (!email.trim()) return setError("Escriba su correo y vuelva a tocar “¿Olvidó su contraseña?”.");
     setBusy(true);
-    const { error } = await sb.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/admin/restablecer` });
+    const { error } = await sb.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}${BASE_PATH}/admin/restablecer/` });
     setBusy(false);
     if (error) setError(error.message);
     else setInfo("Le enviamos un correo con un enlace para crear una nueva contraseña.");
@@ -37,13 +38,13 @@ export function LoginForm() {
         <Image src={`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/media/hero/terraza-amerrisque.webp`} alt="" fill sizes="50vw" className="object-cover opacity-50" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#120a06] to-transparent" />
         <div className="absolute inset-x-10 bottom-10 text-[#f7efe2]">
-          <Image src="/brand/logo-full.webp" alt="Mi Choza" width={709} height={264} className="h-auto w-72" />
+          <Image src={asset("/brand/logo-full.webp")} alt="Mi Choza" width={709} height={264} className="h-auto w-72" />
           <p className="mt-4 max-w-sm text-lg text-[#eadbc3]">Administre su menú, promociones, eventos y fotos desde cualquier dispositivo.</p>
         </div>
       </div>
       <div className="flex items-center justify-center p-6">
         <form onSubmit={submit} className="w-full max-w-sm">
-          <div className="mb-8 rounded-2xl bg-[#120a06] p-5 lg:hidden"><Image src="/brand/logo.webp" alt="Mi Choza" width={694} height={183} className="mx-auto h-auto w-60" /></div>
+          <div className="mb-8 rounded-2xl bg-[#120a06] p-5 lg:hidden"><Image src={asset("/brand/logo.webp")} alt="Mi Choza" width={694} height={183} className="mx-auto h-auto w-60" /></div>
           <h1 className="text-3xl font-bold tracking-tight">Panel administrativo</h1>
           <p className="mt-2 text-stone-500">Ingrese con su cuenta de administrador.</p>
           <div className="mt-8 space-y-4">

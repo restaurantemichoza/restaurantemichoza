@@ -1,7 +1,7 @@
 "use client";
 import { useActionState } from "react";
 import { CircleAlert, CircleCheck, LoaderCircle, Send } from "lucide-react";
-import { sendMessage, type FormState } from "@/app/actions";
+import { sendMessage, type FormState } from "@/lib/send-message";
 
 const input =
   "w-full rounded-2xl border border-cream/15 bg-night/60 px-4 py-3.5 text-base text-cream placeholder:text-sand/40 focus:border-amber focus:outline-none focus:ring-2 focus:ring-amber/25";
@@ -40,7 +40,7 @@ export function ContactForm({ kind = "contacto", showEventFields = false }: { ki
         <>
           <label>
             <span className="mb-1.5 block text-sm text-sand/80">Fecha del evento</span>
-            <input name="event_date" type="date" className={`${input} [color-scheme:dark]`} />
+            <input name="event_date" type="date" className={input} />
           </label>
           <label>
             <span className="mb-1.5 block text-sm text-sand/80">Número de invitados</span>

@@ -2,7 +2,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { Session, SupabaseClient } from "@supabase/supabase-js";
 import { browserClient } from "@/lib/supabase/browser";
-import { refreshSite } from "@/app/actions";
 
 type Toast = { id: number; kind: "ok" | "error"; text: string };
 
@@ -11,7 +10,7 @@ type Ctx = {
   session: Session | null;
   isAdmin: boolean | null;
   loading: boolean;
-  /** Publica los cambios en el sitio (refresca la caché). */
+  /** El sitio lee los datos en vivo desde Supabase: lo guardado ya está publicado. */
   publish: () => Promise<void>;
   toast: (text: string, kind?: Toast["kind"]) => void;
   toasts: Toast[];
@@ -58,16 +57,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 3800);
   }, []);
 
-  const publish = useCallback(async () => {
-    const { data } = await sb.auth.getSession();
-    const token = data.session?.access_token;
-    if (!token) return;
-    try {
-      await refreshSite(token);
-    } catch {
-      /* el sitio se actualizará solo en unos minutos */
-    }
-  }, [sb]);
+  const publish = useCallback(async () => {}, []);
 
   return <AdminCtx value={{ sb, session, isAdmin, loading, publish, toast, toasts }}>{children}</AdminCtx>;
 }

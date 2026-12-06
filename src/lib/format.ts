@@ -1,9 +1,16 @@
 const STORAGE = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/media/`;
 
+/** Prefijo de la carpeta del sitio en GitHub Pages (p. ej. "/michoza-web"); vacío con dominio propio. */
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+/** Ruta a un archivo de /public respetando la carpeta del sitio. */
+export const asset = (p: string) => `${BASE_PATH}${p}`;
+
 /** Convierte una ruta del bucket "media" (o una URL absoluta / ruta local) en URL usable. */
 export function mediaUrl(path?: string | null): string {
-  if (!path) return "/brand/logo.webp";
-  if (/^https?:\/\//.test(path) || path.startsWith("/")) return path;
+  if (!path) return asset("/brand/logo.webp");
+  if (/^https?:\/\//.test(path)) return path;
+  if (path.startsWith("/")) return asset(path);
   return STORAGE + path;
 }
 

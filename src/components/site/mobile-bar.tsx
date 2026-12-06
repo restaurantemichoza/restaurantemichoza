@@ -1,12 +1,13 @@
+"use client";
 import Link from "next/link";
 import { BookOpen, MapPin, Phone } from "lucide-react";
-import { getSettings } from "@/lib/data";
+import { useSite } from "@/lib/live";
 import { telHref, waHref } from "@/lib/format";
 import { WhatsAppIcon } from "@/components/ui/brand-icons";
 
 /** Barra de acciones fija en celulares: lo que el cliente necesita a un toque. */
-export async function MobileBar() {
-  const s = await getSettings();
+export function MobileBar() {
+  const { settings: s, menus } = useSite();
   const item = "flex flex-1 flex-col items-center justify-center gap-1 py-2 text-[0.68rem] font-medium tracking-wide";
   return (
     <nav
@@ -20,7 +21,7 @@ export async function MobileBar() {
         <a href={waHref(s.whatsapp, "Hola Mi Choza, quisiera información.")} target="_blank" rel="noopener" className={item}>
           <WhatsAppIcon className="size-5 text-[#25d366]" /> WhatsApp
         </a>
-        <Link href="/menu/mi-choza" className={item}>
+        <Link href={`/menu/${menus[0]?.slug ?? "mi-choza"}`} className={item}>
           <BookOpen className="size-5 text-amber" /> Menú
         </Link>
         <a href={s.maps_url ?? "#"} target="_blank" rel="noopener" className={item}>
