@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useState } from "react";
-import { CircleAlert, LoaderCircle, LogIn, Mail } from "lucide-react";
+import { CircleAlert, Eye, EyeOff, LoaderCircle, LogIn, Mail } from "lucide-react";
 import { useAdmin } from "./admin-context";
 import { inputCls } from "./ui";
 import { asset, BASE_PATH } from "@/lib/format";
@@ -10,6 +10,7 @@ export function LoginForm() {
   const { sb } = useAdmin();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPw, setShowPw] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
@@ -18,15 +19,16 @@ export function LoginForm() {
     e.preventDefault();
     setBusy(true);
     setError(null);
-    const { error } = await sb.auth.signInWithPassword({ email: email.trim(), password });
+    // El celular a veces agrega espacios o mayúsculas: se limpian antes de enviar
+    const { error } = await sb.auth.signInWithPassword({ email: email.trim().toLowerCase(), password: password.trim() });
     setBusy(false);
-    if (error) setError(/invalid/i.test(error.message) ? "Correo o contraseña incorrectos." : error.message);
+    if (error) setError(/invalid/i.test(error.message) ? "Correo o contraseña incorrectos. Toque el ojo 👁 para ver lo que escribió y revise mayúsculas y minúsculas." : error.message);
   };
 
   const forgot = async () => {
     if (!email.trim()) return setError("Escriba su correo y vuelva a tocar “¿Olvidó su contraseña?”.");
     setBusy(true);
-    const { error } = await sb.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}${BASE_PATH}/admin/restablecer/` });
+    const { error } = await sb.auth.resetPasswordForEmail(email.trim().toLowerCase(), { redirectTo: `${window.location.origin}${BASE_PATH}/admin/restablecer/` });
     setBusy(false);
     if (error) setError(error.message);
     else setInfo("Le enviamos un correo con un enlace para crear una nueva contraseña.");
@@ -50,11 +52,16 @@ export function LoginForm() {
           <div className="mt-8 space-y-4">
             <label className="block">
               <span className="mb-1.5 block text-sm font-medium text-stone-700">Correo</span>
-              <input className={inputCls} type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
+              <input className={inputCls} type="email" inputMode="email" autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} required value={email} onChange={(e) => setEmail(e.target.value)} />
             </label>
             <label className="block">
               <span className="mb-1.5 block text-sm font-medium text-stone-700">Contraseña</span>
-              <input className={inputCls} type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+              <div className="relative">
+                <input className={`${inputCls} pr-12`} type={showPw ? "text" : "password"} autoComplete="current-password" autoCapitalize="none" autoCorrect="off" spellCheck={false} required value={password} onChange={(e) => setPassword(e.target.value)} />
+                <button type="button" onClick={() => setShowPw((v) => !v)} aria-label={showPw ? "Ocultar contraseña" : "Mostrar contraseña"} className="absolute inset-y-0 right-0 grid w-12 place-items-center text-stone-500 hover:text-stone-900">
+                  {showPw ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
+                </button>
+              </div>
             </label>
             {error && <p role="alert" className="flex gap-2 rounded-xl bg-red-50 p-3 text-sm text-red-700"><CircleAlert className="size-4 shrink-0" />{error}</p>}
             {info && <p role="status" className="flex gap-2 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800"><Mail className="size-4 shrink-0" />{info}</p>}
