@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, LockKeyhole, Mail, MapPin, Phone } from "lucide-react";
 import { useSite } from "@/lib/live";
 import { formatWhatsapp, telHref, waHref } from "@/lib/format";
 import { FacebookIcon, InstagramIcon, TikTokIcon, WhatsAppIcon } from "@/components/ui/brand-icons";
@@ -66,6 +66,9 @@ export function Footer() {
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-xs text-sand/60 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p>© {s.name}. {s.slogan}.</p>
           {s.payment_note && <p>{s.payment_note}</p>}
+          <Link href="/admin" className="inline-flex items-center gap-1.5 self-start rounded-full border border-cream/15 px-3 py-1.5 text-sand/80 transition hover:border-amber hover:text-amber sm:self-auto">
+            <LockKeyhole className="size-3.5" /> Acceso administrativo
+          </Link>
         </div>
       </div>
     </footer>

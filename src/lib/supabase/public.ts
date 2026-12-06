@@ -6,7 +6,7 @@ let browserSingleton: SupabaseClient | null = null;
 export function publicClient(): SupabaseClient {
   if (typeof window !== "undefined" && browserSingleton) return browserSingleton;
   const c = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, {
-    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: "michoza-public" },
   });
   if (typeof window !== "undefined") browserSingleton = c;
   return c;

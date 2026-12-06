@@ -3,9 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, Phone, X } from "lucide-react";
+import { LockKeyhole, Menu, Phone, X } from "lucide-react";
 import { NAV } from "./nav-links";
 import { ThemeToggle } from "./theme-toggle";
+import { AdminShortcut } from "./admin-shortcut";
 import { telHref, waHref } from "@/lib/format";
 import { WhatsAppIcon } from "@/components/ui/brand-icons";
 import { asset } from "@/lib/format";
@@ -73,6 +74,7 @@ export function HeaderClient({ phone, whatsapp }: { phone: string | null; whatsa
           >
             <WhatsAppIcon className="size-4" /> Reservar
           </a>
+          <AdminShortcut />
           <ThemeToggle />
           <button
             type="button"
@@ -112,6 +114,9 @@ export function HeaderClient({ phone, whatsapp }: { phone: string | null; whatsa
             <a href={waHref(whatsapp)} target="_blank" rel="noopener" className="flex items-center justify-center gap-2 rounded-2xl bg-amber py-4 font-label uppercase tracking-wider text-ink">
               <WhatsAppIcon className="size-5" /> WhatsApp
             </a>
+            <Link href="/admin" className="col-span-2 flex items-center justify-center gap-2 py-2 text-sm text-sand/70 hover:text-amber">
+              <LockKeyhole className="size-4" /> Acceso administrativo
+            </Link>
           </div>
         </nav>
       </div>
