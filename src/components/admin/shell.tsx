@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
-  BookOpen, CalendarDays, CircleAlert, CircleCheck, ExternalLink, Images, Inbox, KeyRound, LayoutDashboard, LoaderCircle, LogOut, MapPinned, Menu as MenuIcon, Settings, Tag, X,
+  BookOpen, CalendarDays, CircleAlert, CircleCheck, ExternalLink, Images, Inbox, KeyRound, LayoutDashboard, LoaderCircle, LogOut, MapPinned, Menu as MenuIcon, Palette, Settings, Tag, X,
 } from "lucide-react";
 import { AdminProvider, useAdmin } from "./admin-context";
 import { LoginForm } from "./login-form";
@@ -19,6 +19,7 @@ export const ADMIN_NAV = [
   { href: "/admin/eventos", label: "Eventos", Icon: CalendarDays },
   { href: "/admin/areas", label: "Espacios", Icon: MapPinned },
   { href: "/admin/galeria", label: "Galería", Icon: Images },
+  { href: "/admin/apariencia", label: "Apariencia", Icon: Palette },
   { href: "/admin/ajustes", label: "Información del sitio", Icon: Settings },
   { href: "/admin/cuenta", label: "Mi cuenta", Icon: KeyRound },
 ];

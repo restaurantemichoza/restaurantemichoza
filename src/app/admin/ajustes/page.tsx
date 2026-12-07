@@ -44,6 +44,8 @@ export default function AjustesAdmin() {
     void _id;
     const clean = Object.fromEntries(Object.entries(payload).map(([k, v]) => [k, v === "" ? null : v]));
     delete (clean as Record<string, unknown>).updated_at;
+    // La apariencia se maneja en su propia sección (no sobrescribir cambios hechos allí)
+    for (const k of ["theme", "intro_style", "theme_decor"]) delete (clean as Record<string, unknown>)[k];
     clean.name = clean.name ?? "Restaurante Mi Choza";
     clean.hours = s.hours.filter((h) => h.label.trim() || h.value.trim());
     await save(() => sb.from("site_settings").update(clean).eq("id", 1));

@@ -111,7 +111,7 @@ body {
 /* Vetas de madera para fondos de sección */
 .wood-lines {
   background-image:
-    radial-gradient(120% 80% at 50% 0%, rgb(231 164 60 / .10), transparent 60%),
+    radial-gradient(120% 80% at 50% 0%, color-mix(in oklab, var(--color-amber) 12%, transparent), transparent 60%),
     repeating-linear-gradient(100deg, rgb(255 255 255 / .018) 0 2px, transparent 2px 14px);
 }
 
@@ -138,13 +138,14 @@ body {
    Animación de entrada del logotipo
    ========================================================= */
 #intro {
-  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden;
   background:
-    radial-gradient(60% 50% at 50% 45%, rgb(231 164 60 / .20), transparent 70%),
+    radial-gradient(60% 50% at 50% 45%, color-mix(in oklab, var(--color-amber) 22%, transparent), transparent 70%),
     var(--color-night);
   animation: intro-out .9s var(--ease-out-expo) 2.55s forwards;
 }
 .intro-seen #intro { display: none; }
+#intro > div { position: relative; z-index: 1; }
 #intro .intro-logo { display: flex; align-items: center; gap: clamp(.5rem, 2vw, 1rem); width: min(86vw, 560px); }
 #intro .intro-choza {
   width: 25%; flex: none; transform-origin: 50% 100%;
@@ -173,10 +174,11 @@ body {
   animation: fade-up .9s var(--ease-out-expo) 1.55s both;
 }
 #intro .ember {
-  position: absolute; width: 4px; height: 4px; border-radius: 999px; background: var(--color-amber);
-  box-shadow: 0 0 10px 2px rgb(231 164 60 / .8); opacity: 0;
-  animation: ember 2.6s ease-out infinite;
+  position: absolute; left: var(--x, 50%); top: var(--y, 65%); width: 4px; height: 4px; border-radius: 999px;
+  background: var(--color-amber); box-shadow: 0 0 10px 2px color-mix(in oklab, var(--color-amber) 80%, transparent); opacity: 0;
+  animation: ember 2.6s ease-out var(--d, 0s) infinite;
 }
+#intro .intro-ring { display: none; }
 @keyframes choza-in {
   0% { opacity: 0; transform: translateY(-60px) scale(.6) rotate(-8deg); }
   70% { opacity: 1; }
@@ -192,16 +194,222 @@ body {
   0% { clip-path: inset(0 0 0 0); }
   100% { clip-path: inset(0 0 100% 0); visibility: hidden; pointer-events: none; }
 }
+@keyframes intro-fade { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+@keyframes intro-hide { to { visibility: hidden; pointer-events: none; } }
+@keyframes intro-zoom-out { to { opacity: 0; transform: scale(1.18); visibility: hidden; pointer-events: none; } }
 @keyframes ember {
   0% { opacity: 0; transform: translate3d(0, 0, 0) scale(1); }
   15% { opacity: 1; }
   100% { opacity: 0; transform: translate3d(var(--dx, 20px), -140px, 0) scale(.4); }
 }
+@keyframes soft-in { from { opacity: 0; filter: blur(14px); transform: translateY(14px) scale(.96); } to { opacity: 1; filter: blur(0); transform: none; } }
+@keyframes pop-in { 0% { opacity: 0; transform: scale(.2); } 60% { opacity: 1; transform: scale(1.12); } 100% { opacity: 1; transform: none; } }
+@keyframes fade-out-up { to { opacity: 0; transform: translateY(-16px) scale(.98); } }
+
+/* Mientras se consulta el estilo elegido, la animación espera (máx. ~1 s) */
+.intro-wait #intro, .intro-wait #intro *, .intro-wait #intro::before, .intro-wait #intro::after { animation-play-state: paused !important; }
+
+/* ---------- Elegante ---------- */
+[data-intro="elegante"] #intro { animation: intro-fade 1s ease 3s forwards; }
+[data-intro="elegante"] #intro .ember { display: none; }
+[data-intro="elegante"] #intro .intro-choza { animation: soft-in 1.5s var(--ease-out-expo) .2s both; }
+[data-intro="elegante"] #intro .intro-word { animation: soft-in 1.5s var(--ease-out-expo) .5s both; }
+[data-intro="elegante"] #intro .intro-word::after { animation: shine 1.6s ease-in-out 1.7s both; }
+[data-intro="elegante"] #intro .intro-line { animation: line-in 1.6s var(--ease-out-expo) 1.3s both; }
+[data-intro="elegante"] #intro .intro-tag { animation: fade-up 1.2s var(--ease-out-expo) 1.7s both; letter-spacing: .5em; }
+
+/* ---------- Telón ---------- */
+[data-intro="cortina"] #intro { background: transparent; animation: intro-hide 0s linear 3.1s forwards; }
+[data-intro="cortina"] #intro::before, [data-intro="cortina"] #intro::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 50.5%; z-index: 0;
+  background: radial-gradient(120% 70% at 50% 45%, color-mix(in oklab, var(--color-amber) 18%, transparent), transparent 70%), var(--color-night);
+  box-shadow: 0 0 60px rgb(0 0 0 / .5);
+}
+[data-intro="cortina"] #intro::before { left: 0; border-right: 2px solid color-mix(in oklab, var(--color-amber) 60%, transparent); animation: curtain-l 1.05s cubic-bezier(.7,0,.2,1) 2.15s forwards; }
+[data-intro="cortina"] #intro::after { right: 0; border-left: 2px solid color-mix(in oklab, var(--color-amber) 60%, transparent); animation: curtain-r 1.05s cubic-bezier(.7,0,.2,1) 2.15s forwards; }
+[data-intro="cortina"] #intro > div { position: relative; z-index: 1; animation: fade-out-up .55s ease 1.95s forwards; }
+[data-intro="cortina"] #intro .ember { display: none; }
+@keyframes curtain-l { to { transform: translateX(-102%); } }
+@keyframes curtain-r { to { transform: translateX(102%); } }
+
+/* ---------- Impacto ---------- */
+[data-intro="impacto"] #intro { animation: intro-zoom-out .6s ease-in 2.45s forwards; }
+[data-intro="impacto"] #intro .intro-logo { animation: slam .75s cubic-bezier(.2,1.3,.4,1) .15s both; }
+[data-intro="impacto"] #intro .intro-choza, [data-intro="impacto"] #intro .intro-word { animation: none; }
+[data-intro="impacto"] #intro .intro-word::after { animation: shine .9s ease-in-out .95s both; }
+[data-intro="impacto"] #intro .intro-line { animation: line-in .6s var(--ease-out-expo) .8s both; }
+[data-intro="impacto"] #intro .intro-tag { animation: fade-up .7s var(--ease-out-expo) 1s both; }
+[data-intro="impacto"] #intro .intro-ring {
+  display: block; position: absolute; left: 50%; top: 50%; width: 220px; height: 220px; margin: -110px 0 0 -110px; z-index: 0;
+  border-radius: 50%; border: 3px solid var(--color-amber); opacity: 0; animation: ring 1.1s ease-out .55s both;
+}
+[data-intro="impacto"] #intro .ember { left: 50%; top: 48%; width: 5px; height: 5px; animation: burst 1.2s cubic-bezier(.1,.8,.3,1) .6s both; }
+@keyframes slam {
+  0% { opacity: 0; transform: scale(3); filter: blur(10px); }
+  55% { opacity: 1; transform: scale(.93); filter: blur(0); }
+  70% { transform: scale(1.04) rotate(-1deg); }
+  85% { transform: scale(.99) rotate(.6deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes ring { 0% { opacity: .9; transform: scale(.2); } 100% { opacity: 0; transform: scale(4.5); } }
+@keyframes burst {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0) scale(.4); }
+  8% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--bx, 80px), var(--by, -80px)) rotate(var(--r, 180deg)) scale(1); }
+}
+
+/* ---------- Letrero neón ---------- */
+[data-intro="neon"] #intro { background: radial-gradient(60% 50% at 50% 45%, color-mix(in oklab, var(--color-amber) 10%, transparent), transparent 70%), color-mix(in oklab, var(--color-night) 85%, black); animation: intro-fade .8s ease 3s forwards; }
+[data-intro="neon"] #intro .ember { display: none; }
+[data-intro="neon"] #intro .intro-choza, [data-intro="neon"] #intro .intro-word {
+  filter: drop-shadow(0 0 4px var(--color-amber-2)) drop-shadow(0 0 18px color-mix(in oklab, var(--color-amber) 75%, transparent)) drop-shadow(0 0 42px color-mix(in oklab, var(--color-amber) 45%, transparent));
+}
+[data-intro="neon"] #intro .intro-choza { animation: neon-on 1.7s linear .2s both; }
+[data-intro="neon"] #intro .intro-word { overflow: visible; animation: neon-on 1.7s linear .45s both; }
+[data-intro="neon"] #intro .intro-word::after { display: none; }
+[data-intro="neon"] #intro .intro-line { height: 3px; box-shadow: 0 0 12px var(--color-amber), 0 0 30px var(--color-amber); animation: neon-on 1.2s linear 1.4s both; }
+[data-intro="neon"] #intro .intro-tag { color: var(--color-amber-2); text-shadow: 0 0 8px var(--color-amber), 0 0 22px var(--color-amber); animation: neon-on 1.2s linear 1.7s both; }
+@keyframes neon-on {
+  0% { opacity: 0; } 8% { opacity: 1; } 11% { opacity: .1; } 18% { opacity: 1; } 21% { opacity: .15; }
+  34% { opacity: 1; } 37% { opacity: .5; } 40%, 100% { opacity: 1; }
+}
+
+/* ---------- Encuentro ---------- */
+[data-intro="deslizar"] #intro .intro-choza { animation: from-left 1s cubic-bezier(.2,1.2,.4,1) .15s both; }
+[data-intro="deslizar"] #intro .intro-word { overflow: visible; animation: from-right 1s cubic-bezier(.2,1.2,.4,1) .25s both; }
+[data-intro="deslizar"] #intro .intro-word::after { animation: shine 1s ease-in-out 1.2s both; }
+[data-intro="deslizar"] #intro .intro-line { animation: line-in .9s var(--ease-out-expo) 1.05s both; }
+[data-intro="deslizar"] #intro .intro-tag { animation: fade-up .8s var(--ease-out-expo) 1.25s both; }
+[data-intro="deslizar"] #intro .ember { animation-delay: calc(var(--d, 0s) + 1s); }
+@keyframes from-left { from { opacity: 0; transform: translateX(-70vw) rotate(-25deg); } to { opacity: 1; transform: none; } }
+@keyframes from-right { from { opacity: 0; transform: translateX(70vw); } to { opacity: 1; transform: none; } }
+
+/* ---------- Giro 3D ---------- */
+[data-intro="giro"] #intro { animation: intro-fade .7s ease 2.8s forwards; }
+[data-intro="giro"] #intro > div { perspective: 900px; }
+[data-intro="giro"] #intro .intro-logo { animation: flip-in 1.3s var(--ease-out-expo) .2s both; transform-style: preserve-3d; }
+[data-intro="giro"] #intro .intro-choza, [data-intro="giro"] #intro .intro-word { animation: none; }
+[data-intro="giro"] #intro .intro-word::after { animation: shine 1s ease-in-out 1.35s both; }
+[data-intro="giro"] #intro .intro-line { animation: line-in .9s var(--ease-out-expo) 1.2s both; }
+[data-intro="giro"] #intro .intro-tag { animation: fade-up .8s var(--ease-out-expo) 1.4s both; }
+@keyframes flip-in { from { opacity: 0; transform: rotateY(-110deg) rotateX(12deg) scale(.7); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
+
+/* ---------- Celebración (confeti) ---------- */
+[data-intro="confeti"] #intro .intro-choza { animation: pop-in .65s var(--ease-spring) .15s both; }
+[data-intro="confeti"] #intro .intro-word { overflow: visible; animation: pop-in .7s var(--ease-spring) .3s both; }
+[data-intro="confeti"] #intro .intro-word::after { animation: shine .9s ease-in-out 1s both; }
+[data-intro="confeti"] #intro .intro-line { animation: line-in .8s var(--ease-out-expo) .8s both; }
+[data-intro="confeti"] #intro .intro-tag { animation: fade-up .7s var(--ease-out-expo) 1s both; }
+[data-intro="confeti"] #intro .ember {
+  left: 50%; top: 46%; width: 9px; height: 15px; border-radius: 2px; box-shadow: none;
+  animation: burst 1.9s cubic-bezier(.08,.75,.3,1) calc(.45s + var(--d, 0s) * .15) both;
+}
+[data-intro="confeti"] #intro .ember:nth-child(5n+1) { background: var(--color-amber); }
+[data-intro="confeti"] #intro .ember:nth-child(5n+2) { background: var(--color-ember); }
+[data-intro="confeti"] #intro .ember:nth-child(5n+3) { background: var(--color-leaf); }
+[data-intro="confeti"] #intro .ember:nth-child(5n+4) { background: var(--color-cream); }
+[data-intro="confeti"] #intro .ember:nth-child(5n) { background: var(--color-amber-2); border-radius: 999px; width: 10px; height: 10px; }
+
+/* ---------- Latido ---------- */
+[data-intro="latido"] #intro { animation: intro-fade .8s ease 2.9s forwards; }
+[data-intro="latido"] #intro .intro-logo { animation: heartbeat 1.8s ease-in-out .2s both; }
+[data-intro="latido"] #intro .intro-choza, [data-intro="latido"] #intro .intro-word { animation: none; }
+[data-intro="latido"] #intro .intro-word::after { animation: shine 1s ease-in-out 1.6s both; }
+[data-intro="latido"] #intro .intro-line { animation: line-in .9s var(--ease-out-expo) 1.4s both; }
+[data-intro="latido"] #intro .intro-tag { animation: fade-up .8s var(--ease-out-expo) 1.6s both; }
+[data-intro="latido"] #intro .ember { background: var(--color-amber-2); }
+@keyframes heartbeat {
+  0% { opacity: 0; transform: scale(.55); }
+  18% { opacity: 1; transform: scale(1.08); }
+  28% { transform: scale(.96); }
+  42% { transform: scale(1.13); }
+  58% { transform: scale(.99); }
+  72% { transform: scale(1.04); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* ---------- Destello dorado ---------- */
+[data-intro="destello"] #intro { animation: intro-fade .8s ease 3s forwards; }
+[data-intro="destello"] #intro .intro-choza { animation: soft-in 1s var(--ease-out-expo) .1s both; }
+[data-intro="destello"] #intro .intro-word { animation: soft-in 1s var(--ease-out-expo) .25s both; }
+[data-intro="destello"] #intro .intro-word::after { width: 45%; background: linear-gradient(100deg, transparent, rgb(255 255 255 / .95), transparent); animation: shine .95s ease-in-out .9s 2 both; }
+[data-intro="destello"] #intro .intro-line { animation: line-in 1s var(--ease-out-expo) .9s both; }
+[data-intro="destello"] #intro .intro-tag { animation: fade-up .9s var(--ease-out-expo) 1.1s both; }
+[data-intro="destello"] #intro .ember {
+  top: calc(var(--y, 65%) - 22%); width: 7px; height: 7px; border-radius: 0; background: var(--color-amber-2);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  box-shadow: none; filter: drop-shadow(0 0 6px var(--color-amber));
+  animation: twinkle 1.3s ease-in-out calc(.4s + var(--d, 0s)) infinite;
+}
+@keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0); } 50% { opacity: 1; transform: scale(1.6) rotate(45deg); } }
+
+/* ---------- Rápida ---------- */
+[data-intro="rapida"] #intro { animation: intro-fade .45s ease 1.15s forwards; }
+[data-intro="rapida"] #intro .ember { display: none; }
+[data-intro="rapida"] #intro .intro-choza, [data-intro="rapida"] #intro .intro-word { animation: fade-up .55s var(--ease-out-expo) .05s both; }
+[data-intro="rapida"] #intro .intro-word::after { display: none; }
+[data-intro="rapida"] #intro .intro-line { animation: line-in .5s var(--ease-out-expo) .25s both; }
+[data-intro="rapida"] #intro .intro-tag { animation: fade-up .5s var(--ease-out-expo) .35s both; }
+
+/* ---------- Sin animación ---------- */
+[data-intro="ninguna"] #intro { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
-  #intro { animation: intro-out .4s ease 1s forwards; }
+  html #intro { animation: intro-fade .4s ease 1s forwards !important; }
   #intro * { animation-duration: .01ms !important; animation-delay: 0s !important; }
+  #intro::before, #intro::after, #intro .ember, #intro .intro-ring { display: none !important; }
   .animate-kenburns { animation: none !important; }
 }
+
+/* =========================================================
+   Decoración animada de temporada (nieve, corazones, confeti…)
+   ========================================================= */
+.decor { position: fixed; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; }
+.decor span {
+  position: absolute; top: -8vh; left: var(--x); font-size: var(--s, 16px); line-height: 1; opacity: 0;
+  color: var(--color-amber-2); text-shadow: 0 0 8px color-mix(in oklab, var(--color-amber) 50%, transparent);
+  animation-duration: var(--t, 14s); animation-delay: var(--d, 0s); animation-iteration-count: infinite; animation-timing-function: linear;
+  will-change: transform, opacity;
+}
+.decor[data-motion="fall"] span { animation-name: decor-fall; }
+.decor[data-motion="rise"] span { top: auto; bottom: -8vh; animation-name: decor-rise; }
+.decor[data-motion="drift"] span { top: var(--y); left: -8vw; animation-name: decor-drift; animation-timing-function: ease-in-out; }
+.decor[data-motion="twinkle"] span { top: var(--y); animation-name: decor-twinkle; animation-timing-function: ease-in-out; }
+.decor[data-motion="confetti"] span { animation-name: decor-confetti; }
+.decor span.chip { width: 7px; height: 12px; border-radius: 2px; background: var(--c); text-shadow: none; }
+@keyframes decor-fall {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0); }
+  8% { opacity: var(--o, .75); }
+  50% { transform: translate3d(var(--w, 30px), 55vh, 0) rotate(160deg); }
+  92% { opacity: var(--o, .75); }
+  100% { opacity: 0; transform: translate3d(calc(var(--w, 30px) * -1), 116vh, 0) rotate(320deg); }
+}
+@keyframes decor-rise {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(.8); }
+  10% { opacity: var(--o, .7); }
+  50% { transform: translate3d(var(--w, 30px), -55vh, 0) scale(1); }
+  90% { opacity: var(--o, .7); }
+  100% { opacity: 0; transform: translate3d(calc(var(--w, 30px) * -1), -116vh, 0) scale(1.1); }
+}
+@keyframes decor-drift {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(-8deg); }
+  10% { opacity: var(--o, .7); }
+  25% { transform: translate3d(30vw, -6vh, 0) rotate(8deg); }
+  50% { transform: translate3d(58vw, 5vh, 0) rotate(-6deg); }
+  75% { transform: translate3d(86vw, -4vh, 0) rotate(6deg); }
+  90% { opacity: var(--o, .7); }
+  100% { opacity: 0; transform: translate3d(116vw, 2vh, 0) rotate(-4deg); }
+}
+@keyframes decor-twinkle { 0%, 100% { opacity: 0; transform: scale(.4); } 50% { opacity: var(--o, .8); transform: scale(1.15); } }
+@keyframes decor-confetti {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0) rotateY(0); }
+  6% { opacity: var(--o, .85); }
+  100% { opacity: .2; transform: translate3d(var(--w, 40px), 116vh, 0) rotate(720deg) rotateY(540deg); }
+}
+@media (prefers-reduced-motion: reduce) { .decor { display: none; } }
+
+/* Barra de vista previa de estilos */
+.preview-bar { position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + .6rem); transform: translateX(-50%); z-index: 90; }
 
 /* Con el menú móvil abierto se oculta la barra inferior y se bloquea el scroll */
 html:has(#mobile-nav.visible) .mobile-bar { display: none; }

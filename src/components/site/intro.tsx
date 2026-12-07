@@ -1,28 +1,63 @@
 import { asset } from "@/lib/format";
 import { IntroController } from "./intro-controller";
+import { AUTO_INTRO } from "@/lib/themes";
 
 /**
  * Animación del logotipo al entrar al sitio.
  * Es CSS puro (se ve aunque JavaScript tarde en cargar) y se muestra una vez por sesión.
  */
-export function Intro() {
-  const embers = [
-    { left: "38%", top: "62%", d: "0s", dx: "-30px" },
-    { left: "45%", top: "66%", d: ".6s", dx: "25px" },
-    { left: "55%", top: "64%", d: "1.1s", dx: "-15px" },
-    { left: "62%", top: "60%", d: ".3s", dx: "35px" },
-    { left: "50%", top: "70%", d: "1.6s", dx: "10px" },
-  ];
+export type Look = { theme: string; intro: string; decor: boolean };
+
+/** Script que se ejecuta antes de pintar: decide estilo, animación y si se muestra la intro. */
+function lookScript(build: Look) {
+  const cfg = {
+    b: build,
+    a: AUTO_INTRO,
+    u: process.env.NEXT_PUBLIC_SUPABASE_URL,
+    k: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+  };
+  return `(function(){var C=${JSON.stringify(cfg).replace(/</g, "\\u003c")},d=document.documentElement;
+function res(i,t){return !i||i==='auto'?(C.a[t]||'clasico'):i}
+function ap(l){d.setAttribute('data-theme',l.theme);d.setAttribute('data-intro',res(l.intro,l.theme));d.setAttribute('data-decor',l.decor===false?'0':'1')}
+function rel(){d.classList.remove('intro-wait')}
+try{var q=new URLSearchParams(location.search),pt=q.get('vista_estilo'),pi=q.get('vista_intro'),em=q.get('embed');
+var pv=null;if(pt||pi){pv={theme:pt,intro:pi};if(!em)sessionStorage.setItem('mc-preview',JSON.stringify(pv))}else{pv=JSON.parse(sessionStorage.getItem('mc-preview')||'null')}
+var c=JSON.parse(localStorage.getItem('mc-look')||'null')||C.b;
+function mix(base){return pv?{theme:pv.theme||base.theme,intro:pv.intro||(pv.theme?'auto':base.intro),decor:base.decor}:base}
+ap(mix(c));
+if(pi){}else if(sessionStorage.getItem('mc-intro')){d.classList.add('intro-seen')}else{sessionStorage.setItem('mc-intro','1');
+if(!pv&&C.u){d.classList.add('intro-wait');setTimeout(rel,900);
+fetch(C.u+'/rest/v1/site_settings?id=eq.1&select=theme,intro_style,theme_decor',{headers:{apikey:C.k}}).then(function(r){return r.json()}).then(function(r){if(r&&r[0]){var l={theme:r[0].theme,intro:r[0].intro_style,decor:r[0].theme_decor};ap(l);localStorage.setItem('mc-look',JSON.stringify(l))}}).catch(function(){}).then(rel)}}
+}catch(e){ap(C.b);rel()}})();`;
+}
+
+/**
+ * Animación del logotipo al entrar al sitio.
+ * Es CSS puro (se ve aunque JavaScript tarde en cargar) y se muestra una vez por sesión.
+ * El estilo de la animación lo elige el administrador en Panel → Apariencia.
+ */
+export function Intro({ look }: { look: Look }) {
+  // Partículas: posición, retraso, deriva y vector de explosión (para confeti e impacto)
+  const embers = Array.from({ length: 18 }, (_, i) => {
+    const ang = (i / 18) * Math.PI * 2 + (i % 3) * 0.35;
+    const dist = 140 + ((i * 53) % 170);
+    return {
+      "--x": `${34 + ((i * 37) % 33)}%`,
+      "--y": `${58 + ((i * 17) % 14)}%`,
+      "--d": `${((i * 0.29) % 2.2).toFixed(2)}s`,
+      "--dx": `${((i * 23) % 70) - 35}px`,
+      "--bx": `${Math.round(Math.cos(ang) * dist * 1.6)}px`,
+      "--by": `${Math.round(Math.sin(ang) * dist - 40)}px`,
+      "--r": `${((i * 97) % 540) - 270}deg`,
+    } as React.CSSProperties;
+  });
   return (
     <>
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `try{if(sessionStorage.getItem('mc-intro'))document.documentElement.classList.add('intro-seen');else sessionStorage.setItem('mc-intro','1')}catch(e){}`,
-        }}
-      />
+      <script dangerouslySetInnerHTML={{ __html: lookScript(look) }} />
       <div id="intro" className="scope-dark" aria-hidden="true">
+        <span className="intro-ring" />
         {embers.map((e, i) => (
-          <span key={i} className="ember" style={{ left: e.left, top: e.top, animationDelay: e.d, ["--dx" as string]: e.dx }} />
+          <span key={i} className="ember" style={e} />
         ))}
         <div>
           <div className="intro-logo">

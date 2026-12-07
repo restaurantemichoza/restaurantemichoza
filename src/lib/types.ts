@@ -28,6 +28,10 @@ export type Settings = {
   payment_note: string | null;
   announcement: string | null;
   announcement_active: boolean;
+  /** Apariencia: estilo de la página, animación del logotipo y decoración animada */
+  theme: string;
+  intro_style: string;
+  theme_decor: boolean;
   seo_title: string | null;
   seo_description: string | null;
   og_image: string | null;

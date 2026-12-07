@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter, Oswald } from "next/font/google";
+import { Fraunces, Inter, Oswald, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { THEME_SCRIPT } from "@/components/site/theme-toggle";
 import { asset } from "@/lib/format";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap", axes: ["SOFT", "opsz"] });
+// Fuente de títulos para los estilos elegantes (solo se descarga si el estilo la usa)
+const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair", display: "swap", preload: false, weight: ["500", "600", "700"] });
 const oswald = Oswald({ subsets: ["latin"], variable: "--font-oswald", display: "swap", weight: ["400", "500", "600"] });
 
 export const metadata: Metadata = {
@@ -27,7 +29,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es-NI" className={`${inter.variable} ${fraunces.variable} ${oswald.variable}`} suppressHydrationWarning>
+    <html lang="es-NI" className={`${inter.variable} ${fraunces.variable} ${oswald.variable} ${playfair.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>

@@ -36,7 +36,7 @@ export function HeaderClient({ phone, whatsapp }: { phone: string | null; whatsa
     <>
     <header
       className={`scope-dark sticky top-0 z-40 transition-[background-color,box-shadow,backdrop-filter] duration-500 ${
-        solid ? "bg-night/95 shadow-[0_1px_0_rgb(231_164_60/0.15)] backdrop-blur-xl" : "bg-transparent"
+        solid ? "bg-night/95 shadow-[0_1px_0_color-mix(in_oklab,var(--color-amber)_18%,transparent)] backdrop-blur-xl" : "bg-transparent"
       } ${overHero ? "-mb-[4.5rem] sm:-mb-20" : ""}`}
     >
       <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-4 sm:h-20 sm:px-6 lg:px-8">
