@@ -92,6 +92,64 @@ function LayoutThumb({ id, t }: { id: LayoutId; t: Theme }) {
         <div className="-mx-2 mt-1 -rotate-2 py-1.5" style={{ background: D.accent }}><span className="mx-auto block h-[3px] w-4/5 rounded" style={{ background: D.onAccent, opacity: 0.6 }} /></div>
       </div>
     );
+  if (id === "lateral")
+    return (
+      <div className={box} style={{ background: L.bg }}>
+        <div className="flex h-full">
+          <div className="flex w-[24%] flex-col gap-1.5 p-1.5" style={{ background: D.bg }}>
+            {logo(8)}
+            {[0, 1, 2, 3, 4].map((i) => <span key={i} className="h-[3px] w-4/5 rounded-full" style={{ background: D.text, opacity: i ? 0.45 : 1 }} />)}
+            <span className="mt-auto h-2.5 rounded-full" style={{ background: D.accent }} />
+          </div>
+          <div className="flex flex-1">
+            <div className="flex flex-1 flex-col justify-end gap-1 p-2" style={photo}>{bar("80%", D.text, 6)}{bar("60%", D.text, 6)}{btns()}</div>
+            <div className="flex w-[30%] flex-col gap-1 p-1" style={{ background: L.alt }}>
+              {[0, 1, 2].map((i) => <span key={i} className="flex items-center gap-1 rounded-md p-0.5" style={{ background: L.bg }}><span className="size-3 rounded-sm" style={photo} />{bar("60%", L.text, 3)}</span>)}
+              <span className="h-5 rounded-md" style={{ background: L.accent }} />
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  if (id === "pizarra")
+    return (
+      <div className={box} style={{ background: L.bg }}>
+        <div className="flex items-center justify-between px-2.5 py-1.5" style={{ background: D.bg, boxShadow: "0 2px 0 #6b4425" }}>{logo(8)}{nav(D.text)}</div>
+        <div className="m-2 grid h-[66%] grid-cols-2 gap-2 rounded-md p-2" style={{ background: D.bg, border: "5px solid #6b4425" }}>
+          <span className="space-y-1"><span className="block text-[8px] italic" style={{ color: D.accentText, fontFamily: "var(--font-caveat)" }}>¡Bienvenidos!</span>{bar("90%", D.text, 5)}{bar("70%", D.text, 5)}<span className="mt-1 flex gap-1"><span className="h-5 w-5 -rotate-6 bg-white p-0.5"><span className="block h-full" style={photo} /></span><span className="h-5 w-5 rotate-3 bg-white p-0.5"><span className="block h-full" style={photo} /></span></span></span>
+          <span className="space-y-1 rounded border border-dashed p-1" style={{ borderColor: `${D.text}55` }}>
+            <span className="block text-center text-[8px]" style={{ color: D.accentText, fontFamily: "var(--font-caveat)" }}>Menú del día</span>
+            {[0, 1, 2, 3].map((i) => <span key={i} className="flex items-center gap-1">{bar("40%", D.text, 2)}<span className="flex-1 border-b border-dotted" style={{ borderColor: `${D.text}55` }} />{bar("12%", D.accent, 2)}</span>)}
+          </span>
+        </div>
+      </div>
+    );
+  if (id === "suiza")
+    return (
+      <div className={box} style={{ background: L.bg }}>
+        <div className="flex items-center justify-between px-2.5 py-1" style={{ background: D.bg }}>{logo(7)}{nav(D.text)}</div>
+        <div className="px-2.5 pt-1.5">
+          <span className="grid grid-cols-4 border-t pt-0.5" style={{ borderColor: L.text }}>{[0, 1, 2, 3].map((i) => <span key={i}>{bar("70%", L.muted, 2)}</span>)}</span>
+          <span className="mt-2 block text-[17px] font-bold leading-[0.9] tracking-tighter" style={{ color: L.text, fontFamily: "var(--font-grotesk)" }}>Donde cada<br />momento<span style={{ color: L.accent }}>.</span></span>
+          <span className="mt-2 grid grid-cols-3 gap-1.5 border-t pt-1.5" style={{ borderColor: L.text }}>
+            <span className="space-y-1">{bar("90%", L.muted, 2)}<span className="block h-2 w-full" style={{ background: L.text }} /></span>
+            <span className="col-span-2 h-9 grayscale" style={photo} />
+          </span>
+        </div>
+      </div>
+    );
+  if (id === "retro")
+    return (
+      <div className={box} style={{ background: `repeating-conic-gradient(from 0deg at 50% 45%, ${L.accent}33 0 8deg, ${L.bg} 8deg 16deg)` }}>
+        <div className="flex items-center justify-between px-2.5 py-1.5" style={{ background: D.bg, borderBottom: `3px dotted ${D.accent}` }}>{logo(8)}{nav(D.text)}</div>
+        <div className="flex flex-col items-center pt-2">
+          <span className="grid size-14 place-items-center rounded-full" style={{ background: D.bg, border: `3px solid ${D.accent}`, boxShadow: `0 0 0 3px ${D.second}` }}>{logo(6)}</span>
+          <span className="mt-1.5 text-[11px] leading-none" style={{ color: L.text, fontFamily: "var(--font-lobster)" }}>Donde cada momento</span>
+          <span className="mt-1.5 flex gap-1"><span className="h-2.5 w-9 rounded-full border-2" style={{ background: L.accent, borderColor: L.text }} /><span className="h-2.5 w-9 rounded-full border-2" style={{ background: D.bg, borderColor: L.text }} /></span>
+          <span className="mt-2 flex gap-1.5">{[0, 1, 2].map((i) => <span key={i} className="h-6 w-8 rounded-t-full border-2" style={{ ...photo, borderColor: L.text }} />)}</span>
+        </div>
+      </div>
+    );
   if (id === "marco")
     return (
       <div className={box} style={{ background: L.bg }}>
@@ -121,6 +179,9 @@ const FONT_STACK: Record<string, string> = {
   fraunces: "var(--font-fraunces), Georgia, serif",
   playfair: "var(--font-playfair), var(--font-fraunces), Georgia, serif",
   oswald: "var(--font-oswald), system-ui, sans-serif",
+  caveat: "var(--font-caveat), cursive",
+  grotesk: "var(--font-grotesk), system-ui, sans-serif",
+  lobster: "var(--font-lobster), cursive",
 };
 
 const INTRO_ICON: Record<string, React.ComponentType<{ className?: string }>> = {

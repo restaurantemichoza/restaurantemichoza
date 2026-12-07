@@ -7,6 +7,7 @@ import { LockKeyhole, Menu, Phone, X } from "lucide-react";
 import { NAV } from "./nav-links";
 import { ThemeToggle } from "./theme-toggle";
 import { AdminShortcut } from "./admin-shortcut";
+import { L } from "./layout-variant";
 import { telHref, waHref } from "@/lib/format";
 import { WhatsAppIcon } from "@/components/ui/brand-icons";
 import { asset } from "@/lib/format";
@@ -62,6 +63,12 @@ export function HeaderClient({ phone, whatsapp }: { phone: string | null; whatsa
           </ul>
         </nav>
 
+        <L show="lateral">
+          <div className="hdr-extra hidden space-y-3 text-sm text-sand/80">
+            <p className="font-label text-xs uppercase tracking-[0.25em] text-amber">Abierto 24/7</p>
+            <p>Salida a Managua, Juigalpa, Chontales.</p>
+          </div>
+        </L>
         <div className="hdr-act flex items-center gap-2">
           <a href={telHref(phone)} className="hidden items-center gap-2 rounded-full px-3 py-2 text-sm text-cream/80 transition hover:text-amber md:flex">
             <Phone className="size-4" /> {phone}

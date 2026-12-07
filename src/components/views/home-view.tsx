@@ -10,6 +10,8 @@ import { SPACE_ICONS } from "@/components/site/icons";
 import { useLive, useSite } from "@/lib/live";
 import { L } from "@/components/site/layout-variant";
 import { HeroCartel, HeroCentrado, HeroDividido, HeroMarco, HeroMosaico, type HeroProps } from "@/components/home/heroes";
+import { HeroLateral, HeroPizarra, HeroRetro, HeroSuiza } from "@/components/home/heroes2";
+import { FeaturedTabla, MenusCarrusel, MenusPizarra, MenusRetro, MenusSuiza } from "@/components/home/blocks2";
 import { FeaturedCarta, MenuPhotoCard, MenusBento, MenusLista, MenusTarjetas, MenusZigzag } from "@/components/home/blocks";
 import { qEvents, qFeatured, qGallery, qPromotions, qSpaces, type EventsSplit, type FeaturedItem } from "@/lib/queries";
 import type { GalleryImage, Promotion, Space } from "@/lib/types";
@@ -40,6 +42,10 @@ export function HomeView({ initial }: { initial: HomeData }) {
       <L show="mosaico"><HeroMosaico {...heroProps} /></L>
       <L show="cartel"><HeroCartel {...heroProps} /></L>
       <L show="marco"><HeroMarco {...heroProps} /></L>
+      <L show="lateral"><HeroLateral {...heroProps} /></L>
+      <L show="pizarra"><HeroPizarra {...heroProps} /></L>
+      <L show="suiza"><HeroSuiza {...heroProps} /></L>
+      <L show="retro"><HeroRetro {...heroProps} /></L>
       <L show="clasico">
       <section className="scope-dark s-hero relative isolate flex min-h-[100svh] items-end overflow-hidden pb-28 pt-32 sm:items-center sm:pb-24">
         <HeroSlides images={heroImages} />
@@ -88,6 +94,10 @@ export function HomeView({ initial }: { initial: HomeData }) {
       <L show="dividido"><MenusLista menus={menus} /></L>
       <L show="mosaico"><MenusBento menus={menus} /></L>
       <L show="marco"><MenusTarjetas menus={menus} /></L>
+      <L show="lateral"><MenusCarrusel menus={menus} /></L>
+      <L show="pizarra"><MenusPizarra menus={menus} /></L>
+      <L show="suiza"><MenusSuiza menus={menus} /></L>
+      <L show="retro"><MenusRetro menus={menus} /></L>
       <L show="clasico cartel">
       <section className="s-menus wood-lines py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -102,8 +112,9 @@ export function HomeView({ initial }: { initial: HomeData }) {
 
       {/* ============ PLATOS ESTRELLA ============ */}
       <L show="elegante dividido"><FeaturedCarta featured={featured} /></L>
+      <L show="suiza"><FeaturedTabla featured={featured} /></L>
       {featured.length > 0 && (
-        <L show="clasico mosaico cartel marco">
+        <L show="clasico mosaico cartel marco lateral retro">
         <section className="s-featured bg-bark py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionHeading eyebrow="Recomendados de la casa" title="Platos estrella" intro="Los favoritos de nuestros clientes, preparados con las recetas que mantenemos desde la apertura." action={{ href: "/menu/mi-choza", label: "Menú completo" }} />

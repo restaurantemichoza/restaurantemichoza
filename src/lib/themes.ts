@@ -32,7 +32,7 @@ export type Theme = {
   light: Palette;
   dark: Palette;
   /** Fuente de títulos */
-  font?: "fraunces" | "playfair" | "oswald";
+  font?: "fraunces" | "playfair" | "oswald" | "caveat" | "grotesk" | "lobster";
   /** Decoración animada opcional */
   decor?: { glyphs: string[]; motion: DecorMotion; count?: number };
   /** Animación del logotipo sugerida para este estilo */
@@ -130,6 +130,55 @@ export const THEMES: Theme[] = [
     light: P("#f6f7fb", "#e8eaf4", "#d8dcec", "#141a33", "#4a5275", "#7c6cf0", "#9a8cf5", "#c0a062", "#3fa37a", "#5b4bd6", "#ffffff"),
     dark: P("#070a1a", "#0d1230", "#141a40", "#eef0ff", "#b9bfe6", "#a99bff", "#c7beff", "#e6c97a", "#5fd4a0", "#b4a8ff", "#0b0820"),
     decor: { glyphs: ["✦", "⋆", "✧", "·"], motion: "twinkle", count: 26 },
+  },
+  // ---------- Nuevas paletas (cada una con su propia estructura) ----------
+  {
+    id: "pizarra", name: "Pizarra de bistró", group: "general", intro: "deslizar", font: "caveat",
+    description: "Verde pizarra, tiza amarilla y letra a mano: como el menú del día escrito en la pared.",
+    light: P("#f3f0e6", "#e7e2d1", "#d8d0b8", "#1c2620", "#4f5c54", "#e9b949", "#f2cd6b", "#d9604c", "#4f8a5b", "#8a6100", "#1c1a10"),
+    dark: P("#17221c", "#1e2b24", "#26362d", "#f1efe6", "#c9d1c8", "#f2cd6b", "#f7dc93", "#ef7a66", "#7cc58a", "#f2cd6b", "#1c1a10"),
+  },
+  {
+    id: "cafe", name: "Cafetería", group: "general", intro: "elegante", font: "playfair",
+    description: "Café, caramelo y crema: cálido y acogedor, ideal para desayunos y postres.",
+    light: P("#f7f1ea", "#ede2d5", "#e0d0bd", "#2b1d14", "#6b5444", "#a3672f", "#c08b5c", "#5e8c6a", "#5e8c6a", "#8a5525", "#ffffff"),
+    dark: P("#16100c", "#211812", "#2d2119", "#f6ece2", "#d6c3b1", "#d29a62", "#e2b484", "#8fbf9c", "#8fbf9c", "#d29a62", "#1a0f07"),
+  },
+  {
+    id: "suizo", name: "Blanco y negro", group: "general", intro: "rapida", font: "grotesk",
+    description: "Minimalista de revista: blanco, negro y un rojo intenso. Fotos en gris que cobran color.",
+    light: P("#ffffff", "#f4f4f4", "#e6e6e6", "#0a0a0a", "#525252", "#e10600", "#ff2a1f", "#0a0a0a", "#16a34a", "#c10500", "#ffffff"),
+    dark: P("#0a0a0a", "#141414", "#1f1f1f", "#fafafa", "#bdbdbd", "#ff3b30", "#ff6259", "#fafafa", "#4ade80", "#ff5a50", "#ffffff"),
+  },
+  {
+    id: "retro", name: "Diner retro", group: "general", intro: "giro", font: "lobster",
+    description: "Rojo cereza, turquesa y crema de los años 50, con letras de rótulo y cuadros.",
+    light: P("#fff6e6", "#fde8c8", "#f8d7a6", "#2b1b2f", "#6a5560", "#e63946", "#ef5d68", "#2a9d8f", "#2a9d8f", "#c1121f", "#ffffff"),
+    dark: P("#1c1424", "#271c33", "#33253f", "#fff3e0", "#e2cfc0", "#ff4d5a", "#ff7a84", "#3cc9b8", "#3cc9b8", "#ff6b75", "#ffffff"),
+  },
+  {
+    id: "terracota", name: "Terracota y oliva", group: "general", intro: "elegante",
+    description: "Barro, oliva y lino: rústico, cálido y muy natural.",
+    light: P("#f8f1e9", "#efe2d3", "#e3d0bb", "#2e1f17", "#6b5547", "#b9532b", "#d4774f", "#6b7d3a", "#6b7d3a", "#a3461f", "#ffffff"),
+    dark: P("#1a120d", "#251a13", "#32231a", "#f7ece2", "#d8c3b2", "#e07a4f", "#ec9a75", "#a3b56a", "#a3b56a", "#e88a62", "#1a0d06"),
+  },
+  {
+    id: "esmeralda", name: "Esmeralda y oro", group: "general", intro: "destello", font: "playfair",
+    description: "Verde esmeralda profundo con oro: de lujo, para cenas especiales.",
+    light: P("#f6f8f5", "#e7efea", "#d4e3da", "#0d2a22", "#3f5f54", "#b8922e", "#d4af37", "#0f5c4a", "#2f855a", "#7f6110", "#0d1a14"),
+    dark: P("#061713", "#0a221c", "#0f2e26", "#f1f7f3", "#bcd4ca", "#d4af37", "#e6c766", "#3fb38f", "#4fd1a5", "#e0bd52", "#0d1a14"),
+  },
+  {
+    id: "fresco", name: "Verde fresco", group: "general", intro: "deslizar", font: "grotesk",
+    description: "Verde hoja y amarillo limón: fresco, saludable y luminoso.",
+    light: P("#f6fbf3", "#e8f4e1", "#d3e9c7", "#14261a", "#4b6352", "#2f8a2a", "#4aa944", "#f2a516", "#2f8a2a", "#2a7526", "#ffffff"),
+    dark: P("#0b170d", "#112115", "#182d1d", "#f0faf0", "#c4dec6", "#6cc964", "#8ddb86", "#ffbf3f", "#6cc964", "#7fd877", "#06140a"),
+  },
+  {
+    id: "atardecer", name: "Atardecer", group: "general", intro: "giro", font: "oswald",
+    description: "Naranja, coral y morado de un atardecer en Amerrisque.",
+    light: P("#fff5ef", "#ffe6d9", "#ffd3bd", "#2a1230", "#6e4a63", "#ff6b35", "#ff8c5a", "#7b2cbf", "#2a9d8f", "#c2410c", "#2a1230"),
+    dark: P("#1a0b1f", "#26112d", "#33173c", "#fff1ea", "#e6c8d6", "#ff7a45", "#ff9b6e", "#b36bff", "#3cc9b8", "#ff8a5c", "#1a0b05"),
   },
   {
     id: "deportivo", name: "Deportivo", group: "general", intro: "impacto", font: "oswald",
@@ -229,7 +278,7 @@ export const THEMES: Theme[] = [
    Estructuras de página: cambian la disposición, no solo los colores.
    Inspiradas en patrones habituales de sitios de restaurantes.
    ========================================================= */
-export type LayoutId = "clasico" | "elegante" | "dividido" | "mosaico" | "cartel" | "marco";
+export type LayoutId = "clasico" | "elegante" | "dividido" | "mosaico" | "cartel" | "marco" | "lateral" | "pizarra" | "suiza" | "retro";
 
 export const LAYOUTS: { id: LayoutId; name: string; description: string; inspiration: string }[] = [
   { id: "clasico", name: "Inmersiva", description: "Foto a pantalla completa con el texto abajo a la izquierda y tarjetas con foto.", inspiration: "Parrillas y steakhouses" },
@@ -237,6 +286,10 @@ export const LAYOUTS: { id: LayoutId; name: string; description: string; inspira
   { id: "dividido", name: "Revista", description: "Portada dividida en dos: texto a un lado y foto al otro, con un plato destacado. Menús en lista numerada.", inspiration: "Bistrós y cafeterías modernas" },
   { id: "mosaico", name: "Mosaico", description: "Título centrado y un collage de fotos tipo cuadrícula. Menús y espacios en bloques de distintos tamaños.", inspiration: "Restaurantes familiares y de playa" },
   { id: "cartel", name: "Cartel", description: "Letras gigantes como un afiche, sellos girados, franjas en movimiento y tarjetas con borde grueso.", inspiration: "Bares, sports bar y fiestas" },
+  { id: "lateral", name: "Lateral", description: "Menú fijo a la izquierda como una aplicación, portada tipo tablero con recomendados y horario, y menús en carrusel.", inspiration: "Restaurantes modernos y de comida para llevar" },
+  { id: "pizarra", name: "Pizarra", description: "La portada es una pizarra con marco de madera y los platos del día escritos a mano. Fotos como polaroids clavadas.", inspiration: "Bistrós, fondas y cafeterías" },
+  { id: "suiza", name: "Suiza minimalista", description: "Diseño de revista: letras enormes, líneas finas, sin esquinas redondeadas y fotos en gris que se colorean al pasar.", inspiration: "Restaurantes de autor y de diseño" },
+  { id: "retro", name: "Retro diner", description: "Años 50: rayos de sol, insignia redonda, borde de cuadros, letras de rótulo y menús en forma de arco.", inspiration: "Hamburgueserías, sodas y heladerías" },
   { id: "marco", name: "Enmarcada", description: "Encabezado flotante tipo cápsula, foto enmarcada con esquinas redondeadas y tarjeta de vidrio.", inspiration: "Restaurantes contemporáneos y lounges" },
 ];
 
@@ -247,6 +300,8 @@ export const AUTO_LAYOUT: Record<string, LayoutId> = {
   navidad: "mosaico", purisima: "elegante", anionuevo: "marco", sanvalentin: "elegante", semanasanta: "dividido",
   madres: "elegante", padre: "dividido", verano: "mosaico", estudiante: "cartel", patrio: "mosaico",
   halloween: "cartel", fiestero: "cartel",
+  pizarra: "pizarra", cafe: "pizarra", suizo: "suiza", retro: "retro", terracota: "lateral",
+  esmeralda: "lateral", fresco: "suiza", atardecer: "retro",
 };
 
 export const resolveLayout = (layout: string | null | undefined, theme: string | null | undefined): LayoutId => {
@@ -266,6 +321,9 @@ const FONT_VAR: Record<NonNullable<Theme["font"]>, string> = {
   fraunces: "var(--font-fraunces), ui-serif, Georgia, serif",
   playfair: "var(--font-playfair), var(--font-fraunces), ui-serif, Georgia, serif",
   oswald: "var(--font-oswald), ui-sans-serif, system-ui, sans-serif",
+  caveat: "var(--font-caveat), var(--font-fraunces), cursive",
+  grotesk: "var(--font-grotesk), ui-sans-serif, system-ui, sans-serif",
+  lobster: "var(--font-lobster), var(--font-fraunces), cursive",
 };
 
 const vars = (p: Palette, scheme: "light" | "dark") =>

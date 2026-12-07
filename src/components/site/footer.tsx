@@ -37,7 +37,7 @@ export function Footer() {
         </div>
       </section>
     </L>
-    <L show="dividido marco mosaico">
+    <L show="dividido marco mosaico lateral">
       <section className="bg-night px-3 py-14 sm:px-6 sm:py-20">
         <div className="scope-dark relative isolate mx-auto max-w-7xl overflow-hidden rounded-[2rem] px-6 py-14 text-center sm:px-12 sm:py-20">
           <Image src={mediaUrl("venue/fachada-noche.webp")} alt="" fill sizes="100vw" className="-z-10 object-cover" />
@@ -54,6 +54,30 @@ export function Footer() {
             </a>
           </div>
         </div>
+      </section>
+    </L>
+    <L show="suiza">
+      <section className="overflow-hidden border-t border-cream bg-night pt-10">
+        <div className="mx-auto flex max-w-[90rem] flex-col gap-6 px-4 sm:flex-row sm:items-end sm:justify-between sm:px-8">
+          <p className="max-w-md text-lg text-sand/85">{s.hours_summary}. Salida a Managua, Juigalpa, Chontales.</p>
+          <a href={reserve} target="_blank" rel="noopener" className="inline-flex items-center gap-2 bg-amber px-6 py-4 font-medium text-ink">Reservar mesa <ArrowUpRight className="size-5" /></a>
+        </div>
+        <p className="mt-8 select-none whitespace-nowrap px-2 font-display text-[19vw] font-bold leading-[0.78] tracking-[-0.07em] text-cream" aria-hidden="true">Mi Choza<span className="text-amber">.</span></p>
+      </section>
+    </L>
+    <L show="pizarra">
+      <section className="bg-night px-3 pb-10 pt-4 sm:px-6">
+        <a href={reserve} target="_blank" rel="noopener" className="board scope-dark mx-auto block max-w-7xl rounded-[1.25rem] px-6 py-12 text-center">
+          <p className="font-hand text-5xl text-amber sm:text-6xl">¿Qué se le antoja hoy?</p>
+          <p className="mx-auto mt-3 max-w-xl text-sand/85">Escríbanos por WhatsApp y se lo preparamos. {s.hours_summary}.</p>
+          <span className="mt-6 inline-flex items-center gap-2 rounded-full bg-amber px-7 py-3.5 font-label text-sm uppercase tracking-[0.14em] text-ink"><WhatsAppIcon className="size-4" /> Pedir por WhatsApp</span>
+        </a>
+      </section>
+    </L>
+    <L show="retro">
+      <section className="checker-top bg-ember py-14 text-center">
+        <p className="font-display text-5xl text-white sm:text-7xl [text-shadow:3px_3px_0_rgb(0_0_0/0.25)]">¡Vuelva pronto!</p>
+        <a href={reserve} target="_blank" rel="noopener" className="retro-btn mt-7 bg-cream text-night"><WhatsAppIcon className="size-4" /> Reservar por WhatsApp</a>
       </section>
     </L>
     <footer className="ftr scope-dark grain relative mt-0 border-t border-amber/10 bg-bark pb-24 md:pb-0">
