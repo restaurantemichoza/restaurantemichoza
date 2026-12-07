@@ -2,14 +2,15 @@
 import { useEffect, useMemo, useState } from "react";
 import { Eye, X } from "lucide-react";
 import { useSite } from "@/lib/live";
-import { INTROS, themeById } from "@/lib/themes";
+import { INTROS, layoutName, resolveLayout, themeById } from "@/lib/themes";
 
-type Preview = { theme?: string | null; intro?: string | null } | null;
+type Preview = { theme?: string | null; intro?: string | null; layout?: string | null } | null;
 
 function readPreview(): Preview {
   try {
     const q = new URLSearchParams(location.search);
-    if (q.get("vista_estilo") || q.get("vista_intro")) return { theme: q.get("vista_estilo"), intro: q.get("vista_intro") };
+    if (q.get("vista_estilo") || q.get("vista_intro") || q.get("vista_estructura"))
+      return { theme: q.get("vista_estilo"), intro: q.get("vista_intro"), layout: q.get("vista_estructura") };
     return JSON.parse(sessionStorage.getItem("mc-preview") || "null");
   } catch {
     return null;
@@ -21,15 +22,17 @@ export function LookSync() {
   const { settings: s, fresh } = useSite();
   useEffect(() => {
     if (!fresh) return;
-    const look = { theme: s.theme || "clasico", intro: s.intro_style || "auto", decor: s.theme_decor !== false };
+    const look = { theme: s.theme || "clasico", intro: s.intro_style || "auto", decor: s.theme_decor !== false, layout: s.layout || "auto" };
     try {
       localStorage.setItem("mc-look", JSON.stringify(look));
     } catch {}
     const pv = readPreview();
     const d = document.documentElement;
-    d.setAttribute("data-theme", pv?.theme || look.theme);
+    const theme = pv?.theme || look.theme;
+    d.setAttribute("data-theme", theme);
+    d.setAttribute("data-layout", resolveLayout(pv?.layout || (pv?.theme ? "auto" : look.layout), theme));
     d.setAttribute("data-decor", look.decor ? "1" : "0");
-  }, [fresh, s.theme, s.intro_style, s.theme_decor]);
+  }, [fresh, s.theme, s.intro_style, s.theme_decor, s.layout]);
   return null;
 }
 
@@ -91,7 +94,7 @@ export function PreviewBar() {
     setPv(readPreview());
   }, []);
   if (!pv) return null;
-  const parts = [pv.theme ? themeById(pv.theme).name : null, pv.intro ? `animación ${INTROS.find((i) => i.id === pv.intro)?.name ?? pv.intro}` : null].filter(Boolean);
+  const parts = [pv.theme ? themeById(pv.theme).name : null, pv.layout ? `estructura ${layoutName(pv.layout)}` : null, pv.intro ? `animación ${INTROS.find((i) => i.id === pv.intro)?.name ?? pv.intro}` : null].filter(Boolean);
   const exit = () => {
     sessionStorage.removeItem("mc-preview");
     location.href = location.pathname;

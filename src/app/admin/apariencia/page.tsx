@@ -1,14 +1,121 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import {
-  Check, ExternalLink, Flame, Heart, Layers, Monitor, PartyPopper, Play, RotateCcw, RotateCw, Smartphone, Sparkles, SquareSplitHorizontal, Wand2, Zap, Clapperboard, Moon, CircleOff, FastForward,
+  Check, ExternalLink, LayoutTemplate, Flame, Heart, Layers, Monitor, PartyPopper, Play, RotateCcw, RotateCw, Smartphone, Sparkles, SquareSplitHorizontal, Wand2, Zap, Clapperboard, Moon, CircleOff, FastForward,
 } from "lucide-react";
 import { useAdmin, useSaver } from "@/components/admin/admin-context";
 import { Badge, Button, Modal, PageHeader, Spinner, Toggle } from "@/components/admin/ui";
-import { asset, BASE_PATH } from "@/lib/format";
-import { INTROS, THEMES, resolveIntro, themeById, type Theme } from "@/lib/themes";
+import { asset, BASE_PATH, mediaUrl } from "@/lib/format";
+import { AUTO_LAYOUT, INTROS, LAYOUTS, THEMES, layoutName, resolveIntro, resolveLayout, themeById, type LayoutId, type Theme } from "@/lib/themes";
 
-type Look = { theme: string; intro_style: string; theme_decor: boolean };
+type Look = { theme: string; intro_style: string; theme_decor: boolean; layout: string };
+
+const PHOTO = mediaUrl("hero/terraza-amerrisque.webp");
+
+/** Esquema de cada estructura, pintado con los colores del estilo activo. */
+function LayoutThumb({ id, t }: { id: LayoutId; t: Theme }) {
+  const L = t.light, D = t.dark;
+  const photo = { backgroundImage: `linear-gradient(to top, ${D.bg}dd, ${D.bg}33), url(${PHOTO})`, backgroundSize: "cover", backgroundPosition: "center" };
+  const bar = (w: string, c: string, h = 4, extra: React.CSSProperties = {}) => <span className="block rounded-full" style={{ width: w, height: h, background: c, ...extra }} />;
+  const logo = (h = 9) => (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={asset("/brand/logo.webp")} alt="" style={{ height: h }} className="w-auto" />
+  );
+  const nav = (c: string) => <span className="flex gap-1">{[0, 1, 2, 3].map((i) => <span key={i} className="h-[3px] w-2.5 rounded-full" style={{ background: c, opacity: 0.55 }} />)}</span>;
+  const btns = (center = false) => (
+    <span className={`mt-1.5 flex gap-1 ${center ? "justify-center" : ""}`}>
+      <span className="h-2.5 w-9 rounded-full" style={{ background: D.accent }} />
+      <span className="h-2.5 w-9 rounded-full border" style={{ borderColor: `${D.text}66` }} />
+    </span>
+  );
+  const box = "relative aspect-[16/11] overflow-hidden rounded-xl ring-1 ring-black/10";
+
+  if (id === "elegante")
+    return (
+      <div className={box} style={{ background: L.bg }}>
+        <div className="flex h-[62%] flex-col items-center px-3 pt-1.5" style={photo}>
+          {logo(10)}
+          <span className="mt-1 w-full border-t pt-1" style={{ borderColor: `${D.accent}55` }}><span className="flex justify-center">{nav(D.text)}</span></span>
+          <span className="mt-2 text-[6px] tracking-[0.3em]" style={{ color: D.accentText }}>✦ JUIGALPA ✦</span>
+          <span className="mt-1 flex flex-col items-center gap-1">{bar("70px", D.text, 5)}{bar("54px", D.text, 5)}</span>
+          {btns(true)}
+        </div>
+        <div className="grid grid-cols-2 items-center gap-2 px-3 py-2">
+          <span className="h-9 rounded-sm" style={photo} />
+          <span className="space-y-1">{bar("60%", L.accentText, 3)}{bar("90%", L.text, 4)}{bar("75%", L.muted, 3)}</span>
+        </div>
+      </div>
+    );
+  if (id === "dividido")
+    return (
+      <div className={box} style={{ background: L.bg }}>
+        <div className="flex items-center justify-between px-2.5 py-1.5" style={{ background: D.bg }}>{logo(8)}{nav(D.text)}</div>
+        <div className="grid h-[58%] grid-cols-2 items-center gap-2 px-2.5">
+          <span className="space-y-1">{bar("40%", L.accentText, 3)}{bar("95%", L.text, 6)}{bar("80%", L.text, 6)}{bar("70%", L.muted, 3)}<span className="mt-1 flex gap-1"><span className="h-2.5 w-8 rounded-full" style={{ background: L.accent }} /><span className="h-2.5 w-8 rounded-full border" style={{ borderColor: `${L.text}55` }} /></span></span>
+          <span className="relative h-[88%] rounded-lg" style={photo}><span className="absolute -bottom-1.5 -left-2 h-4 w-12 rounded-md shadow" style={{ background: L.bg }} /></span>
+        </div>
+        <div className="space-y-1 px-2.5 pt-1">
+          {[1, 2].map((n) => (
+            <span key={n} className="flex items-center gap-2 border-t pt-1" style={{ borderColor: `${L.text}22` }}>
+              <span className="text-[8px] font-bold" style={{ color: L.accentText }}>0{n}</span>{bar("50%", L.text, 4)}<span className="ml-auto h-3 w-6 rounded-sm" style={photo} />
+            </span>
+          ))}
+        </div>
+      </div>
+    );
+  if (id === "mosaico")
+    return (
+      <div className={box} style={{ background: L.bg }}>
+        <div className="flex items-center justify-between px-2.5 py-1.5" style={{ background: D.bg }}>{logo(8)}<span className="rounded-full px-1 py-0.5" style={{ background: `${D.text}15` }}>{nav(D.text)}</span></div>
+        <div className="flex flex-col items-center gap-1 pt-2">{bar("30px", L.accent, 5)}{bar("90px", L.text, 6)}{bar("60px", L.text, 6)}</div>
+        <div className="mx-2.5 mt-2 grid h-[42%] grid-cols-4 grid-rows-2 gap-1">
+          <span className="col-span-2 row-span-2 rounded-lg" style={photo} />
+          <span className="row-span-2 rounded-lg" style={{ ...photo, backgroundPosition: "right" }} />
+          <span className="rounded-lg" style={{ background: L.accent }} />
+          <span className="rounded-lg" style={{ ...photo, backgroundPosition: "left" }} />
+        </div>
+      </div>
+    );
+  if (id === "cartel")
+    return (
+      <div className={box} style={{ background: D.bg }}>
+        <div className="flex items-center justify-between px-2.5 py-1.5" style={{ boxShadow: `0 2px 0 ${D.accent}` }}>{logo(8)}{nav(D.text)}</div>
+        <div className="grid h-[60%] grid-cols-[1.4fr_1fr] items-center gap-2 px-2.5">
+          <span className="space-y-1">
+            <span className="block h-2 w-8 -rotate-3 rounded-sm" style={{ background: D.second }} />
+            {bar("100%", D.text, 9, { borderRadius: 2 })}{bar("85%", D.text, 9, { borderRadius: 2 })}{bar("60%", D.accent, 9, { borderRadius: 2 })}
+          </span>
+          <span className="relative h-[80%] rotate-3 rounded-md border-2" style={{ ...photo, borderColor: D.accent, boxShadow: `4px 4px 0 ${D.second}` }}>
+            <span className="absolute -left-2 -top-2 size-5 rounded-full" style={{ background: D.accent }} />
+          </span>
+        </div>
+        <div className="-mx-2 mt-1 -rotate-2 py-1.5" style={{ background: D.accent }}><span className="mx-auto block h-[3px] w-4/5 rounded" style={{ background: D.onAccent, opacity: 0.6 }} /></div>
+      </div>
+    );
+  if (id === "marco")
+    return (
+      <div className={box} style={{ background: L.bg }}>
+        <div className="relative mx-1.5 mt-1.5 h-[72%] overflow-hidden rounded-xl" style={photo}>
+          <div className="mx-auto mt-1 flex w-[92%] items-center justify-between rounded-full px-2 py-1" style={{ background: `${D.bg}dd` }}>{logo(7)}{nav(D.text)}</div>
+          <div className="absolute bottom-1.5 left-1.5 w-[58%] space-y-1 rounded-lg p-1.5" style={{ background: `${D.bg}aa`, border: `1px solid ${D.text}22` }}>
+            {bar("80%", D.text, 5)}{bar("60%", D.text, 5)}
+            <span className="flex gap-1"><span className="h-2 w-7 rounded-full" style={{ background: D.accent }} /><span className="h-2 w-7 rounded-full border" style={{ borderColor: `${D.text}66` }} /></span>
+          </div>
+        </div>
+        <div className="grid grid-cols-3 gap-1 px-1.5 pt-1.5">{[0, 1, 2].map((i) => <span key={i} className="h-5 rounded-md p-0.5" style={{ background: L.alt }}><span className="block h-full rounded-sm" style={photo} /></span>)}</div>
+      </div>
+    );
+  return (
+    <div className={box} style={{ background: L.bg }}>
+      <div className="h-[62%] px-2.5 pt-1.5" style={photo}>
+        <div className="flex items-center justify-between">{logo(8)}{nav(D.text)}</div>
+        <span className="mt-4 block space-y-1">{bar("30%", D.accentText, 3)}{bar("65%", D.text, 6)}{bar("50%", D.text, 6)}</span>
+        {btns()}
+      </div>
+      <div className="grid grid-cols-3 gap-1.5 px-2.5 pt-2">{[0, 1, 2].map((i) => <span key={i} className="h-9 rounded-md" style={photo} />)}</div>
+    </div>
+  );
+}
 
 const FONT_STACK: Record<string, string> = {
   fraunces: "var(--font-fraunces), Georgia, serif",
@@ -22,7 +129,8 @@ const INTRO_ICON: Record<string, React.ComponentType<{ className?: string }>> = 
 };
 
 /** Miniatura del sitio pintada con los colores del estilo. */
-function ThemeThumb({ t }: { t: Theme }) {
+function ThemeThumb({ t, layout }: { t: Theme; layout?: LayoutId }) {
+  if (layout && layout !== "clasico") return <LayoutThumb id={layout} t={t} />;
   const L = t.light, D = t.dark;
   const font = FONT_STACK[t.font ?? "fraunces"];
   return (
@@ -131,7 +239,7 @@ export default function AparienciaAdmin() {
   const [preview, setPreview] = useState<{ title: string; src: string } | null>(null);
 
   useEffect(() => {
-    sb.from("site_settings").select("theme,intro_style,theme_decor").eq("id", 1).single().then(({ data }) => setLook((data as Look) ?? { theme: "clasico", intro_style: "auto", theme_decor: true }));
+    sb.from("site_settings").select("theme,intro_style,theme_decor,layout").eq("id", 1).single().then(({ data }) => setLook((data as Look) ?? { theme: "clasico", intro_style: "auto", theme_decor: true, layout: "auto" }));
   }, [sb]);
 
   const list = useMemo(() => THEMES.filter((t) => tab === "todos" || t.group === tab), [tab]);
@@ -140,6 +248,9 @@ export default function AparienciaAdmin() {
   const current = themeById(look.theme);
   const currentIntro = resolveIntro(look.intro_style, look.theme);
   const introName = (id: string) => INTROS.find((i) => i.id === id)?.name ?? id;
+  const currentLayout = resolveLayout(look.layout, look.theme);
+  /** Estructura con la que se vería un estilo según la elección actual del panel. */
+  const layoutFor = (themeId: string) => resolveLayout(look.layout, themeId);
 
   const update = async (patch: Partial<Look>, key: string, msg: string) => {
     setBusy(key);
@@ -154,18 +265,20 @@ export default function AparienciaAdmin() {
     <div className="space-y-8">
       <PageHeader
         title="Apariencia"
-        description="Cambie el estilo de toda la página y la animación del logotipo con un solo clic. Se publica al instante, sin tocar menús ni contenido."
-        actions={<Button variant="secondary" onClick={() => setPreview({ title: "Así se ve su página ahora", src: siteUrl({ vista_estilo: look.theme, vista_intro: currentIntro }) })}><Play className="size-4" /> Ver cómo queda</Button>}
+        description="Cambie el estilo, la estructura de toda la página y la animación del logotipo con un solo clic. Se publica al instante, sin tocar menús ni contenido."
+        actions={<Button variant="secondary" onClick={() => setPreview({ title: "Así se ve su página ahora", src: siteUrl({ vista_estilo: look.theme, vista_intro: currentIntro, vista_estructura: currentLayout }) })}><Play className="size-4" /> Ver cómo queda</Button>}
       />
 
       {/* Resumen actual */}
       <section className="grid gap-4 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-5 lg:grid-cols-[minmax(0,280px)_1fr]">
-        <ThemeThumb t={current} />
+        <LayoutThumb id={currentLayout} t={current} />
         <div className="flex flex-col justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">En uso ahora</p>
             <h2 className="mt-1 text-2xl font-bold">{current.name}</h2>
             <p className="mt-1 text-sm text-stone-600">
+              Estructura: <b>{look.layout === "auto" ? `Automática (${layoutName(currentLayout)})` : layoutName(currentLayout)}</b>
+              <br />
               Animación del logotipo: <b>{look.intro_style === "auto" ? `Automática (${introName(currentIntro)})` : introName(currentIntro)}</b>
             </p>
           </div>
@@ -199,8 +312,8 @@ export default function AparienciaAdmin() {
             const active = t.id === look.theme;
             return (
               <article key={t.id} className={`flex flex-col rounded-2xl border bg-white p-3 shadow-sm transition ${active ? "border-amber-400 ring-2 ring-amber-300" : "border-stone-200 hover:shadow-md"}`}>
-                <button type="button" onClick={() => setPreview({ title: `Vista previa: ${t.name}`, src: siteUrl({ vista_estilo: t.id, vista_intro: resolveIntro(look.intro_style, t.id) }) })} className="group relative block text-left" aria-label={`Vista previa de ${t.name}`}>
-                  <ThemeThumb t={t} />
+                <button type="button" onClick={() => setPreview({ title: `Vista previa: ${t.name}`, src: siteUrl({ vista_estilo: t.id, vista_intro: resolveIntro(look.intro_style, t.id), vista_estructura: layoutFor(t.id) }) })} className="group relative block text-left" aria-label={`Vista previa de ${t.name}`}>
+                  <ThemeThumb t={t} layout={layoutFor(t.id)} />
                   <span className="absolute inset-0 grid place-items-center rounded-xl bg-black/0 opacity-0 transition group-hover:bg-black/35 group-hover:opacity-100">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-sm font-semibold"><Play className="size-4" /> Vista previa</span>
                   </span>
@@ -216,14 +329,53 @@ export default function AparienciaAdmin() {
                 <p className="mt-1.5 flex-1 px-1 text-sm text-stone-600">{t.description}</p>
                 <div className="mt-3 flex flex-wrap items-center gap-1.5 px-1">
                   {t.decor && <Badge tone="blue">Decoración {t.decor.glyphs.slice(0, 2).join(" ")}</Badge>}
+                  <Badge tone="amber">Estructura: {layoutName(layoutFor(t.id))}</Badge>
                   <Badge>Animación: {introName(t.intro)}</Badge>
                 </div>
                 <div className="mt-3 grid grid-cols-2 gap-2">
-                  <Button variant="secondary" onClick={() => setPreview({ title: `Vista previa: ${t.name}`, src: siteUrl({ vista_estilo: t.id, vista_intro: resolveIntro(look.intro_style, t.id) }) })}>
+                  <Button variant="secondary" onClick={() => setPreview({ title: `Vista previa: ${t.name}`, src: siteUrl({ vista_estilo: t.id, vista_intro: resolveIntro(look.intro_style, t.id), vista_estructura: layoutFor(t.id) }) })}>
                     <Play className="size-4" /> Ver
                   </Button>
                   <Button onClick={() => update({ theme: t.id }, `t-${t.id}`, `Estilo “${t.name}” aplicado. Ya se ve en la página.`)} disabled={active} loading={busy === `t-${t.id}`}>
                     {active ? <><Check className="size-4" /> En uso</> : "Aplicar"}
+                  </Button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Estructuras */}
+      <section>
+        <h2 className="flex items-center gap-2 text-xl font-bold"><LayoutTemplate className="size-5 text-amber-600" /> Estructura de la página</h2>
+        <p className="mt-1 text-sm text-stone-500">
+          Cambia la disposición completa: encabezado, portada, forma de mostrar los menús, orden de las secciones y pie de página. Se combina con cualquier estilo de colores.
+        </p>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {[{ id: "auto" as const, name: "Automática", description: `Cada estilo usa la estructura que mejor le queda. Con “${current.name}”: ${layoutName(AUTO_LAYOUT[current.id] ?? "clasico")}.`, inspiration: "Recomendada" }, ...LAYOUTS].map((ly) => {
+            const active = (look.layout || "auto") === ly.id;
+            const shown: LayoutId = ly.id === "auto" ? (AUTO_LAYOUT[current.id] ?? "clasico") : ly.id;
+            return (
+              <article key={ly.id} className={`flex flex-col rounded-2xl border bg-white p-3 shadow-sm transition ${active ? "border-amber-400 ring-2 ring-amber-300" : "border-stone-200 hover:shadow-md"}`}>
+                <button type="button" onClick={() => setPreview({ title: `Estructura: ${ly.name}`, src: siteUrl({ vista_estilo: look.theme, vista_estructura: shown, vista_intro: "ninguna" }) })} className="group relative block text-left" aria-label={`Vista previa de la estructura ${ly.name}`}>
+                  <LayoutThumb id={shown} t={current} />
+                  <span className="absolute inset-0 grid place-items-center rounded-xl bg-black/0 opacity-0 transition group-hover:bg-black/35 group-hover:opacity-100">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-sm font-semibold"><Play className="size-4" /> Vista previa</span>
+                  </span>
+                  {active && <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-1 text-xs font-bold text-amber-950 shadow"><Check className="size-3.5" /> En uso</span>}
+                </button>
+                <div className="mt-3 px-1">
+                  <h3 className="flex flex-wrap items-center gap-2 font-bold">{ly.name}{ly.id === "auto" && <Badge tone="amber">Recomendada</Badge>}</h3>
+                  {ly.id !== "auto" && <p className="mt-0.5 text-xs font-medium text-amber-700">Ideal para: {ly.inspiration}</p>}
+                </div>
+                <p className="mt-1.5 flex-1 px-1 text-sm text-stone-600">{ly.description}</p>
+                <div className="mt-3 grid grid-cols-2 gap-2">
+                  <Button variant="secondary" onClick={() => setPreview({ title: `Estructura: ${ly.name}`, src: siteUrl({ vista_estilo: look.theme, vista_estructura: shown, vista_intro: "ninguna" }) })}>
+                    <Play className="size-4" /> Ver
+                  </Button>
+                  <Button onClick={() => update({ layout: ly.id }, `l-${ly.id}`, `Estructura “${ly.name}” aplicada. Ya se ve en la página.`)} disabled={active} loading={busy === `l-${ly.id}`}>
+                    {active ? <><Check className="size-4" /> En uso</> : "Usar"}
                   </Button>
                 </div>
               </article>
@@ -271,7 +423,7 @@ export default function AparienciaAdmin() {
       </section>
 
       <p className="rounded-2xl bg-amber-50 p-4 text-sm text-amber-900">
-        Consejo: active el estilo de temporada unos días antes de la fecha y vuelva a <b>Clásico Mi Choza</b> cuando termine. Los menús, precios, fotos y textos no cambian al cambiar de estilo.
+        Consejo: active el estilo de temporada unos días antes de la fecha y vuelva a <b>Clásico Mi Choza</b> cuando termine. Los menús, precios, fotos y textos no cambian al cambiar de estilo o de estructura.
       </p>
 
       <PreviewModal open={!!preview} onClose={() => setPreview(null)} title={preview?.title ?? ""} src={preview?.src ?? ""} />

@@ -8,6 +8,9 @@ import { WhatsAppIcon } from "@/components/ui/brand-icons";
 import { HeroSlides } from "@/components/site/hero-slides";
 import { SPACE_ICONS } from "@/components/site/icons";
 import { useLive, useSite } from "@/lib/live";
+import { L } from "@/components/site/layout-variant";
+import { HeroCartel, HeroCentrado, HeroDividido, HeroMarco, HeroMosaico, type HeroProps } from "@/components/home/heroes";
+import { FeaturedCarta, MenuPhotoCard, MenusBento, MenusLista, MenusTarjetas, MenusZigzag } from "@/components/home/blocks";
 import { qEvents, qFeatured, qGallery, qPromotions, qSpaces, type EventsSplit, type FeaturedItem } from "@/lib/queries";
 import type { GalleryImage, Promotion, Space } from "@/lib/types";
 
@@ -22,11 +25,23 @@ export function HomeView({ initial }: { initial: HomeData }) {
   const heroImages = (s.hero_images.length ? s.hero_images : ["hero/terraza-amerrisque.webp"]).map(mediaUrl);
   const galleryPreview = gallery.filter((g) => g.category !== "eventos").slice(0, 7);
   const nextEvent = events.upcoming[0];
+  const heroProps: HeroProps = {
+    s, menus, featured,
+    images: heroImages,
+    extra: [...gallery.map((g) => g.image), ...menus.map((m) => m.cover_image)].filter(Boolean).map((x) => mediaUrl(x as string)),
+  };
 
+  // Cada estructura (Panel → Apariencia) muestra su propia portada, bloques y orden de secciones.
   return (
-    <>
+    <div className="home flex flex-col">
       {/* ============ PORTADA ============ */}
-      <section className="scope-dark relative isolate flex min-h-[100svh] items-end overflow-hidden pb-28 pt-32 sm:items-center sm:pb-24">
+      <L show="elegante"><HeroCentrado {...heroProps} /></L>
+      <L show="dividido"><HeroDividido {...heroProps} /></L>
+      <L show="mosaico"><HeroMosaico {...heroProps} /></L>
+      <L show="cartel"><HeroCartel {...heroProps} /></L>
+      <L show="marco"><HeroMarco {...heroProps} /></L>
+      <L show="clasico">
+      <section className="scope-dark s-hero relative isolate flex min-h-[100svh] items-end overflow-hidden pb-28 pt-32 sm:items-center sm:pb-24">
         <HeroSlides images={heroImages} />
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
@@ -53,9 +68,10 @@ export function HomeView({ initial }: { initial: HomeData }) {
           </div>
         </div>
       </section>
+      </L>
 
       {/* ============ CINTA ============ */}
-      <div className="overflow-hidden border-y border-amber/15 bg-bark py-4" aria-hidden="true">
+      <div className="s-cinta overflow-hidden border-y border-amber/15 bg-bark py-4" aria-hidden="true">
         <div className="flex w-max animate-marquee gap-10 whitespace-nowrap font-label text-sm uppercase tracking-[0.3em] text-sand/70">
           {Array.from({ length: 2 }).map((_, k) => (
             <div key={k} className="flex gap-10">
@@ -68,35 +84,33 @@ export function HomeView({ initial }: { initial: HomeData }) {
       </div>
 
       {/* ============ MENÚS ============ */}
-      <section className="wood-lines py-20 sm:py-28">
+      <L show="elegante"><MenusZigzag menus={menus} /></L>
+      <L show="dividido"><MenusLista menus={menus} /></L>
+      <L show="mosaico"><MenusBento menus={menus} /></L>
+      <L show="marco"><MenusTarjetas menus={menus} /></L>
+      <L show="clasico cartel">
+      <section className="s-menus wood-lines py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Nuestros menús" title={<>Tres cocinas, <span className="text-gradient-amber">un mismo sabor</span></>} intro="Del restaurante familiar al Sports Bar y nuestro Ta' Rico: elija su menú y descubra precios actualizados." />
           <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {menus.map((m, i) => (
-              <Link key={m.id} href={`/menu/${m.slug}`} className="scope-dark reveal group relative isolate flex min-h-[22rem] flex-col justify-end overflow-hidden rounded-3xl border border-cream/10 p-7 sm:min-h-[26rem]">
-                <Image src={mediaUrl(m.cover_image)} alt={m.name} fill sizes="(min-width: 768px) 33vw, 100vw" className="-z-10 object-cover transition duration-700 group-hover:scale-105" />
-                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-night via-night/60 to-transparent" />
-                <span className="font-label text-xs uppercase tracking-[0.3em] text-amber">0{i + 1} · {m.subtitle}</span>
-                <h3 className="mt-2 font-display text-3xl font-semibold">{m.name}</h3>
-                <p className="mt-2 line-clamp-2 text-sm text-sand/85">{m.description}</p>
-                <span className="mt-5 inline-flex items-center gap-2 font-label text-sm uppercase tracking-[0.15em] text-cream">
-                  Ver menú <ArrowRight className="size-4 transition group-hover:translate-x-1" />
-                </span>
-              </Link>
-            ))}
+            {menus.map((m, i) => <MenuPhotoCard key={m.id} m={m} i={i} className="min-h-[22rem] sm:min-h-[26rem]" />)}
           </div>
         </div>
       </section>
 
+      </L>
+
       {/* ============ PLATOS ESTRELLA ============ */}
+      <L show="elegante dividido"><FeaturedCarta featured={featured} /></L>
       {featured.length > 0 && (
-        <section className="bg-bark py-20 sm:py-28">
+        <L show="clasico mosaico cartel marco">
+        <section className="s-featured bg-bark py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionHeading eyebrow="Recomendados de la casa" title="Platos estrella" intro="Los favoritos de nuestros clientes, preparados con las recetas que mantenemos desde la apertura." action={{ href: "/menu/mi-choza", label: "Menú completo" }} />
           </div>
           <div className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 sm:px-6 lg:mx-auto lg:grid lg:max-w-7xl lg:grid-cols-4 lg:overflow-visible lg:px-8">
             {featured.slice(0, 8).map((d) => (
-              <Link key={d.id} href={`/menu/${d.menu_slug}#plato-${d.id}`} className="reveal group w-[78vw] max-w-xs shrink-0 snap-start overflow-hidden rounded-3xl border border-cream/10 bg-night/60 sm:w-80 lg:w-auto lg:max-w-none">
+              <Link key={d.id} href={`/menu/${d.menu_slug}#plato-${d.id}`} className="fcard reveal group w-[78vw] max-w-xs shrink-0 snap-start overflow-hidden rounded-3xl border border-cream/10 bg-night/60 sm:w-80 lg:w-auto lg:max-w-none">
                 <div className="relative aspect-square overflow-hidden">
                   <Image src={mediaUrl(d.image)} alt={d.name} fill sizes="(min-width: 1024px) 25vw, 80vw" className="object-cover transition duration-700 group-hover:scale-105" />
                   <span className="absolute left-3 top-3 flex items-center gap-1 rounded-full bg-night/75 px-3 py-1 text-xs text-amber backdrop-blur"><Star className="size-3 fill-amber" /> Recomendado</span>
@@ -112,16 +126,17 @@ export function HomeView({ initial }: { initial: HomeData }) {
             ))}
           </div>
         </section>
+        </L>
       )}
 
       {/* ============ PROMOCIONES ============ */}
       {promos.length > 0 && (
-        <section className="py-20 sm:py-28">
+        <section className="s-promos py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionHeading eyebrow="Vigentes hoy" title="Promociones" action={{ href: "/promociones", label: "Ver todas" }} />
             <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {promos.slice(0, 3).map((p) => (
-                <article key={p.id} className="reveal group flex flex-col overflow-hidden rounded-3xl border border-cream/10 bg-bark">
+                <article key={p.id} className="pcard reveal group flex flex-col overflow-hidden rounded-3xl border border-cream/10 bg-bark">
                   <div className="relative aspect-[4/5] overflow-hidden bg-night">
                     <Image src={mediaUrl(p.image)} alt={p.title} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition duration-700 group-hover:scale-[1.03]" />
                     {p.badge && <span className="absolute right-4 top-4 rounded-full bg-ember px-4 py-1.5 font-label text-sm uppercase tracking-wider text-cream shadow-lg">{p.badge}</span>}
@@ -141,10 +156,10 @@ export function HomeView({ initial }: { initial: HomeData }) {
       )}
 
       {/* ============ ESPACIOS ============ */}
-      <section className="grain bg-bark py-20 sm:py-28">
+      <section className="s-spaces grain bg-bark py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Un lugar para cada momento" title="Nuestros espacios" intro="Rodeados de las cordilleras de Amerrisque, con áreas para comer en familia, ver el partido, cantar y celebrar." />
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="spaces-grid mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {spaces.map((sp) => {
               const Icon = SPACE_ICONS[sp.icon ?? ""] ?? SPACE_ICONS.sparkles;
               return (
@@ -162,9 +177,9 @@ export function HomeView({ initial }: { initial: HomeData }) {
       </section>
 
       {/* ============ HISTORIA ============ */}
-      <section className="wood-lines py-20 sm:py-28">
+      <section className="s-hist wood-lines py-20 sm:py-28">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
-          <div className="reveal relative">
+          <div className="hist-img reveal relative">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-cream/10">
               <Image src={mediaUrl(s.about_image)} alt="Fachada del Restaurante Mi Choza en Juigalpa" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
             </div>
@@ -198,7 +213,7 @@ export function HomeView({ initial }: { initial: HomeData }) {
 
       {/* ============ GALERÍA ============ */}
       {galleryPreview.length > 0 && (
-        <section className="bg-bark py-20 sm:py-28">
+        <section className="s-gallery bg-bark py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionHeading eyebrow="Galería" title="Se come con los ojos" action={{ href: "/galeria", label: "Ver galería" }} />
             <div className="mt-12 grid auto-rows-[9rem] grid-cols-2 gap-3 sm:auto-rows-[12rem] md:grid-cols-4">
@@ -215,7 +230,7 @@ export function HomeView({ initial }: { initial: HomeData }) {
       )}
 
       {/* ============ EVENTOS ============ */}
-      <section className="scope-dark relative isolate overflow-hidden py-20 sm:py-28">
+      <section className="s-events scope-dark relative isolate overflow-hidden py-20 sm:py-28">
         <Image src={mediaUrl("venue/fachada-noche.webp")} alt="" fill sizes="100vw" className="-z-10 object-cover" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-night via-night/90 to-night/60" />
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
@@ -244,7 +259,7 @@ export function HomeView({ initial }: { initial: HomeData }) {
       </section>
 
       {/* ============ VISÍTENOS ============ */}
-      <section className="bg-bark py-20 sm:py-28">
+      <section className="s-visit bg-bark py-20 sm:py-28">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-5 lg:px-8">
           <div className="reveal lg:col-span-2">
             <Eyebrow>Visítenos</Eyebrow>
@@ -277,6 +292,6 @@ export function HomeView({ initial }: { initial: HomeData }) {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

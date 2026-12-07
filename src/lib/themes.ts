@@ -225,6 +225,36 @@ export const THEMES: Theme[] = [
   },
 ];
 
+/* =========================================================
+   Estructuras de página: cambian la disposición, no solo los colores.
+   Inspiradas en patrones habituales de sitios de restaurantes.
+   ========================================================= */
+export type LayoutId = "clasico" | "elegante" | "dividido" | "mosaico" | "cartel" | "marco";
+
+export const LAYOUTS: { id: LayoutId; name: string; description: string; inspiration: string }[] = [
+  { id: "clasico", name: "Inmersiva", description: "Foto a pantalla completa con el texto abajo a la izquierda y tarjetas con foto.", inspiration: "Parrillas y steakhouses" },
+  { id: "elegante", name: "Alta cocina", description: "Logo centrado con el menú debajo, portada centrada, carta con precios punteados y secciones en zigzag.", inspiration: "Restaurantes gourmet y de fine dining" },
+  { id: "dividido", name: "Revista", description: "Portada dividida en dos: texto a un lado y foto al otro, con un plato destacado. Menús en lista numerada.", inspiration: "Bistrós y cafeterías modernas" },
+  { id: "mosaico", name: "Mosaico", description: "Título centrado y un collage de fotos tipo cuadrícula. Menús y espacios en bloques de distintos tamaños.", inspiration: "Restaurantes familiares y de playa" },
+  { id: "cartel", name: "Cartel", description: "Letras gigantes como un afiche, sellos girados, franjas en movimiento y tarjetas con borde grueso.", inspiration: "Bares, sports bar y fiestas" },
+  { id: "marco", name: "Enmarcada", description: "Encabezado flotante tipo cápsula, foto enmarcada con esquinas redondeadas y tarjeta de vidrio.", inspiration: "Restaurantes contemporáneos y lounges" },
+];
+
+/** Estructura sugerida para cada estilo (se usa cuando la estructura está en “Automática”). */
+export const AUTO_LAYOUT: Record<string, LayoutId> = {
+  clasico: "clasico", elegante: "elegante", gourmet: "elegante", mediterraneo: "dividido", marino: "marco",
+  tropical: "mosaico", moderno: "cartel", campestre: "dividido", nocturno: "marco", deportivo: "cartel",
+  navidad: "mosaico", purisima: "elegante", anionuevo: "marco", sanvalentin: "elegante", semanasanta: "dividido",
+  madres: "elegante", padre: "dividido", verano: "mosaico", estudiante: "cartel", patrio: "mosaico",
+  halloween: "cartel", fiestero: "cartel",
+};
+
+export const resolveLayout = (layout: string | null | undefined, theme: string | null | undefined): LayoutId => {
+  if (!layout || layout === "auto") return AUTO_LAYOUT[theme ?? ""] ?? "clasico";
+  return (LAYOUTS.some((l) => l.id === layout) ? layout : "clasico") as LayoutId;
+};
+export const layoutName = (id: string) => LAYOUTS.find((l) => l.id === id)?.name ?? id;
+
 export const DEFAULT_THEME = "clasico";
 export const themeById = (id?: string | null) => THEMES.find((t) => t.id === id) ?? THEMES[0];
 export const resolveIntro = (intro: string | null | undefined, theme: string | null | undefined): IntroId => {
@@ -256,7 +286,11 @@ const vars = (p: Palette, scheme: "light" | "dark") =>
 
 /** CSS de todos los estilos. Se activa con <html data-theme="id">. */
 export function buildThemeCss(): string {
-  return THEMES.map((t) => {
+  // Variantes de estructura: <L show="a b"> solo se ve si html[data-layout] es a o b
+  const lay = LAYOUTS.map((l) => `html[data-layout="${l.id}"] .lv:not([data-l~="${l.id}"]){display:none}`)
+    .concat(`html:not([data-layout]) .lv:not([data-l~="clasico"]){display:none}`)
+    .join("\n");
+  return lay + "\n" + THEMES.map((t) => {
     const sel = `html[data-theme="${t.id}"]`;
     const font = t.font ? `;--font-display:${FONT_VAR[t.font]}` : "";
     return [

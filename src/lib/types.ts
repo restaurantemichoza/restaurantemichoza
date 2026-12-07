@@ -32,6 +32,7 @@ export type Settings = {
   theme: string;
   intro_style: string;
   theme_decor: boolean;
+  layout: string;
   seo_title: string | null;
   seo_description: string | null;
   og_image: string | null;

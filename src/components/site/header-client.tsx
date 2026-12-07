@@ -35,16 +35,16 @@ export function HeaderClient({ phone, whatsapp }: { phone: string | null; whatsa
   return (
     <>
     <header
-      className={`scope-dark sticky top-0 z-40 transition-[background-color,box-shadow,backdrop-filter] duration-500 ${
+      className={`hdr scope-dark sticky top-0 z-40 transition-[background-color,box-shadow,backdrop-filter] duration-500 ${
         solid ? "bg-night/95 shadow-[0_1px_0_color-mix(in_oklab,var(--color-amber)_18%,transparent)] backdrop-blur-xl" : "bg-transparent"
-      } ${overHero ? "-mb-[4.5rem] sm:-mb-20" : ""}`}
+      } ${overHero ? "hdr-over -mb-[4.5rem] sm:-mb-20" : ""} ${solid ? "hdr-solid" : ""}`}
     >
-      <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-4 sm:h-20 sm:px-6 lg:px-8">
-        <Link href="/" className="relative z-10 flex shrink-0 items-center" aria-label="Restaurante Mi Choza — inicio">
+      <div className="hdr-in mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-4 sm:h-20 sm:px-6 lg:px-8">
+        <Link href="/" className="hdr-logo relative z-10 flex shrink-0 items-center" aria-label="Restaurante Mi Choza — inicio">
           <Image src={asset("/brand/logo.webp")} alt="Restaurante Mi Choza" width={694} height={183} priority className="h-10 w-auto sm:h-12" />
         </Link>
 
-        <nav aria-label="Principal" className="hidden lg:block">
+        <nav aria-label="Principal" className="hdr-nav hidden lg:block">
           <ul className="flex items-center gap-1">
             {NAV.map((n) => (
               <li key={n.href}>
@@ -62,7 +62,7 @@ export function HeaderClient({ phone, whatsapp }: { phone: string | null; whatsa
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="hdr-act flex items-center gap-2">
           <a href={telHref(phone)} className="hidden items-center gap-2 rounded-full px-3 py-2 text-sm text-cream/80 transition hover:text-amber md:flex">
             <Phone className="size-4" /> {phone}
           </a>

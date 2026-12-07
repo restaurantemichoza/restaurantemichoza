@@ -34,12 +34,12 @@ export function MenuView({ initial }: { initial: MenuWithCategories }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <section className="relative isolate overflow-hidden pb-10 pt-14 sm:pt-20">
+      <section className="page-hero relative isolate overflow-hidden pb-10 pt-14 sm:pt-20">
         <Image src={mediaUrl(menu.cover_image)} alt="" fill priority sizes="100vw" className="-z-10 object-cover opacity-40" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-night/60 via-night/85 to-night" />
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+        <div className="page-hero-in mx-auto max-w-5xl px-4 sm:px-6">
           <Eyebrow>{menu.subtitle ?? "Menú"}</Eyebrow>
-          <h1 className="mt-4 font-display text-5xl leading-none font-semibold tracking-tight sm:text-7xl">{menu.name}</h1>
+          <h1 className="page-title mt-4 font-display text-5xl leading-none font-semibold tracking-tight sm:text-7xl">{menu.name}</h1>
           {menu.description && <p className="mt-5 max-w-2xl text-lg text-sand/85">{menu.description}</p>}
           <nav aria-label="Otros menús" className="no-scrollbar -mx-4 mt-8 flex gap-2 overflow-x-auto px-4">
             {menus.map((m) => (

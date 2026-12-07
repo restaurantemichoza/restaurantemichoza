@@ -1,12 +1,13 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { Clock, LockKeyhole, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Clock, LockKeyhole, Mail, MapPin, Phone } from "lucide-react";
+import { L } from "./layout-variant";
 import { useSite } from "@/lib/live";
 import { formatWhatsapp, telHref, waHref } from "@/lib/format";
 import { FacebookIcon, InstagramIcon, TikTokIcon, WhatsAppIcon } from "@/components/ui/brand-icons";
 import { NAV } from "./nav-links";
-import { asset } from "@/lib/format";
+import { asset, mediaUrl } from "@/lib/format";
 
 export function Footer() {
   const { settings: s, menus } = useSite();
@@ -16,10 +17,48 @@ export function Footer() {
     { href: s.tiktok_url, label: "TikTok", Icon: TikTokIcon },
   ].filter((x) => x.href);
 
+  const reserve = waHref(s.whatsapp, "Hola Mi Choza, quisiera hacer una reservación.");
+
   return (
-    <footer className="scope-dark grain relative mt-0 border-t border-amber/10 bg-bark pb-24 md:pb-0">
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
-        <div className="space-y-5">
+    <>
+    {/* Cierre propio de cada estructura */}
+    <L show="cartel">
+      <section className="scope-dark relative overflow-hidden border-t-4 border-amber bg-night py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="font-label text-sm uppercase tracking-[0.3em] text-amber">Abierto 24 horas · 7 días</p>
+          <a href={reserve} target="_blank" rel="noopener" className="group mt-4 flex flex-wrap items-end justify-between gap-6">
+            <span className="font-label text-[clamp(3rem,11vw,9rem)] leading-[0.85] font-bold uppercase text-cream transition group-hover:text-amber">
+              ¿Nos vemos <span className="text-amber group-hover:text-cream">hoy?</span>
+            </span>
+            <span className="grid size-20 shrink-0 place-items-center rounded-full bg-amber text-ink shadow-[6px_6px_0_var(--color-ember)] transition group-hover:rotate-45 sm:size-28">
+              <ArrowUpRight className="size-9 sm:size-12" />
+            </span>
+          </a>
+        </div>
+      </section>
+    </L>
+    <L show="dividido marco mosaico">
+      <section className="bg-night px-3 py-14 sm:px-6 sm:py-20">
+        <div className="scope-dark relative isolate mx-auto max-w-7xl overflow-hidden rounded-[2rem] px-6 py-14 text-center sm:px-12 sm:py-20">
+          <Image src={mediaUrl("venue/fachada-noche.webp")} alt="" fill sizes="100vw" className="-z-10 object-cover" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-night via-night/80 to-night/50" />
+          <p className="font-label text-xs uppercase tracking-[0.3em] text-amber">Le esperamos</p>
+          <h2 className="mx-auto mt-4 max-w-3xl font-display text-4xl font-semibold leading-tight text-balance sm:text-6xl">Reserve su mesa en Mi Choza</h2>
+          <p className="mx-auto mt-4 max-w-xl text-sand/85">{s.hours_summary}. Escríbanos y le confirmamos al momento.</p>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <a href={reserve} target="_blank" rel="noopener" className="inline-flex items-center justify-center gap-2 rounded-full bg-amber px-7 py-4 font-label text-sm uppercase tracking-[0.14em] text-ink shadow-lg transition hover:-translate-y-0.5">
+              <WhatsAppIcon className="size-4" /> Reservar por WhatsApp
+            </a>
+            <a href={telHref(s.phone)} className="inline-flex items-center justify-center gap-2 rounded-full border border-cream/25 px-7 py-4 font-label text-sm uppercase tracking-[0.14em] text-cream transition hover:border-amber hover:text-amber">
+              <Phone className="size-4" /> {s.phone}
+            </a>
+          </div>
+        </div>
+      </section>
+    </L>
+    <footer className="ftr scope-dark grain relative mt-0 border-t border-amber/10 bg-bark pb-24 md:pb-0">
+      <div className="ftr-grid mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
+        <div className="ftr-brand space-y-5">
           <Image src={asset("/brand/logo-full.webp")} alt="Restaurante Mi Choza — Nicaragua limpia y verde" width={709} height={264} className="h-auto w-56" />
           <p className="text-sm leading-relaxed text-sand/80">{s.tagline}. Sabor chontaleño desde {s.founded_year ?? 1992}.</p>
           {socials.length > 0 && (
@@ -72,5 +111,6 @@ export function Footer() {
         </div>
       </div>
     </footer>
+    </>
   );
 }

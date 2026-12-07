@@ -40,7 +40,7 @@ export function MenuBrowser({ categories }: { categories: MenuCategory[] }) {
 
   return (
     <>
-      <div className="sticky top-[4.5rem] z-30 border-y border-amber/10 bg-night/90 backdrop-blur-xl sm:top-20">
+      <div className="sticky-under sticky top-[4.5rem] z-30 border-y border-amber/10 bg-night/90 backdrop-blur-xl sm:top-20">
         <div className="mx-auto max-w-5xl px-4 py-3 sm:px-6">
           <label className="relative block">
             <span className="sr-only">Buscar en el menú</span>
@@ -87,13 +87,13 @@ export function MenuBrowser({ categories }: { categories: MenuCategory[] }) {
                 <span className="mb-3 h-px flex-1 bg-gradient-to-r from-amber/50 to-transparent" />
               </div>
               {c.note && <p className="mt-2 text-sm text-sand/70">{c.note}</p>}
-              <ul className="mt-6 grid gap-x-10 gap-y-2 md:grid-cols-2">
+              <ul className="menu-items mt-6 grid gap-x-10 gap-y-2 md:grid-cols-2">
                 {c.menu_items.map((i) => {
                   const price = formatPrice(i.price, i.price_label);
                   return (
-                    <li key={i.id} id={`plato-${i.id}`} className={`group flex scroll-mt-48 gap-4 rounded-2xl p-3 transition hover:bg-cream/[0.04] ${i.is_available ? "" : "opacity-55"}`}>
+                    <li key={i.id} id={`plato-${i.id}`} className={`menu-item group flex scroll-mt-48 gap-4 rounded-2xl p-3 transition hover:bg-cream/[0.04] ${i.is_available ? "" : "opacity-55"}`}>
                       {i.image && (
-                        <div className="relative size-20 shrink-0 overflow-hidden rounded-xl sm:size-24">
+                        <div className="menu-thumb relative size-20 shrink-0 overflow-hidden rounded-xl sm:size-24">
                           <Image src={mediaUrl(i.image)} alt={i.name} fill sizes="96px" className="object-cover" />
                         </div>
                       )}

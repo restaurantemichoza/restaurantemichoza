@@ -13,7 +13,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     <SiteProvider initial={{ settings, menus }}>
       {/* Paletas de todos los estilos; se activa la elegida en Panel → Apariencia */}
       <style dangerouslySetInnerHTML={{ __html: buildThemeCss() }} />
-      <Intro look={{ theme: settings.theme ?? "clasico", intro: settings.intro_style ?? "auto", decor: settings.theme_decor !== false }} />
+      <Intro look={{ theme: settings.theme ?? "clasico", intro: settings.intro_style ?? "auto", decor: settings.theme_decor !== false, layout: settings.layout ?? "auto" }} />
       <LookSync />
       <ThemeDecor />
       <PreviewBar />

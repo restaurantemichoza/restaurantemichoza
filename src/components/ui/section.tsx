@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 export function Eyebrow({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <p className={`flex items-center gap-3 font-label text-xs uppercase tracking-[0.3em] text-amber ${className}`}>
+    <p className={`eyebrow flex items-center gap-3 font-label text-xs uppercase tracking-[0.3em] text-amber ${className}`}>
       <span className="h-px w-8 bg-amber/60" />
       {children}
     </p>
@@ -24,7 +24,7 @@ export function SectionHeading({
   align?: "left" | "center";
 }) {
   return (
-    <div className={`reveal flex flex-col gap-6 ${align === "center" ? "items-center text-center" : "md:flex-row md:items-end md:justify-between"}`}>
+    <div className={`sh reveal flex flex-col gap-6 ${align === "center" ? "items-center text-center" : "md:flex-row md:items-end md:justify-between"}`}>
       <div className={align === "center" ? "max-w-2xl" : "max-w-2xl"}>
         <Eyebrow className={align === "center" ? "justify-center" : ""}>{eyebrow}</Eyebrow>
         <h2 className="mt-4 font-display text-4xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-5xl">{title}</h2>
