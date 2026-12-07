@@ -53,10 +53,32 @@ export function Intro({ look }: { look: Look }) {
       "--r": `${((i * 97) % 540) - 270}deg`,
     } as React.CSSProperties;
   });
+  // Partículas del fondo temático (nieve, corazones, hojas…): posición, tamaño y ritmo
+  const motes = Array.from({ length: 24 }, (_, i) => {
+    const t = 5 + ((i * 37) % 50) / 10;
+    return {
+      "--x": `${(i * 41 + 7) % 100}%`,
+      "--y": `${(i * 29 + 11) % 88}%`,
+      "--t": `${t}s`,
+      "--d": `${-((i * 53) % 100) / 100 * t}s`,
+      "--s": `${0.75 + ((i * 7) % 9) / 10}rem`,
+      "--w": `${((i * 13) % 60) - 30}px`,
+    } as React.CSSProperties;
+  });
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: lookScript(look) }} />
       <div id="intro" className="scope-dark" aria-hidden="true">
+        <div className="intro-scene">
+          <span className="sc sc-a" />
+          <span className="sc sc-b" />
+          <span className="sc sc-c" />
+          <span className="sc sc-d" />
+          <span className="sc sc-v" />
+          {motes.map((m, i) => (
+            <span key={i} className="sc-p" style={m} />
+          ))}
+        </div>
         <span className="intro-ring" />
         {embers.map((e, i) => (
           <span key={i} className="ember" style={e} />

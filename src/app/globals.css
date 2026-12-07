@@ -354,10 +354,66 @@ body {
 /* ---------- Sin animación ---------- */
 [data-intro="ninguna"] #intro { display: none; }
 
+/* ---------- Fondos temáticos de la entrada (uno por estilo; ver lib/intro-scenes.ts) ---------- */
+#intro > .intro-scene, [data-intro] #intro > .intro-scene { display: none; position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; animation: sc-in .7s ease both; }
+#intro .intro-scene .sc { position: absolute; inset: 0; display: block; }
+#intro .intro-scene .sc-v { background: radial-gradient(ellipse min(60vw, 520px) min(34vh, 260px) at 50% 47%, rgb(0 0 0 / .85), rgb(0 0 0 / .45) 55%, transparent 100%); opacity: .7; }
+#intro .intro-scene::after { content: ""; position: absolute; inset: 0; background: radial-gradient(140% 110% at 50% 50%, transparent 55%, rgb(0 0 0 / .55)); }
+#intro .intro-scene .sc-p {
+  display: none; position: absolute; left: var(--x); line-height: 1; opacity: 0; will-change: transform, opacity;
+  user-select: none;
+}
+/* Con fondo temático, las chispas de la animación del logo se mantienen encima */
+#intro .ember { z-index: 1; }
+[data-intro="cortina"] #intro > .intro-scene { position: absolute; z-index: 1; animation: sc-in .7s ease both, intro-fade .6s ease 1.95s forwards; }
+[data-intro="cortina"] #intro > div { z-index: 2; }
+@keyframes sc-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sc-fall {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
+  10%, 85% { opacity: var(--o, 1); }
+  50% { transform: translate3d(var(--w), 58vh, 0) rotate(160deg); }
+  100% { opacity: 0; transform: translate3d(calc(var(--w) * -1), 116vh, 0) rotate(340deg); }
+}
+@keyframes sc-rise {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(.8); }
+  12%, 80% { opacity: var(--o, 1); }
+  50% { transform: translate3d(var(--w), -58vh, 0) scale(1); }
+  100% { opacity: 0; transform: translate3d(calc(var(--w) * -1), -118vh, 0) scale(1.1); }
+}
+@keyframes sc-drift {
+  0% { opacity: 0; transform: translate3d(0, 0, 0); }
+  10%, 88% { opacity: var(--o, 1); }
+  25% { transform: translate3d(28vw, calc(var(--w) * 1.4), 0); }
+  50% { transform: translate3d(56vw, 0, 0); }
+  75% { transform: translate3d(84vw, calc(var(--w) * -1.4), 0); }
+  100% { opacity: 0; transform: translate3d(118vw, 0, 0); }
+}
+@keyframes sc-twinkle {
+  0%, 100% { opacity: 0; transform: scale(.4) rotate(0deg); }
+  50% { opacity: var(--o, 1); transform: scale(1) rotate(45deg); }
+}
+@keyframes sc-pulse { from { opacity: .55; } to { opacity: 1; } }
+@keyframes sc-float { from { translate: 0 0; } to { translate: 2vmin -3vmin; } }
+@keyframes sc-frame { from { opacity: 0; scale: 1.06; } to { opacity: 1; scale: 1; } }
+@keyframes sc-sea { to { background-position-x: 1200px; } }
+@keyframes sc-sway { from { rotate: -4deg; } to { rotate: 4deg; } }
+@keyframes sc-palm { from { rotate: -2.5deg; } to { rotate: 2.5deg; } }
+@keyframes sc-slide-in { from { translate: 0 -120%; } to { translate: 0 0; } }
+@keyframes sc-blink { 50% { opacity: .55; } }
+@keyframes sc-spin { to { rotate: 360deg; } }
+@keyframes sc-firework { 0% { scale: .15; opacity: 0; } 12% { opacity: 1; } 70% { opacity: .85; } 100% { scale: 1.15; opacity: 0; } }
+@keyframes sc-beat { 0%, 100% { scale: 1; } 15% { scale: 1.07; } 30% { scale: .98; } 45% { scale: 1.05; } }
+@keyframes sc-sheen { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+@keyframes sc-fog { from { translate: -8% 0; } to { translate: 8% 0; } }
+@keyframes sc-beam { from { rotate: -14deg; } to { rotate: 14deg; } }
+@keyframes sc-steam { 0% { opacity: 0; transform: translateY(10%) scaleX(.7); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-25%) scaleX(1.4) skewX(8deg); } }
+@keyframes sc-sunup { from { transform: translateY(40%); opacity: 0; } to { transform: none; opacity: 1; } }
+
 @media (prefers-reduced-motion: reduce) {
   html #intro { animation: intro-fade .4s ease 1s forwards !important; }
   #intro * { animation-duration: .01ms !important; animation-delay: 0s !important; }
-  #intro::before, #intro::after, #intro .ember, #intro .intro-ring { display: none !important; }
+  #intro::before, #intro::after, #intro .ember, #intro .intro-ring, #intro .intro-scene .sc-p { display: none !important; }
+  #intro .intro-scene, #intro .intro-scene * { animation: none !important; }
   .animate-kenburns { animation: none !important; }
 }
 

@@ -1,3 +1,4 @@
+import { buildSceneCss } from "./intro-scenes";
 /**
  * Catálogo de estilos de la página y de animaciones del logotipo.
  * Es la única fuente de verdad: de aquí salen el CSS del sitio, las tarjetas
@@ -348,7 +349,7 @@ export function buildThemeCss(): string {
   const lay = LAYOUTS.map((l) => `html[data-layout="${l.id}"] .lv:not([data-l~="${l.id}"]){display:none}`)
     .concat(`html:not([data-layout]) .lv:not([data-l~="clasico"]){display:none}`)
     .join("\n");
-  return lay + "\n" + THEMES.map((t) => {
+  return lay + "\n" + buildSceneCss() + "\n" + THEMES.map((t) => {
     const sel = `html[data-theme="${t.id}"]`;
     const font = t.font ? `;--font-display:${FONT_VAR[t.font]}` : "";
     return [
