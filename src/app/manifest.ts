@@ -10,8 +10,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Restaurante, Sports Bar y eventos en Juigalpa, Chontales.",
     start_url: asset("/"),
     display: "standalone",
-    background_color: "#120a06",
-    theme_color: "#120a06",
+    background_color: "#ffffff",
+    theme_color: "#ff5a36",
     lang: "es-NI",
     icons: [
       { src: asset("/brand/icon-192.png"), sizes: "192x192", type: "image/png" },

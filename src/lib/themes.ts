@@ -78,6 +78,24 @@ const P = (
 export const THEMES: Theme[] = [
   // ======================= GENERALES =======================
   {
+    id: "brisa", name: "Brisa coral", group: "general", intro: "rapida", font: "grotesk",
+    description: "Blanco luminoso, coral y turquesa: limpio y moderno, como las mejores apps de comida.",
+    light: P("#ffffff", "#f6f7fb", "#eceff5", "#0f172a", "#475569", "#ff5a36", "#ff7a59", "#0fb5a6", "#16a34a", "#d63d1c", "#ffffff"),
+    dark: P("#0b1324", "#111c33", "#1a2744", "#f1f5f9", "#cbd5e1", "#ff6a4a", "#ff8a70", "#2dd4bf", "#4ade80", "#ff7a5c", "#ffffff"),
+  },
+  {
+    id: "cielo", name: "Cielo y sol", group: "general", intro: "deslizar", font: "grotesk",
+    description: "Azul cielo claro y amarillo sol: fresco, alegre y muy legible.",
+    light: P("#f8fbff", "#eef5ff", "#dce9fb", "#0b1f3a", "#475b78", "#2563eb", "#3b82f6", "#f5b301", "#16a34a", "#1d4ed8", "#ffffff"),
+    dark: P("#081427", "#0d1d38", "#13294d", "#eef5ff", "#bfd2ee", "#60a5fa", "#93c5fd", "#fcd34d", "#4ade80", "#7cb6ff", "#06101f"),
+  },
+  {
+    id: "menta", name: "Menta fresca", group: "general", intro: "deslizar", font: "grotesk",
+    description: "Menta, blanco y un toque de durazno: suave, natural y luminoso.",
+    light: P("#fbfefd", "#eefaf6", "#d9f2ea", "#0f2a24", "#4a645d", "#0f9f8a", "#14b8a6", "#ff8a65", "#16a34a", "#0b7c6b", "#ffffff"),
+    dark: P("#06201b", "#0a2b25", "#103830", "#ecfdf8", "#b9e2d7", "#2dd4bf", "#5eead4", "#ffab91", "#4ade80", "#5eead4", "#04201a"),
+  },
+  {
     id: "clasico", name: "Clásico Mi Choza", group: "general", intro: "clasico",
     description: "Madera, brasa y ámbar: los colores del logotipo.",
     light: P("#fbf6ee", "#f3e8d7", "#eadcc5", "#2a1a10", "#5c4636", "#e39a2d", "#efb04f", "#b9481a", "#4d7a2f", "#a85f0c", "#1b120c"),
@@ -296,6 +314,7 @@ export const LAYOUTS: { id: LayoutId; name: string; description: string; inspira
 
 /** Estructura sugerida para cada estilo (se usa cuando la estructura está en “Automática”). */
 export const AUTO_LAYOUT: Record<string, LayoutId> = {
+  brisa: "marco", cielo: "dividido", menta: "lateral",
   clasico: "clasico", elegante: "elegante", gourmet: "elegante", mediterraneo: "dividido", marino: "marco",
   tropical: "mosaico", moderno: "cartel", campestre: "dividido", nocturno: "marco", deportivo: "cartel",
   navidad: "mosaico", purisima: "elegante", anionuevo: "marco", sanvalentin: "elegante", semanasanta: "dividido",
@@ -311,7 +330,7 @@ export const resolveLayout = (layout: string | null | undefined, theme: string |
 };
 export const layoutName = (id: string) => LAYOUTS.find((l) => l.id === id)?.name ?? id;
 
-export const DEFAULT_THEME = "clasico";
+export const DEFAULT_THEME = "brisa";
 export const themeById = (id?: string | null) => THEMES.find((t) => t.id === id) ?? THEMES[0];
 export const resolveIntro = (intro: string | null | undefined, theme: string | null | undefined): IntroId => {
   if (!intro || intro === "auto") return themeById(theme).intro;

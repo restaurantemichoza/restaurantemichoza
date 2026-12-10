@@ -8,9 +8,9 @@ import type { Settings } from "@/lib/types";
 
 function Card({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-6">
+    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
       <h2 className="text-lg font-bold">{title}</h2>
-      {description && <p className="mt-1 text-sm text-stone-500">{description}</p>}
+      {description && <p className="mt-1 text-sm text-slate-500">{description}</p>}
       <div className="mt-5 grid gap-4 sm:grid-cols-2">{children}</div>
     </section>
   );
@@ -105,19 +105,19 @@ export default function AjustesAdmin() {
           {text("hero_title", "Título principal", { full: true })}
           {text("hero_subtitle", "Subtítulo", { area: true })}
           <div className="sm:col-span-2">
-            <span className="mb-1.5 block text-sm font-medium text-stone-700">Fotos de fondo (se alternan)</span>
+            <span className="mb-1.5 block text-sm font-medium text-slate-700">Fotos de fondo (se alternan)</span>
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
               {s.hero_images.map((img, i) => (
-                <div key={img + i} className="rounded-2xl border border-stone-200 p-2">
+                <div key={img + i} className="rounded-2xl border border-slate-200 p-2">
                   <ImageField label={`Foto ${i + 1}`} folder="hero" value={img} onChange={(p) => set("hero_images", p ? s.hero_images.map((x, j) => (j === i ? p : x)) : s.hero_images.filter((_, j) => j !== i))} />
                   <div className="mt-1 flex justify-center gap-1">
-                    <button type="button" onClick={() => moveHero(i, -1)} className="grid size-8 place-items-center rounded-lg hover:bg-stone-100" aria-label="Mover antes"><ArrowUp className="size-4 -rotate-90" /></button>
-                    <button type="button" onClick={() => moveHero(i, 1)} className="grid size-8 place-items-center rounded-lg hover:bg-stone-100" aria-label="Mover después"><ArrowDown className="size-4 -rotate-90" /></button>
+                    <button type="button" onClick={() => moveHero(i, -1)} className="grid size-8 place-items-center rounded-lg hover:bg-slate-100" aria-label="Mover antes"><ArrowUp className="size-4 -rotate-90" /></button>
+                    <button type="button" onClick={() => moveHero(i, 1)} className="grid size-8 place-items-center rounded-lg hover:bg-slate-100" aria-label="Mover después"><ArrowDown className="size-4 -rotate-90" /></button>
                   </div>
                 </div>
               ))}
               {s.hero_images.length < 6 && (
-                <div className="rounded-2xl border border-dashed border-stone-300 p-2">
+                <div className="rounded-2xl border border-dashed border-slate-300 p-2">
                   <ImageField label="Agregar foto" folder="hero" value={null} onChange={(p) => p && set("hero_images", [...s.hero_images, p])} />
                 </div>
               )}
@@ -146,7 +146,7 @@ export default function AjustesAdmin() {
         </Card>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-stone-200 bg-white/95 px-4 py-3 pb-[max(.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:left-72">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-4 py-3 pb-[max(.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:left-72">
         <div className="mx-auto flex max-w-6xl justify-end">
           <Button onClick={submit} loading={busy} className="w-full sm:w-auto">Guardar y publicar cambios</Button>
         </div>

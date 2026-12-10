@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowRight, BookOpen, CalendarDays, Images, Inbox, Settings, Tag } from "lucide-react";
+import { ArrowRight, BookOpen, CalendarDays, ChefHat, ClipboardList, Images, Inbox, QrCode, Settings, Tag, Wallet } from "lucide-react";
 import { useAdmin } from "@/components/admin/admin-context";
 import { PageHeader } from "@/components/admin/ui";
 
@@ -10,6 +10,19 @@ type Stats = { nuevos: number; platos: number; agotados: number; promos: number;
 export default function Dashboard() {
   const { sb, session } = useAdmin();
   const [st, setSt] = useState<Stats | null>(null);
+  const [live, setLive] = useState<{ nuevos: number; cocina: number; abiertas: number; mesas: number } | null>(null);
+
+  useEffect(() => {
+    (async () => {
+      const [a, b, c, d] = await Promise.all([
+        sb.from("orders").select("id", { count: "exact", head: true }).eq("status", "enviado"),
+        sb.from("orders").select("id", { count: "exact", head: true }).in("status", ["confirmado", "preparando"]),
+        sb.from("table_sessions").select("id", { count: "exact", head: true }).eq("status", "abierta"),
+        sb.from("dining_tables").select("id", { count: "exact", head: true }).eq("active", true),
+      ]);
+      setLive({ nuevos: a.count ?? 0, cocina: b.count ?? 0, abiertas: c.count ?? 0, mesas: d.count ?? 0 });
+    })();
+  }, [sb]);
 
   useEffect(() => {
     const count = async (table: string, f?: (q: ReturnType<typeof sb.from>["select"] extends (...a: never[]) => infer R ? R : never) => unknown) => {
@@ -45,9 +58,33 @@ export default function Dashboard() {
   return (
     <div>
       <PageHeader title={`${saludo} 👋`} description={`Bienvenido al panel de Restaurante Mi Choza · ${session?.user.email}`} />
+      <section className="mb-8 overflow-hidden rounded-3xl bg-gradient-to-br from-brand to-[#ff8a65] p-5 text-white shadow-lg shadow-brand/20 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-xl font-bold">Pedidos en vivo</h2>
+            <p className="text-sm text-white/85">{live?.mesas ? `${live.mesas} mesas con código QR` : "Cree las mesas y sus códigos QR para empezar a recibir pedidos."}</p>
+          </div>
+          <Link href={live?.mesas ? "/admin/comandas" : "/admin/mesas"} className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-white px-4 text-sm font-semibold text-brand-700 shadow-sm">{live?.mesas ? "Abrir comandas" : "Crear mesas"} <ArrowRight className="size-4" /></Link>
+        </div>
+        <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {[
+            { href: "/admin/comandas", label: "Por confirmar", value: live?.nuevos, Icon: ClipboardList },
+            { href: "/admin/cocina", label: "En cocina y bar", value: live?.cocina, Icon: ChefHat },
+            { href: "/admin/caja", label: "Mesas abiertas", value: live?.abiertas, Icon: Wallet },
+            { href: "/admin/mesas", label: "Mesas con QR", value: live?.mesas, Icon: QrCode },
+          ].map(({ href, label, value, Icon }) => (
+            <Link key={href} href={href} className="rounded-2xl bg-white/15 p-3 backdrop-blur transition hover:bg-white/25">
+              <Icon className="size-5 opacity-90" />
+              <p className="mt-2 text-2xl font-extrabold tabular-nums">{value ?? "–"}</p>
+              <p className="text-xs text-white/85">{label}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
         {cards.map(({ href, label, value, sub, Icon, tone }) => (
-          <Link key={href} href={href} className={`group rounded-2xl border border-stone-200 p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:p-5 ${tone ?? "bg-white"}`}>
+          <Link key={href} href={href} className={`group rounded-2xl border border-slate-200 p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:p-5 ${tone ?? "bg-white"}`}>
             <Icon className="size-6 opacity-70" />
             <p className="mt-4 text-3xl font-bold tabular-nums">{value ?? "–"}</p>
             <p className="mt-1 text-sm opacity-75">{label}</p>
@@ -56,9 +93,9 @@ export default function Dashboard() {
         ))}
       </div>
 
-      <section className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-5 sm:p-6">
+      <section className="mt-8 rounded-2xl border border-brand-200 bg-brand-50 p-5 sm:p-6">
         <h2 className="text-lg font-bold">¿Qué puede hacer desde aquí?</h2>
-        <ul className="mt-3 grid gap-2 text-sm text-stone-700 sm:grid-cols-2">
+        <ul className="mt-3 grid gap-2 text-sm text-slate-700 sm:grid-cols-2">
           {[
             ["/admin/menus", "Cambiar precios o marcar un plato como agotado"],
             ["/admin/promociones", "Publicar una promoción con fecha de vencimiento"],
@@ -67,10 +104,10 @@ export default function Dashboard() {
             ["/admin/ajustes", "Actualizar horario, teléfonos y la portada"],
             ["/admin/mensajes", "Responder cotizaciones por WhatsApp con un toque"],
           ].map(([href, t]) => (
-            <li key={href}><Link href={href} className="flex items-center gap-2 rounded-xl bg-white/70 px-3 py-2.5 hover:bg-white"><ArrowRight className="size-4 text-amber-600" />{t}</Link></li>
+            <li key={href}><Link href={href} className="flex items-center gap-2 rounded-xl bg-white/70 px-3 py-2.5 hover:bg-white"><ArrowRight className="size-4 text-brand-600" />{t}</Link></li>
           ))}
         </ul>
-        <p className="mt-4 text-xs text-stone-500">Todo lo que guarde se publica en el sitio al instante.</p>
+        <p className="mt-4 text-xs text-slate-500">Todo lo que guarde se publica en el sitio al instante.</p>
       </section>
     </div>
   );

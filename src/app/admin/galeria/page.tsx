@@ -38,7 +38,7 @@ function BulkUpload({ onDone }: { onDone: () => void }) {
   };
 
   return (
-    <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 sm:flex-row sm:items-end">
+    <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-brand-200 bg-brand-50 p-4 sm:flex-row sm:items-end">
       <Field label="Subir varias fotos a la categoría" className="sm:w-64">
         <select className={inputCls} value={cat} onChange={(e) => setCat(e.target.value)}>
           {CATS.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}

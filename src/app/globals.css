@@ -19,6 +19,16 @@
   --color-leaf: #5d8a3c;
   --color-ink: #1b120c;
 
+  /* Panel y pedidos en mesa: coral fresco y turquesa sobre blanco */
+  --color-brand: #ff5a36;
+  --color-brand-50: #fff3ef;
+  --color-brand-100: #ffe3d9;
+  --color-brand-200: #ffc5b3;
+  --color-brand-600: #ec4a26;
+  --color-brand-700: #c9381a;
+  --color-mint: #0fb5a6;
+  --color-mint-50: #e9fbf8;
+
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
   --font-label: var(--font-oswald), ui-sans-serif, system-ui, sans-serif;

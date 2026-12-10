@@ -1,35 +1,80 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import {
-  BookOpen, CalendarDays, CircleAlert, CircleCheck, ExternalLink, Images, Inbox, KeyRound, LayoutDashboard, LoaderCircle, LogOut, MapPinned, Menu as MenuIcon, Palette, Settings, Tag, X,
+  BarChart3, BookOpen, CalendarDays, ChefHat, CircleAlert, CircleCheck, ClipboardList, ExternalLink, Images, Inbox, KeyRound, LayoutDashboard,
+  LoaderCircle, LogOut, MapPinned, Menu as MenuIcon, Palette, QrCode, Settings, Tag, Users, Wallet, Wine, X,
 } from "lucide-react";
 import { AdminProvider, useAdmin } from "./admin-context";
 import { LoginForm } from "./login-form";
 import { Button } from "./ui";
 import { asset } from "@/lib/format";
+import { ROLE_LABEL, type StaffRole } from "@/lib/orders";
 
-export const ADMIN_NAV = [
-  { href: "/admin", label: "Inicio", Icon: LayoutDashboard },
-  { href: "/admin/mensajes", label: "Mensajes", Icon: Inbox },
-  { href: "/admin/menus", label: "Menús y platos", Icon: BookOpen },
-  { href: "/admin/promociones", label: "Promociones", Icon: Tag },
-  { href: "/admin/eventos", label: "Eventos", Icon: CalendarDays },
-  { href: "/admin/areas", label: "Espacios", Icon: MapPinned },
-  { href: "/admin/galeria", label: "Galería", Icon: Images },
-  { href: "/admin/apariencia", label: "Apariencia", Icon: Palette },
-  { href: "/admin/ajustes", label: "Información del sitio", Icon: Settings },
-  { href: "/admin/cuenta", label: "Mi cuenta", Icon: KeyRound },
+type NavItem = { href: string; label: string; Icon: typeof Inbox; roles: StaffRole[] };
+
+const MANAGERS: StaffRole[] = ["owner", "admin"];
+const CONTENT: StaffRole[] = ["owner", "admin", "editor"];
+
+export const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
+  {
+    title: "Pedidos en vivo",
+    items: [
+      { href: "/admin/comandas", label: "Comandas", Icon: ClipboardList, roles: [...MANAGERS, "mesero", "caja"] },
+      { href: "/admin/cocina", label: "Cocina", Icon: ChefHat, roles: [...MANAGERS, "cocina"] },
+      { href: "/admin/bar", label: "Bar", Icon: Wine, roles: [...MANAGERS, "bar"] },
+      { href: "/admin/caja", label: "Caja", Icon: Wallet, roles: [...MANAGERS, "caja", "mesero"] },
+    ],
+  },
+  {
+    title: "Gestión",
+    items: [
+      { href: "/admin/mesas", label: "Mesas y códigos QR", Icon: QrCode, roles: MANAGERS },
+      { href: "/admin/ventas", label: "Ventas", Icon: BarChart3, roles: MANAGERS },
+      { href: "/admin/personal", label: "Personal", Icon: Users, roles: MANAGERS },
+    ],
+  },
+  {
+    title: "Sitio web",
+    items: [
+      { href: "/admin", label: "Inicio", Icon: LayoutDashboard, roles: CONTENT },
+      { href: "/admin/mensajes", label: "Mensajes", Icon: Inbox, roles: CONTENT },
+      { href: "/admin/menus", label: "Menús y platos", Icon: BookOpen, roles: CONTENT },
+      { href: "/admin/promociones", label: "Promociones", Icon: Tag, roles: CONTENT },
+      { href: "/admin/eventos", label: "Eventos", Icon: CalendarDays, roles: CONTENT },
+      { href: "/admin/areas", label: "Espacios", Icon: MapPinned, roles: CONTENT },
+      { href: "/admin/galeria", label: "Galería", Icon: Images, roles: CONTENT },
+      { href: "/admin/apariencia", label: "Apariencia", Icon: Palette, roles: CONTENT },
+      { href: "/admin/ajustes", label: "Información del sitio", Icon: Settings, roles: CONTENT },
+    ],
+  },
+  {
+    title: "",
+    items: [{ href: "/admin/cuenta", label: "Mi cuenta", Icon: KeyRound, roles: ["owner", "admin", "editor", "mesero", "cocina", "bar", "caja"] }],
+  },
 ];
+
+/** Compatibilidad con código anterior */
+export const ADMIN_NAV = NAV_GROUPS.flatMap((g) => g.items);
+
+/** Pantalla de inicio de cada rol */
+export const HOME_BY_ROLE: Record<StaffRole, string> = {
+  owner: "/admin", admin: "/admin", editor: "/admin", mesero: "/admin/comandas", cocina: "/admin/cocina", bar: "/admin/bar", caja: "/admin/caja",
+};
+
+/** Pantallas a pantalla completa (tabletas de cocina y bar) */
+const FULLSCREEN = ["/admin/cocina", "/admin/bar"];
+
+const clean = (p: string) => (p.length > 1 ? p.replace(/\/+$/, "") : p);
 
 function Toasts() {
   const { toasts } = useAdmin();
   return (
     <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-4 z-[60] flex flex-col items-center gap-2 px-4">
       {toasts.map((t) => (
-        <div key={t.id} className={`pointer-events-auto flex max-w-md items-center gap-2 rounded-2xl px-4 py-3 text-sm font-medium shadow-xl ${t.kind === "ok" ? "bg-stone-900 text-white" : "bg-red-600 text-white"}`}>
+        <div key={t.id} className={`pointer-events-auto flex max-w-md items-center gap-2 rounded-2xl px-4 py-3 text-sm font-medium shadow-xl ${t.kind === "ok" ? "bg-slate-900 text-white" : "bg-rose-600 text-white"}`}>
           {t.kind === "ok" ? <CircleCheck className="size-5 shrink-0 text-emerald-400" /> : <CircleAlert className="size-5 shrink-0" />}
           {t.text}
         </div>
@@ -38,15 +83,34 @@ function Toasts() {
   );
 }
 
+function Logo({ className = "" }: { className?: string }) {
+  return (
+    <div className={`rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 p-4 ${className}`}>
+      <Image src={asset("/brand/logo.webp")} alt="Mi Choza" width={694} height={183} className="h-auto w-full" />
+    </div>
+  );
+}
+
 function Gate({ children }: { children: React.ReactNode }) {
-  const { session, isAdmin, loading, sb } = useAdmin();
-  const pathname = usePathname();
+  const { session, role, loading, sb } = useAdmin();
+  const pathname = clean(usePathname());
+  const router = useRouter();
   const [open, setOpen] = useState(false);
 
+  const allowed = (href: string) => !!role && ADMIN_NAV.some((n) => n.href === href && n.roles.includes(role));
+  const current = ADMIN_NAV.filter((n) => (n.href === "/admin" ? pathname === "/admin" : pathname.startsWith(n.href))).sort((a, b) => b.href.length - a.href.length)[0];
+  const canSee = !current || allowed(current.href);
+
+  // El personal entra directo a su pantalla
+  useEffect(() => {
+    if (role && pathname === "/admin" && !allowed("/admin")) router.replace(HOME_BY_ROLE[role]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [role, pathname]);
+
   if (pathname === "/admin/restablecer") return <>{children}</>;
-  if (loading) return <div className="grid min-h-dvh place-items-center"><LoaderCircle className="size-8 animate-spin text-amber-600" /></div>;
+  if (loading) return <div className="grid min-h-dvh place-items-center"><LoaderCircle className="size-8 animate-spin text-brand" /></div>;
   if (!session) return <LoginForm />;
-  if (!isAdmin)
+  if (!role)
     return (
       <div className="grid min-h-dvh place-items-center p-6 text-center">
         <div>
@@ -56,53 +120,75 @@ function Gate({ children }: { children: React.ReactNode }) {
       </div>
     );
 
+  const denied = (
+    <div className="grid min-h-[60dvh] place-items-center text-center">
+      <div>
+        <p className="text-lg font-semibold">Esta sección no está disponible para su rol ({ROLE_LABEL[role]}).</p>
+        <Link href={HOME_BY_ROLE[role]} className="mt-4 inline-flex min-h-10 items-center rounded-xl bg-slate-900 px-4 text-sm font-semibold text-white">Ir a mi pantalla</Link>
+      </div>
+    </div>
+  );
+
+  if (FULLSCREEN.includes(pathname)) return <>{canSee ? children : denied}</>;
+
   const isActive = (href: string) => (href === "/admin" ? pathname === "/admin" : pathname.startsWith(href));
+  const groups = NAV_GROUPS.map((g) => ({ ...g, items: g.items.filter((i) => allowed(i.href)) })).filter((g) => g.items.length);
 
   const nav = (
-    <nav className="flex flex-1 flex-col gap-1">
-      {ADMIN_NAV.map(({ href, label, Icon }) => (
-        <Link key={href} href={href} onClick={() => setOpen(false)} className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-medium transition ${isActive(href) ? "bg-amber-100 text-amber-900" : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"}`}>
-          <Icon className="size-5" /> {label}
-        </Link>
+    <nav className="flex flex-1 flex-col gap-5 overflow-y-auto">
+      {groups.map((g, gi) => (
+        <div key={gi}>
+          {g.title && <p className="mb-1.5 px-3 text-xs font-semibold text-slate-400">{g.title}</p>}
+          <div className="flex flex-col gap-0.5">
+            {g.items.map(({ href, label, Icon }) => (
+              <Link key={href} href={href} onClick={() => setOpen(false)} className={`flex items-center gap-3 rounded-xl px-3 py-2 text-[15px] font-medium transition ${isActive(href) ? "bg-brand-50 text-brand-700" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"}`}>
+                <Icon className={`size-[18px] ${isActive(href) ? "text-brand" : ""}`} /> {label}
+              </Link>
+            ))}
+          </div>
+        </div>
       ))}
-      <div className="mt-auto space-y-1 border-t border-stone-200 pt-3">
-        <a href="/" target="_blank" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-medium text-stone-600 hover:bg-stone-100"><ExternalLink className="size-5" /> Ver sitio web</a>
-        <button type="button" onClick={() => sb.auth.signOut()} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-medium text-stone-600 hover:bg-stone-100"><LogOut className="size-5" /> Cerrar sesión</button>
+      <div className="mt-auto space-y-0.5 border-t border-slate-200 pt-3">
+        <a href={asset("/")} target="_blank" className="flex items-center gap-3 rounded-xl px-3 py-2 text-[15px] font-medium text-slate-600 hover:bg-slate-100"><ExternalLink className="size-[18px]" /> Ver sitio web</a>
+        <button type="button" onClick={() => sb.auth.signOut()} className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-[15px] font-medium text-slate-600 hover:bg-slate-100"><LogOut className="size-[18px]" /> Cerrar sesión</button>
       </div>
     </nav>
   );
 
   return (
-    <div className="min-h-dvh lg:pl-72">
+    <div className="min-h-dvh lg:pl-72 print:!pl-0">
       {/* Barra superior móvil */}
-      <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-stone-200 bg-white/90 px-4 backdrop-blur lg:hidden">
-        <button type="button" onClick={() => setOpen(true)} className="grid size-10 place-items-center rounded-xl hover:bg-stone-100" aria-label="Abrir menú"><MenuIcon className="size-6" /></button>
+      <header className="sticky top-0 z-30 flex h-16 print:hidden items-center justify-between border-b border-slate-200 bg-white/90 px-4 backdrop-blur lg:hidden">
+        <button type="button" onClick={() => setOpen(true)} className="grid size-10 place-items-center rounded-xl hover:bg-slate-100" aria-label="Abrir menú"><MenuIcon className="size-6" /></button>
         <span className="font-bold">Panel Mi Choza</span>
-        <a href="/" target="_blank" className="grid size-10 place-items-center rounded-xl hover:bg-stone-100" aria-label="Ver sitio"><ExternalLink className="size-5" /></a>
+        <a href={asset("/")} target="_blank" className="grid size-10 place-items-center rounded-xl hover:bg-slate-100" aria-label="Ver sitio"><ExternalLink className="size-5" /></a>
       </header>
 
       {/* Lateral escritorio */}
-      <aside className="fixed inset-y-0 left-0 hidden w-72 flex-col border-r border-stone-200 bg-white p-5 lg:flex">
-        <div className="mb-6 rounded-2xl bg-[#120a06] p-4"><Image src={asset("/brand/logo.webp")} alt="Mi Choza" width={694} height={183} className="h-auto w-full" /></div>
+      <aside className="fixed inset-y-0 left-0 hidden w-72 print:!hidden flex-col border-r border-slate-200 bg-white p-5 lg:flex">
+        <Logo className="mb-6" />
         {nav}
-        <p className="mt-4 truncate text-xs text-stone-400">{session.user.email}</p>
+        <div className="mt-4 rounded-xl bg-slate-50 px-3 py-2">
+          <p className="truncate text-xs font-medium text-slate-700">{session.user.email}</p>
+          <p className="text-xs text-slate-400">{ROLE_LABEL[role]}</p>
+        </div>
       </aside>
 
       {/* Lateral móvil */}
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
-          <div className="absolute inset-0 bg-stone-950/40" onClick={() => setOpen(false)} />
+          <div className="absolute inset-0 bg-slate-950/40" onClick={() => setOpen(false)} />
           <aside className="absolute inset-y-0 left-0 flex w-[82vw] max-w-xs flex-col bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl">
             <div className="mb-6 flex items-center gap-3">
-              <div className="flex-1 rounded-2xl bg-[#120a06] p-3"><Image src={asset("/brand/logo.webp")} alt="Mi Choza" width={694} height={183} className="h-auto w-full" /></div>
-              <button type="button" onClick={() => setOpen(false)} className="grid size-10 place-items-center rounded-xl hover:bg-stone-100" aria-label="Cerrar menú"><X className="size-5" /></button>
+              <Logo className="flex-1 !p-3" />
+              <button type="button" onClick={() => setOpen(false)} className="grid size-10 place-items-center rounded-xl hover:bg-slate-100" aria-label="Cerrar menú"><X className="size-5" /></button>
             </div>
             {nav}
           </aside>
         </div>
       )}
 
-      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10 lg:px-10">{children}</main>
+      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10 lg:px-10 print:max-w-none print:p-0">{canSee ? children : denied}</main>
     </div>
   );
 }
@@ -110,7 +196,7 @@ function Gate({ children }: { children: React.ReactNode }) {
 export function AdminShell({ children }: { children: React.ReactNode }) {
   return (
     <AdminProvider>
-      <div className="min-h-dvh bg-[#f6f2eb] font-sans text-stone-900 [color-scheme:light]">
+      <div className="min-h-dvh bg-[#f6f7fb] font-sans text-slate-900 [color-scheme:light]">
         <Gate>{children}</Gate>
         <Toasts />
       </div>

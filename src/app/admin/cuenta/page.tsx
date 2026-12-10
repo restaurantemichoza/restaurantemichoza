@@ -25,7 +25,7 @@ export default function CuentaAdmin() {
   return (
     <div className="max-w-xl">
       <PageHeader title="Mi cuenta" description={`Sesión iniciada como ${session?.user.email}`} />
-      <form onSubmit={change} className="space-y-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+      <form onSubmit={change} className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
         <h2 className="font-semibold">Cambiar contraseña</h2>
         <Field label="Nueva contraseña" hint="Mínimo 10 caracteres. Use letras, números y símbolos.">
           <input className={inputCls} type="password" autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} />

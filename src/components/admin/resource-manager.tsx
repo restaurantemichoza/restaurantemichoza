@@ -135,15 +135,15 @@ export function ResourceManager({
         <ul className={layout === "grid" ? "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" : "space-y-3"}>
           {rows.map((row, idx) =>
             layout === "grid" ? (
-              <li key={row.id} className={`overflow-hidden rounded-2xl border bg-white shadow-sm ${row.active ? "border-stone-200" : "border-dashed border-stone-300 opacity-60"}`}>
-                <button type="button" onClick={() => { setEditing(row); setIsNew(false); }} className="block aspect-square w-full bg-stone-100">
+              <li key={row.id} className={`overflow-hidden rounded-2xl border bg-white shadow-sm ${row.active ? "border-slate-200" : "border-dashed border-slate-300 opacity-60"}`}>
+                <button type="button" onClick={() => { setEditing(row); setIsNew(false); }} className="block aspect-square w-full bg-slate-100">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   {imgField && <img src={mediaUrl(row[imgField.name] as string)} alt="" loading="lazy" className="size-full object-cover" />}
                 </button>
                 <div className="flex items-center justify-between gap-1 p-2">
-                  <p className="truncate text-xs text-stone-600">{String(row[titleField.name] ?? "")}</p>
+                  <p className="truncate text-xs text-slate-600">{String(row[titleField.name] ?? "")}</p>
                   <div className="flex shrink-0">
-                    <button type="button" onClick={() => toggleActive(row)} className="grid size-8 place-items-center rounded-lg hover:bg-stone-100" aria-label={row.active ? "Ocultar" : "Mostrar"}>
+                    <button type="button" onClick={() => toggleActive(row)} className="grid size-8 place-items-center rounded-lg hover:bg-slate-100" aria-label={row.active ? "Ocultar" : "Mostrar"}>
                       {row.active ? <Eye className="size-4" /> : <EyeOff className="size-4" />}
                     </button>
                     <button type="button" onClick={() => remove(row)} className="grid size-8 place-items-center rounded-lg text-red-600 hover:bg-red-50" aria-label="Eliminar"><Trash2 className="size-4" /></button>
@@ -151,31 +151,31 @@ export function ResourceManager({
                 </div>
               </li>
             ) : (
-              <li key={row.id} className={`flex items-center gap-3 rounded-2xl border bg-white p-3 shadow-sm sm:gap-4 ${row.active ? "border-stone-200" : "border-dashed border-stone-300"}`}>
+              <li key={row.id} className={`flex items-center gap-3 rounded-2xl border bg-white p-3 shadow-sm sm:gap-4 ${row.active ? "border-slate-200" : "border-dashed border-slate-300"}`}>
                 {sortable && (
                   <div className="flex flex-col">
-                    <button type="button" disabled={idx === 0} onClick={() => move(idx, -1)} className="grid size-7 place-items-center rounded-lg text-stone-500 hover:bg-stone-100 disabled:opacity-25" aria-label="Subir"><ArrowUp className="size-4" /></button>
-                    <button type="button" disabled={idx === rows.length - 1} onClick={() => move(idx, 1)} className="grid size-7 place-items-center rounded-lg text-stone-500 hover:bg-stone-100 disabled:opacity-25" aria-label="Bajar"><ArrowDown className="size-4" /></button>
+                    <button type="button" disabled={idx === 0} onClick={() => move(idx, -1)} className="grid size-7 place-items-center rounded-lg text-slate-500 hover:bg-slate-100 disabled:opacity-25" aria-label="Subir"><ArrowUp className="size-4" /></button>
+                    <button type="button" disabled={idx === rows.length - 1} onClick={() => move(idx, 1)} className="grid size-7 place-items-center rounded-lg text-slate-500 hover:bg-slate-100 disabled:opacity-25" aria-label="Bajar"><ArrowDown className="size-4" /></button>
                   </div>
                 )}
                 {imgField && (
-                  <div className="size-16 shrink-0 overflow-hidden rounded-xl bg-stone-100 sm:size-20">
+                  <div className="size-16 shrink-0 overflow-hidden rounded-xl bg-slate-100 sm:size-20">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     {row[imgField.name] ? <img src={mediaUrl(row[imgField.name] as string)} alt="" loading="lazy" className="size-full object-cover" /> : null}
                   </div>
                 )}
                 <div className={`min-w-0 flex-1 ${row.active ? "" : "opacity-60"}`}>
-                  <p className="truncate font-semibold text-stone-900">{String(row[titleField.name] ?? "")}</p>
-                  <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-stone-500">
+                  <p className="truncate font-semibold text-slate-900">{String(row[titleField.name] ?? "")}</p>
+                  <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
                     {!row.active && <Badge>Oculto</Badge>}
                     {renderMeta?.(row)}
                   </div>
                 </div>
                 <div className="flex shrink-0 items-center gap-1">
-                  <button type="button" onClick={() => toggleActive(row)} className="hidden size-10 place-items-center rounded-xl text-stone-500 hover:bg-stone-100 sm:grid" aria-label={row.active ? "Ocultar" : "Mostrar"} title={row.active ? "Ocultar del sitio" : "Mostrar en el sitio"}>
+                  <button type="button" onClick={() => toggleActive(row)} className="hidden size-10 place-items-center rounded-xl text-slate-500 hover:bg-slate-100 sm:grid" aria-label={row.active ? "Ocultar" : "Mostrar"} title={row.active ? "Ocultar del sitio" : "Mostrar en el sitio"}>
                     {row.active ? <Eye className="size-5" /> : <EyeOff className="size-5" />}
                   </button>
-                  <button type="button" onClick={() => { setEditing(row); setIsNew(false); }} className="grid size-10 place-items-center rounded-xl text-stone-700 hover:bg-stone-100" aria-label="Editar"><Pencil className="size-5" /></button>
+                  <button type="button" onClick={() => { setEditing(row); setIsNew(false); }} className="grid size-10 place-items-center rounded-xl text-slate-700 hover:bg-slate-100" aria-label="Editar"><Pencil className="size-5" /></button>
                   <button type="button" onClick={() => remove(row)} className="grid size-10 place-items-center rounded-xl text-red-600 hover:bg-red-50" aria-label="Eliminar"><Trash2 className="size-5" /></button>
                 </div>
               </li>

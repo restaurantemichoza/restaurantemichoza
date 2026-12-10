@@ -2,13 +2,19 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { Session, SupabaseClient } from "@supabase/supabase-js";
 import { browserClient } from "@/lib/supabase/browser";
+import type { StaffRole } from "@/lib/orders";
 
 type Toast = { id: number; kind: "ok" | "error"; text: string };
 
 type Ctx = {
   sb: SupabaseClient;
   session: Session | null;
+  /** Puede editar el contenido del sitio (dueño, administrador o editor) */
   isAdmin: boolean | null;
+  /** Dueño o administrador: personal, mesas y ventas */
+  isManager: boolean;
+  /** Rol de la persona en el personal (null si no es parte del personal) */
+  role: StaffRole | null;
   loading: boolean;
   /** El sitio lee los datos en vivo desde Supabase: lo guardado ya está publicado. */
   publish: () => Promise<void>;
@@ -21,7 +27,7 @@ const AdminCtx = createContext<Ctx | null>(null);
 export function AdminProvider({ children }: { children: React.ReactNode }) {
   const sb = useMemo(() => browserClient(), []);
   const [session, setSession] = useState<Session | null>(null);
-  const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
+  const [role, setRole] = useState<StaffRole | null>(null);
   const [loading, setLoading] = useState(true);
   const [toasts, setToasts] = useState<Toast[]>([]);
 
@@ -31,13 +37,13 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       if (!alive) return;
       setSession(s);
       if (!s) {
-        setIsAdmin(null);
+        setRole(null);
         setLoading(false);
         return;
       }
-      const { data } = await sb.rpc("is_admin");
+      const { data } = await sb.rpc("staff_role");
       if (!alive) return;
-      setIsAdmin(data === true);
+      setRole((data as StaffRole | null) ?? null);
       setLoading(false);
     };
     sb.auth.getSession().then(({ data }) => check(data.session));
@@ -59,7 +65,9 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
 
   const publish = useCallback(async () => {}, []);
 
-  return <AdminCtx value={{ sb, session, isAdmin, loading, publish, toast, toasts }}>{children}</AdminCtx>;
+  const isAdmin = session ? role === "owner" || role === "admin" || role === "editor" : null;
+  const isManager = role === "owner" || role === "admin";
+  return <AdminCtx value={{ sb, session, isAdmin, isManager, role, loading, publish, toast, toasts }}>{children}</AdminCtx>;
 }
 
 export function useAdmin() {

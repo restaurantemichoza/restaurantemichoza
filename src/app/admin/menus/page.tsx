@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, Eye, EyeOff, Pencil, Plus, Search, Star, Trash2 } from "lucide-react";
 import { useAdmin, useSaver } from "@/components/admin/admin-context";
 import { ImageField } from "@/components/admin/image-field";
+import { OptionsEditor, cleanOptions } from "@/components/admin/options-editor";
 import { Badge, Button, Empty, Field, Modal, PageHeader, Spinner, Toggle, inputCls } from "@/components/admin/ui";
 import { formatPrice, mediaUrl, slugify } from "@/lib/format";
 import type { Menu, MenuCategory, MenuItem } from "@/lib/types";
@@ -81,6 +82,7 @@ export default function MenusAdmin() {
       image: item.image ?? null,
       is_featured: !!item.is_featured,
       is_available: item.is_available ?? true,
+      options: cleanOptions(item.options),
     };
     const ok = await save(() =>
       item.id
@@ -102,7 +104,7 @@ export default function MenusAdmin() {
   const saveCat = async () => {
     if (!cat?.name?.trim()) return toast("Escriba el nombre de la categoría.", "error");
     setBusy(true);
-    const payload = { menu_id: cat.menu_id, name: cat.name.trim(), note: cat.note?.trim() || null, active: cat.active ?? true };
+    const payload = { menu_id: cat.menu_id, name: cat.name.trim(), note: cat.note?.trim() || null, active: cat.active ?? true, station: cat.station ?? "cocina" };
     const ok = await save(() => (cat.id ? sb.from("menu_categories").update(payload).eq("id", cat.id) : sb.from("menu_categories").insert({ ...payload, sort: cats?.length ?? 0 })));
     setBusy(false);
     if (ok) { setCat(null); loadCats(); }
@@ -140,24 +142,24 @@ export default function MenusAdmin() {
       {/* Pestañas de menús */}
       <div className="no-scrollbar -mx-1 mb-5 flex gap-2 overflow-x-auto px-1">
         {menus.map((m) => (
-          <button key={m.id} type="button" onClick={() => setMenuId(m.id)} className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold ${m.id === menuId ? "bg-stone-900 text-white" : "bg-white text-stone-600 ring-1 ring-stone-200"} ${m.active ? "" : "opacity-60"}`}>
+          <button key={m.id} type="button" onClick={() => setMenuId(m.id)} className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold ${m.id === menuId ? "bg-slate-900 text-white" : "bg-white text-slate-600 ring-1 ring-slate-200"} ${m.active ? "" : "opacity-60"}`}>
             {m.name}
           </button>
         ))}
       </div>
 
       {current && (
-        <div className="mb-6 flex flex-col gap-4 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center">
-          <div className="size-16 shrink-0 overflow-hidden rounded-xl bg-stone-100">
+        <div className="mb-6 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center">
+          <div className="size-16 shrink-0 overflow-hidden rounded-xl bg-slate-100">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             {current.cover_image && <img src={mediaUrl(current.cover_image)} alt="" className="size-full object-cover" />}
           </div>
           <div className="min-w-0 flex-1">
             <p className="font-semibold">{current.name} {!current.active && <Badge>Oculto</Badge>}</p>
-            <p className="truncate text-sm text-stone-500">/menu/{current.slug} · {current.subtitle}</p>
+            <p className="truncate text-sm text-slate-500">/menu/{current.slug} · {current.subtitle}</p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <a href={`/menu/${current.slug}`} target="_blank" className="inline-flex min-h-10 items-center rounded-xl px-3 text-sm font-semibold text-stone-600 hover:bg-stone-100">Ver en el sitio</a>
+            <a href={`/menu/${current.slug}`} target="_blank" className="inline-flex min-h-10 items-center rounded-xl px-3 text-sm font-semibold text-slate-600 hover:bg-slate-100">Ver en el sitio</a>
             <Button variant="secondary" onClick={() => setMenu(current)}><Pencil className="size-4" /> Datos del menú</Button>
             <Button variant="ghost" className="text-red-600" onClick={() => deleteMenu(current)}><Trash2 className="size-4" /></Button>
           </div>
@@ -167,7 +169,7 @@ export default function MenusAdmin() {
       {current && (
         <div className="mb-5 flex flex-col gap-3 sm:flex-row">
           <label className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-stone-400" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
             <input className={`${inputCls} pl-9`} placeholder="Buscar plato en este menú…" value={q} onChange={(e) => setQ(e.target.value)} />
           </label>
           <Button onClick={() => setCat({ menu_id: current.id, active: true })}><Plus className="size-4" /> Nueva categoría</Button>
@@ -181,46 +183,46 @@ export default function MenusAdmin() {
       ) : (
         <div className="space-y-5">
           {shownCats.map((c, ci) => (
-            <section key={c.id} className={`overflow-hidden rounded-2xl border bg-white shadow-sm ${c.active ? "border-stone-200" : "border-dashed border-stone-300"}`}>
-              <header className="flex flex-wrap items-center gap-2 border-b border-stone-100 bg-stone-50/80 px-4 py-3">
+            <section key={c.id} className={`overflow-hidden rounded-2xl border bg-white shadow-sm ${c.active ? "border-slate-200" : "border-dashed border-slate-300"}`}>
+              <header className="flex flex-wrap items-center gap-2 border-b border-slate-100 bg-slate-50/80 px-4 py-3">
                 {!q && (
                   <div className="flex">
-                    <button type="button" disabled={ci === 0} onClick={() => reorder("menu_categories", cats!, ci, -1)} className="grid size-8 place-items-center rounded-lg text-stone-500 hover:bg-stone-200 disabled:opacity-25" aria-label="Subir categoría"><ArrowUp className="size-4" /></button>
-                    <button type="button" disabled={ci === cats!.length - 1} onClick={() => reorder("menu_categories", cats!, ci, 1)} className="grid size-8 place-items-center rounded-lg text-stone-500 hover:bg-stone-200 disabled:opacity-25" aria-label="Bajar categoría"><ArrowDown className="size-4" /></button>
+                    <button type="button" disabled={ci === 0} onClick={() => reorder("menu_categories", cats!, ci, -1)} className="grid size-8 place-items-center rounded-lg text-slate-500 hover:bg-slate-200 disabled:opacity-25" aria-label="Subir categoría"><ArrowUp className="size-4" /></button>
+                    <button type="button" disabled={ci === cats!.length - 1} onClick={() => reorder("menu_categories", cats!, ci, 1)} className="grid size-8 place-items-center rounded-lg text-slate-500 hover:bg-slate-200 disabled:opacity-25" aria-label="Bajar categoría"><ArrowDown className="size-4" /></button>
                   </div>
                 )}
                 <div className="mr-auto min-w-0">
-                  <h2 className="font-bold text-stone-900">{c.name} <span className="font-normal text-stone-400">({c.menu_items.length})</span> {!c.active && <Badge>Oculta</Badge>}</h2>
-                  {c.note && <p className="truncate text-xs text-stone-500">{c.note}</p>}
+                  <h2 className="font-bold text-slate-900">{c.name} <span className="font-normal text-slate-400">({c.menu_items.length})</span> <Badge tone={c.station === "bar" ? "mint" : "brand"}>{c.station === "bar" ? "Va al bar" : "Va a cocina"}</Badge> {!c.active && <Badge>Oculta</Badge>}</h2>
+                  {c.note && <p className="truncate text-xs text-slate-500">{c.note}</p>}
                 </div>
-                <button type="button" onClick={() => setCat(c)} className="grid size-9 place-items-center rounded-lg hover:bg-stone-200" aria-label="Editar categoría"><Pencil className="size-4" /></button>
+                <button type="button" onClick={() => setCat(c)} className="grid size-9 place-items-center rounded-lg hover:bg-slate-200" aria-label="Editar categoría"><Pencil className="size-4" /></button>
                 <button type="button" onClick={() => deleteCat(c)} className="grid size-9 place-items-center rounded-lg text-red-600 hover:bg-red-50" aria-label="Eliminar categoría"><Trash2 className="size-4" /></button>
                 <Button variant="secondary" className="!min-h-9 text-xs" onClick={() => setItem({ category_id: c.id, is_available: true })}><Plus className="size-4" /> Plato</Button>
               </header>
-              <ul className="divide-y divide-stone-100">
+              <ul className="divide-y divide-slate-100">
                 {c.menu_items.map((i, ii) => (
                   <li key={i.id} className={`flex items-center gap-3 px-3 py-2.5 sm:px-4 ${i.is_available ? "" : "bg-red-50/40"}`}>
                     {!q && (
                       <div className="hidden flex-col sm:flex">
-                        <button type="button" disabled={ii === 0} onClick={() => reorder("menu_items", c.menu_items, ii, -1)} className="grid size-6 place-items-center rounded text-stone-400 hover:bg-stone-100 disabled:opacity-25" aria-label="Subir"><ArrowUp className="size-3.5" /></button>
-                        <button type="button" disabled={ii === c.menu_items.length - 1} onClick={() => reorder("menu_items", c.menu_items, ii, 1)} className="grid size-6 place-items-center rounded text-stone-400 hover:bg-stone-100 disabled:opacity-25" aria-label="Bajar"><ArrowDown className="size-3.5" /></button>
+                        <button type="button" disabled={ii === 0} onClick={() => reorder("menu_items", c.menu_items, ii, -1)} className="grid size-6 place-items-center rounded text-slate-400 hover:bg-slate-100 disabled:opacity-25" aria-label="Subir"><ArrowUp className="size-3.5" /></button>
+                        <button type="button" disabled={ii === c.menu_items.length - 1} onClick={() => reorder("menu_items", c.menu_items, ii, 1)} className="grid size-6 place-items-center rounded text-slate-400 hover:bg-slate-100 disabled:opacity-25" aria-label="Bajar"><ArrowDown className="size-3.5" /></button>
                       </div>
                     )}
                     <button type="button" onClick={() => setItem(i)} className="flex min-w-0 flex-1 items-center gap-3 text-left">
-                      <div className="size-12 shrink-0 overflow-hidden rounded-lg bg-stone-100">
+                      <div className="size-12 shrink-0 overflow-hidden rounded-lg bg-slate-100">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         {i.image && <img src={mediaUrl(i.image)} alt="" loading="lazy" className="size-full object-cover" />}
                       </div>
                       <div className="min-w-0">
-                        <p className="truncate font-medium text-stone-900">{i.name}</p>
-                        <p className="text-sm text-stone-500">
+                        <p className="truncate font-medium text-slate-900">{i.name}</p>
+                        <p className="text-sm text-slate-500">
                           {formatPrice(i.price, i.price_label) ?? "Sin precio"}
                           {!i.is_available && <span className="ml-2 font-semibold text-red-600">· Agotado</span>}
                         </p>
                       </div>
                     </button>
-                    <button type="button" onClick={() => quickItem(i, { is_featured: !i.is_featured }, i.is_featured ? "Ya no es recomendado" : "Marcado como recomendado")} className={`grid size-10 place-items-center rounded-xl ${i.is_featured ? "text-amber-500" : "text-stone-300 hover:text-stone-500"}`} aria-label="Recomendado" title="Recomendado (aparece en inicio)">
-                      <Star className={`size-5 ${i.is_featured ? "fill-amber-400" : ""}`} />
+                    <button type="button" onClick={() => quickItem(i, { is_featured: !i.is_featured }, i.is_featured ? "Ya no es recomendado" : "Marcado como recomendado")} className={`grid size-10 place-items-center rounded-xl ${i.is_featured ? "text-brand" : "text-slate-300 hover:text-slate-500"}`} aria-label="Recomendado" title="Recomendado (aparece en inicio)">
+                      <Star className={`size-5 ${i.is_featured ? "fill-brand" : ""}`} />
                     </button>
                     <button type="button" onClick={() => quickItem(i, { is_available: !i.is_available }, i.is_available ? "Marcado como agotado" : "Disponible de nuevo")} className={`grid size-10 place-items-center rounded-xl ${i.is_available ? "text-emerald-600" : "text-red-500"}`} aria-label={i.is_available ? "Marcar agotado" : "Marcar disponible"} title={i.is_available ? "Disponible (toque para marcar agotado)" : "Agotado (toque para marcar disponible)"}>
                       {i.is_available ? <Eye className="size-5" /> : <EyeOff className="size-5" />}
@@ -228,7 +230,7 @@ export default function MenusAdmin() {
                     <button type="button" onClick={() => deleteItem(i)} className="hidden size-10 place-items-center rounded-xl text-red-500 hover:bg-red-50 sm:grid" aria-label="Eliminar plato"><Trash2 className="size-5" /></button>
                   </li>
                 ))}
-                {c.menu_items.length === 0 && <li className="px-4 py-6 text-center text-sm text-stone-500">Sin platos todavía.</li>}
+                {c.menu_items.length === 0 && <li className="px-4 py-6 text-center text-sm text-slate-500">Sin platos todavía.</li>}
               </ul>
             </section>
           ))}
@@ -268,6 +270,7 @@ export default function MenusAdmin() {
               </select>
             </Field>
             <div className="sm:col-span-2"><ImageField label="Foto del plato (opcional)" folder="dishes" aspect="aspect-square max-w-[14rem]" value={item.image ?? null} onChange={(p) => setItem({ ...item, image: p })} /></div>
+            <div className="rounded-2xl bg-slate-100/70 p-3 sm:col-span-2"><OptionsEditor value={item.options ?? []} onChange={(v) => setItem({ ...item, options: v })} /></div>
             <div className="sm:col-span-2"><Toggle label="Disponible" description="Desactívelo cuando se agote: se mostrará como “Agotado por hoy”." checked={item.is_available ?? true} onChange={(v) => setItem({ ...item, is_available: v })} /></div>
             <div className="sm:col-span-2"><Toggle label="Recomendado de la casa" description="Aparece en “Platos estrella” de la página de inicio (mejor si tiene foto)." checked={!!item.is_featured} onChange={(v) => setItem({ ...item, is_featured: v })} /></div>
           </div>
@@ -280,6 +283,14 @@ export default function MenusAdmin() {
           <div className="space-y-4">
             <Field label="Nombre *"><input className={inputCls} value={cat.name ?? ""} onChange={(e) => setCat({ ...cat, name: e.target.value })} placeholder="Ej.: Mariscos" /></Field>
             <Field label="Nota (opcional)" hint="Se muestra debajo del título. Ej.: Incluye dos acompañamientos."><textarea className={inputCls} rows={2} value={cat.note ?? ""} onChange={(e) => setCat({ ...cat, note: e.target.value })} /></Field>
+            <div>
+              <p className="mb-1.5 text-sm font-medium text-slate-700">¿Quién prepara los pedidos de esta categoría?</p>
+              <div className="grid grid-cols-2 gap-2">
+                {(["cocina", "bar"] as const).map((st) => (
+                  <button key={st} type="button" onClick={() => setCat({ ...cat, station: st })} className={`min-h-11 rounded-xl text-sm font-semibold ring-1 ${(cat.station ?? "cocina") === st ? "bg-brand-50 text-brand-700 ring-2 ring-brand" : "bg-white ring-slate-200"}`}>{st === "cocina" ? "Cocina" : "Bar"}</button>
+                ))}
+              </div>
+            </div>
             <Toggle label="Visible en el sitio" checked={cat.active ?? true} onChange={(v) => setCat({ ...cat, active: v })} />
           </div>
         )}

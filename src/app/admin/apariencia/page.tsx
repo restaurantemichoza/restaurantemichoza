@@ -262,7 +262,7 @@ function PreviewModal({ open, onClose, title, src }: { open: boolean; onClose: (
       wide
       footer={
         <>
-          <a href={src.replace("&embed=1", "")} target="_blank" rel="noopener" className="mr-auto inline-flex items-center gap-1.5 text-sm font-medium text-stone-600 hover:text-stone-900">
+          <a href={src.replace("&embed=1", "")} target="_blank" rel="noopener" className="mr-auto inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900">
             <ExternalLink className="size-4" /> Abrir en pestaña nueva
           </a>
           <Button variant="secondary" onClick={() => setN((x) => x + 1)}><RotateCcw className="size-4" /> Repetir</Button>
@@ -270,14 +270,14 @@ function PreviewModal({ open, onClose, title, src }: { open: boolean; onClose: (
         </>
       }
     >
-      <div className="mb-3 inline-flex rounded-xl bg-stone-100 p-1 text-sm">
+      <div className="mb-3 inline-flex rounded-xl bg-slate-100 p-1 text-sm">
         {([["desk", "Computadora", Monitor], ["phone", "Celular", Smartphone]] as const).map(([id, label, Icon]) => (
-          <button key={id} type="button" onClick={() => setDevice(id)} className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium ${device === id ? "bg-white shadow-sm" : "text-stone-500"}`}>
+          <button key={id} type="button" onClick={() => setDevice(id)} className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium ${device === id ? "bg-white shadow-sm" : "text-slate-500"}`}>
             <Icon className="size-4" /> {label}
           </button>
         ))}
       </div>
-      <div className="grid place-items-center overflow-hidden rounded-2xl bg-stone-900 p-2 sm:p-3">
+      <div className="grid place-items-center overflow-hidden rounded-2xl bg-slate-900 p-2 sm:p-3">
         {open && (
           <iframe
             key={`${src}-${n}-${device}`}
@@ -331,13 +331,13 @@ export default function AparienciaAdmin() {
       />
 
       {/* Resumen actual */}
-      <section className="grid gap-4 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-5 lg:grid-cols-[minmax(0,280px)_1fr]">
+      <section className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 lg:grid-cols-[minmax(0,280px)_1fr]">
         <LayoutThumb id={currentLayout} t={current} />
         <div className="flex flex-col justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">En uso ahora</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">En uso ahora</p>
             <h2 className="mt-1 text-2xl font-bold">{current.name}</h2>
-            <p className="mt-1 text-sm text-stone-600">
+            <p className="mt-1 text-sm text-slate-600">
               Estructura: <b>{look.layout === "auto" ? `Automática (${layoutName(currentLayout)})` : layoutName(currentLayout)}</b>
               <br />
               Animación del logotipo: <b>{look.intro_style === "auto" ? `Automática (${introName(currentIntro)})` : introName(currentIntro)}</b>
@@ -356,12 +356,12 @@ export default function AparienciaAdmin() {
       <section>
         <div className="flex flex-col gap-3 xl:flex-row xl:items-end xl:justify-between">
           <div>
-            <h2 className="flex items-center gap-2 text-xl font-bold"><Layers className="size-5 text-amber-600" /> Estilo de la página</h2>
-            <p className="mt-1 text-sm text-stone-500">Colores, tipografía y decoración de todo el sitio. Funciona en modo claro y oscuro, en celular y computadora.</p>
+            <h2 className="flex items-center gap-2 text-xl font-bold"><Layers className="size-5 text-brand-600" /> Estilo de la página</h2>
+            <p className="mt-1 text-sm text-slate-500">Colores, tipografía y decoración de todo el sitio. Funciona en modo claro y oscuro, en celular y computadora.</p>
           </div>
           <div className="no-scrollbar -mx-1 flex shrink-0 gap-1 overflow-x-auto px-1">
             {([["todos", `Todos (${THEMES.length})`], ["general", "Generales"], ["temporada", "Temporadas y fechas"]] as const).map(([id, label]) => (
-              <button key={id} type="button" onClick={() => setTab(id)} className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium transition ${tab === id ? "bg-stone-900 text-white" : "bg-white text-stone-600 ring-1 ring-stone-200 hover:bg-stone-50"}`}>
+              <button key={id} type="button" onClick={() => setTab(id)} className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium transition ${tab === id ? "bg-slate-900 text-white" : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50"}`}>
                 {label}
               </button>
             ))}
@@ -372,22 +372,22 @@ export default function AparienciaAdmin() {
           {list.map((t) => {
             const active = t.id === look.theme;
             return (
-              <article key={t.id} className={`flex flex-col rounded-2xl border bg-white p-3 shadow-sm transition ${active ? "border-amber-400 ring-2 ring-amber-300" : "border-stone-200 hover:shadow-md"}`}>
+              <article key={t.id} className={`flex flex-col rounded-2xl border bg-white p-3 shadow-sm transition ${active ? "border-brand ring-2 ring-brand-200" : "border-slate-200 hover:shadow-md"}`}>
                 <button type="button" onClick={() => setPreview({ title: `Vista previa: ${t.name}`, src: siteUrl({ vista_estilo: t.id, vista_intro: resolveIntro(look.intro_style, t.id), vista_estructura: layoutFor(t.id) }) })} className="group relative block text-left" aria-label={`Vista previa de ${t.name}`}>
                   <ThemeThumb t={t} layout={layoutFor(t.id)} />
                   <span className="absolute inset-0 grid place-items-center rounded-xl bg-black/0 opacity-0 transition group-hover:bg-black/35 group-hover:opacity-100">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-sm font-semibold"><Play className="size-4" /> Vista previa</span>
                   </span>
-                  {active && <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-1 text-xs font-bold text-amber-950 shadow"><Check className="size-3.5" /> En uso</span>}
+                  {active && <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-brand px-2.5 py-1 text-xs font-bold text-white shadow"><Check className="size-3.5" /> En uso</span>}
                 </button>
                 <div className="mt-3 flex items-start justify-between gap-2 px-1">
                   <div className="min-w-0">
                     <h3 className="font-bold leading-tight">{t.name}</h3>
-                    {t.when && <p className="mt-0.5 text-xs font-medium text-amber-700">{t.when}</p>}
+                    {t.when && <p className="mt-0.5 text-xs font-medium text-brand-700">{t.when}</p>}
                   </div>
                   <Swatches t={t} />
                 </div>
-                <p className="mt-1.5 flex-1 px-1 text-sm text-stone-600">{t.description}</p>
+                <p className="mt-1.5 flex-1 px-1 text-sm text-slate-600">{t.description}</p>
                 <div className="mt-3 flex flex-wrap items-center gap-1.5 px-1">
                   {t.decor && <Badge tone="blue">Decoración {t.decor.glyphs.slice(0, 2).join(" ")}</Badge>}
                   <Badge tone="amber">Estructura: {layoutName(layoutFor(t.id))}</Badge>
@@ -409,8 +409,8 @@ export default function AparienciaAdmin() {
 
       {/* Estructuras */}
       <section>
-        <h2 className="flex items-center gap-2 text-xl font-bold"><LayoutTemplate className="size-5 text-amber-600" /> Estructura de la página</h2>
-        <p className="mt-1 text-sm text-stone-500">
+        <h2 className="flex items-center gap-2 text-xl font-bold"><LayoutTemplate className="size-5 text-brand-600" /> Estructura de la página</h2>
+        <p className="mt-1 text-sm text-slate-500">
           Cambia la disposición completa: encabezado, portada, forma de mostrar los menús, orden de las secciones y pie de página. Se combina con cualquier estilo de colores.
         </p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -418,19 +418,19 @@ export default function AparienciaAdmin() {
             const active = (look.layout || "auto") === ly.id;
             const shown: LayoutId = ly.id === "auto" ? (AUTO_LAYOUT[current.id] ?? "clasico") : ly.id;
             return (
-              <article key={ly.id} className={`flex flex-col rounded-2xl border bg-white p-3 shadow-sm transition ${active ? "border-amber-400 ring-2 ring-amber-300" : "border-stone-200 hover:shadow-md"}`}>
+              <article key={ly.id} className={`flex flex-col rounded-2xl border bg-white p-3 shadow-sm transition ${active ? "border-brand ring-2 ring-brand-200" : "border-slate-200 hover:shadow-md"}`}>
                 <button type="button" onClick={() => setPreview({ title: `Estructura: ${ly.name}`, src: siteUrl({ vista_estilo: look.theme, vista_estructura: shown, vista_intro: "ninguna" }) })} className="group relative block text-left" aria-label={`Vista previa de la estructura ${ly.name}`}>
                   <LayoutThumb id={shown} t={current} />
                   <span className="absolute inset-0 grid place-items-center rounded-xl bg-black/0 opacity-0 transition group-hover:bg-black/35 group-hover:opacity-100">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-sm font-semibold"><Play className="size-4" /> Vista previa</span>
                   </span>
-                  {active && <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-1 text-xs font-bold text-amber-950 shadow"><Check className="size-3.5" /> En uso</span>}
+                  {active && <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-brand px-2.5 py-1 text-xs font-bold text-white shadow"><Check className="size-3.5" /> En uso</span>}
                 </button>
                 <div className="mt-3 px-1">
                   <h3 className="flex flex-wrap items-center gap-2 font-bold">{ly.name}{ly.id === "auto" && <Badge tone="amber">Recomendada</Badge>}</h3>
-                  {ly.id !== "auto" && <p className="mt-0.5 text-xs font-medium text-amber-700">Ideal para: {ly.inspiration}</p>}
+                  {ly.id !== "auto" && <p className="mt-0.5 text-xs font-medium text-brand-700">Ideal para: {ly.inspiration}</p>}
                 </div>
-                <p className="mt-1.5 flex-1 px-1 text-sm text-stone-600">{ly.description}</p>
+                <p className="mt-1.5 flex-1 px-1 text-sm text-slate-600">{ly.description}</p>
                 <div className="mt-3 grid grid-cols-2 gap-2">
                   <Button variant="secondary" onClick={() => setPreview({ title: `Estructura: ${ly.name}`, src: siteUrl({ vista_estilo: look.theme, vista_estructura: shown, vista_intro: "ninguna" }) })}>
                     <Play className="size-4" /> Ver
@@ -447,23 +447,23 @@ export default function AparienciaAdmin() {
 
       {/* Animaciones del logotipo */}
       <section>
-        <h2 className="flex items-center gap-2 text-xl font-bold"><Sparkles className="size-5 text-amber-600" /> Animación del logotipo al entrar</h2>
-        <p className="mt-1 text-sm text-stone-500">Se muestra una vez por visita. Toque “Probar” para verla con el estilo actual.</p>
+        <h2 className="flex items-center gap-2 text-xl font-bold"><Sparkles className="size-5 text-brand-600" /> Animación del logotipo al entrar</h2>
+        <p className="mt-1 text-sm text-slate-500">Se muestra una vez por visita. Toque “Probar” para verla con el estilo actual.</p>
         <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {INTROS.map((it) => {
             const active = look.intro_style === it.id;
             const Icon = INTRO_ICON[it.id] ?? Sparkles;
             const playId = it.id === "auto" ? current.intro : it.id;
             return (
-              <article key={it.id} className={`flex flex-col rounded-2xl border bg-white p-4 shadow-sm ${active ? "border-amber-400 ring-2 ring-amber-300" : "border-stone-200"}`}>
+              <article key={it.id} className={`flex flex-col rounded-2xl border bg-white p-4 shadow-sm ${active ? "border-brand ring-2 ring-brand-200" : "border-slate-200"}`}>
                 <div className="flex items-start gap-3">
-                  <span className={`grid size-11 shrink-0 place-items-center rounded-xl ${active ? "bg-amber-400 text-amber-950" : "bg-stone-100 text-stone-700"}`}><Icon className="size-5" /></span>
+                  <span className={`grid size-11 shrink-0 place-items-center rounded-xl ${active ? "bg-brand text-white" : "bg-slate-100 text-slate-700"}`}><Icon className="size-5" /></span>
                   <div className="min-w-0 flex-1">
                     <h3 className="flex flex-wrap items-center gap-2 font-bold">
                       {it.name}
                       {it.id === "auto" && <Badge tone="amber">Recomendada</Badge>}
                     </h3>
-                    <p className="mt-0.5 text-sm text-stone-600">
+                    <p className="mt-0.5 text-sm text-slate-600">
                       {it.description}
                       {it.id === "auto" && <> Con “{current.name}”: <b>{introName(current.intro)}</b>.</>}
                     </p>
@@ -483,7 +483,7 @@ export default function AparienciaAdmin() {
         </div>
       </section>
 
-      <p className="rounded-2xl bg-amber-50 p-4 text-sm text-amber-900">
+      <p className="rounded-2xl bg-brand-50 p-4 text-sm text-brand-700">
         Consejo: active el estilo de temporada unos días antes de la fecha y vuelva a <b>Clásico Mi Choza</b> cuando termine. Los menús, precios, fotos y textos no cambian al cambiar de estilo o de estructura.
       </p>
 

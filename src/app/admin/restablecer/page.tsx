@@ -27,7 +27,7 @@ export default function Restablecer() {
       <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded-3xl bg-white p-6 shadow-xl">
         <h1 className="text-2xl font-bold">Crear nueva contraseña</h1>
         {!loading && !session ? (
-          <p className="text-sm text-stone-600">El enlace expiró o ya fue usado. Vuelva al panel y solicite uno nuevo.</p>
+          <p className="text-sm text-slate-600">El enlace expiró o ya fue usado. Vuelva al panel y solicite uno nuevo.</p>
         ) : (
           <>
             <Field label="Nueva contraseña" hint="Mínimo 10 caracteres.">

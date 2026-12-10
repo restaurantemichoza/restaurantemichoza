@@ -3,14 +3,14 @@ import { useEffect, useId } from "react";
 import { LoaderCircle, X } from "lucide-react";
 
 export const inputCls =
-  "w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-[15px] text-stone-900 shadow-sm placeholder:text-stone-400 focus:border-amber-500 focus:outline-none focus:ring-4 focus:ring-amber-500/15 disabled:bg-stone-100";
+  "w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-[15px] text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/15 disabled:bg-slate-100";
 
 export function Field({ label, hint, children, className = "" }: { label: string; hint?: string; children: React.ReactNode; className?: string }) {
   return (
     <label className={`block ${className}`}>
-      <span className="mb-1.5 block text-sm font-medium text-stone-700">{label}</span>
+      <span className="mb-1.5 block text-sm font-medium text-slate-700">{label}</span>
       {children}
-      {hint && <span className="mt-1 block text-xs text-stone-500">{hint}</span>}
+      {hint && <span className="mt-1 block text-xs text-slate-500">{hint}</span>}
     </label>
   );
 }
@@ -18,10 +18,10 @@ export function Field({ label, hint, children, className = "" }: { label: string
 export function Toggle({ checked, onChange, label, description }: { checked: boolean; onChange: (v: boolean) => void; label: string; description?: string }) {
   const id = useId();
   return (
-    <div className="flex items-start justify-between gap-4 rounded-xl border border-stone-200 bg-white p-3.5">
+    <div className="flex items-start justify-between gap-4 rounded-xl border border-slate-200 bg-white p-3.5">
       <label htmlFor={id} className="cursor-pointer">
-        <span className="block text-sm font-medium text-stone-800">{label}</span>
-        {description && <span className="block text-xs text-stone-500">{description}</span>}
+        <span className="block text-sm font-medium text-slate-800">{label}</span>
+        {description && <span className="block text-xs text-slate-500">{description}</span>}
       </label>
       <button
         id={id}
@@ -29,7 +29,7 @@ export function Toggle({ checked, onChange, label, description }: { checked: boo
         role="switch"
         aria-checked={checked}
         onClick={() => onChange(!checked)}
-        className={`relative h-7 w-12 shrink-0 rounded-full transition ${checked ? "bg-emerald-500" : "bg-stone-300"}`}
+        className={`relative h-7 w-12 shrink-0 rounded-full transition ${checked ? "bg-emerald-500" : "bg-slate-300"}`}
       >
         <span className={`absolute top-1 size-5 rounded-full bg-white shadow transition-all ${checked ? "left-6" : "left-1"}`} />
       </button>
@@ -41,10 +41,10 @@ type BtnProps = React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "pri
 
 export function Button({ variant = "primary", loading, className = "", children, disabled, ...rest }: BtnProps) {
   const styles = {
-    primary: "bg-stone-900 text-white hover:bg-stone-800 shadow-sm",
-    secondary: "border border-stone-300 bg-white text-stone-800 hover:bg-stone-50 shadow-sm",
+    primary: "bg-brand text-white hover:bg-brand-600 shadow-sm shadow-brand/20",
+    secondary: "border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 shadow-sm",
     danger: "bg-red-600 text-white hover:bg-red-700",
-    ghost: "text-stone-600 hover:bg-stone-100",
+    ghost: "text-slate-600 hover:bg-slate-100",
   }[variant];
   return (
     <button
@@ -71,14 +71,14 @@ export function Modal({ open, onClose, title, children, footer, wide }: { open: 
   }, [open, onClose]);
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-stone-950/50 backdrop-blur-sm sm:items-center sm:p-4" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div role="dialog" aria-modal="true" aria-label={title} className={`flex max-h-[94dvh] w-full flex-col rounded-t-3xl bg-stone-50 shadow-2xl sm:rounded-3xl ${wide ? "sm:max-w-4xl" : "sm:max-w-2xl"}`}>
-        <div className="flex items-center justify-between gap-4 border-b border-stone-200 px-5 py-4">
-          <h2 className="text-lg font-bold text-stone-900">{title}</h2>
-          <button type="button" onClick={onClose} className="grid size-9 place-items-center rounded-full hover:bg-stone-200" aria-label="Cerrar"><X className="size-5" /></button>
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/50 backdrop-blur-sm sm:items-center sm:p-4" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <div role="dialog" aria-modal="true" aria-label={title} className={`flex max-h-[94dvh] w-full flex-col rounded-t-3xl bg-slate-50 shadow-2xl sm:rounded-3xl ${wide ? "sm:max-w-4xl" : "sm:max-w-2xl"}`}>
+        <div className="flex items-center justify-between gap-4 border-b border-slate-200 px-5 py-4">
+          <h2 className="text-lg font-bold text-slate-900">{title}</h2>
+          <button type="button" onClick={onClose} className="grid size-9 place-items-center rounded-full hover:bg-slate-200" aria-label="Cerrar"><X className="size-5" /></button>
         </div>
         <div className="flex-1 overflow-y-auto px-5 py-5">{children}</div>
-        {footer && <div className="flex flex-col-reverse gap-2 border-t border-stone-200 px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:flex-row sm:justify-end">{footer}</div>}
+        {footer && <div className="flex flex-col-reverse gap-2 border-t border-slate-200 px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:flex-row sm:justify-end">{footer}</div>}
       </div>
     </div>
   );
@@ -88,19 +88,22 @@ export function PageHeader({ title, description, actions }: { title: string; des
   return (
     <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">{title}</h1>
-        {description && <p className="mt-1 text-sm text-stone-500">{description}</p>}
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{title}</h1>
+        {description && <p className="mt-1 text-sm text-slate-500">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </div>
   );
 }
 
-export function Badge({ children, tone = "stone" }: { children: React.ReactNode; tone?: "stone" | "green" | "amber" | "red" | "blue" }) {
+export function Badge({ children, tone = "stone" }: { children: React.ReactNode; tone?: "stone" | "slate" | "green" | "amber" | "red" | "blue" | "brand" | "mint" }) {
   const t = {
-    stone: "bg-stone-100 text-stone-700",
+    stone: "bg-slate-100 text-slate-700",
+    slate: "bg-slate-100 text-slate-700",
+    brand: "bg-brand-100 text-brand-700",
+    mint: "bg-mint-50 text-teal-700",
     green: "bg-emerald-100 text-emerald-800",
-    amber: "bg-amber-100 text-amber-800",
+    amber: "bg-brand-100 text-brand-700",
     red: "bg-red-100 text-red-700",
     blue: "bg-sky-100 text-sky-800",
   }[tone];
@@ -109,16 +112,16 @@ export function Badge({ children, tone = "stone" }: { children: React.ReactNode;
 
 export function Empty({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border-2 border-dashed border-stone-300 bg-white/60 p-10 text-center">
-      <p className="font-semibold text-stone-700">{title}</p>
-      {children && <div className="mt-2 text-sm text-stone-500">{children}</div>}
+    <div className="rounded-2xl border-2 border-dashed border-slate-300 bg-white/60 p-10 text-center">
+      <p className="font-semibold text-slate-700">{title}</p>
+      {children && <div className="mt-2 text-sm text-slate-500">{children}</div>}
     </div>
   );
 }
 
 export function Spinner() {
   return (
-    <div className="grid place-items-center py-20 text-stone-400">
+    <div className="grid place-items-center py-20 text-slate-400">
       <LoaderCircle className="size-8 animate-spin" />
     </div>
   );

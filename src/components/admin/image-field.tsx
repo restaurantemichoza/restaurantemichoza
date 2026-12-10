@@ -80,22 +80,22 @@ export function MediaLibrary({ open, onClose, onPick }: { open: boolean; onClose
     <Modal open={open} onClose={onClose} title="Biblioteca de imágenes" wide>
       <div className="no-scrollbar -mx-1 mb-4 flex gap-2 overflow-x-auto px-1">
         {["todas", ...FOLDERS].map((f) => (
-          <button key={f} type="button" onClick={() => setFolder(f)} className={`shrink-0 rounded-full px-3 py-1.5 text-sm capitalize ${folder === f ? "bg-stone-900 text-white" : "bg-white text-stone-600 ring-1 ring-stone-200"}`}>
+          <button key={f} type="button" onClick={() => setFolder(f)} className={`shrink-0 rounded-full px-3 py-1.5 text-sm capitalize ${folder === f ? "bg-slate-900 text-white" : "bg-white text-slate-600 ring-1 ring-slate-200"}`}>
             {f === "uploads" ? "Subidas" : f}
           </button>
         ))}
       </div>
       {!items ? (
-        <div className="grid place-items-center py-16"><LoaderCircle className="size-7 animate-spin text-stone-400" /></div>
+        <div className="grid place-items-center py-16"><LoaderCircle className="size-7 animate-spin text-slate-400" /></div>
       ) : (
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
           {shown.map((i) => (
-            <button key={i.path} type="button" onClick={() => { onPick(i.path); onClose(); }} className="group relative aspect-square overflow-hidden rounded-xl bg-stone-200 ring-amber-500 hover:ring-4">
+            <button key={i.path} type="button" onClick={() => { onPick(i.path); onClose(); }} className="group relative aspect-square overflow-hidden rounded-xl bg-slate-200 ring-brand hover:ring-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={mediaUrl(i.path)} alt="" loading="lazy" className="size-full object-cover" />
             </button>
           ))}
-          {shown.length === 0 && <p className="col-span-full py-10 text-center text-sm text-stone-500">No hay imágenes en esta carpeta.</p>}
+          {shown.length === 0 && <p className="col-span-full py-10 text-center text-sm text-slate-500">No hay imágenes en esta carpeta.</p>}
         </div>
       )}
     </Modal>
@@ -119,24 +119,24 @@ export function ImageField({ value, onChange, folder = "uploads", aspect = "aspe
 
   return (
     <div>
-      <span className="mb-1.5 block text-sm font-medium text-stone-700">{label}</span>
+      <span className="mb-1.5 block text-sm font-medium text-slate-700">{label}</span>
       <div
         onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
         onDragLeave={() => setDrag(false)}
         onDrop={(e) => { e.preventDefault(); setDrag(false); handle(e.dataTransfer.files[0]); }}
-        className={`relative overflow-hidden rounded-2xl border-2 border-dashed ${drag ? "border-amber-500 bg-amber-50" : "border-stone-300 bg-white"} ${aspect}`}
+        className={`relative overflow-hidden rounded-2xl border-2 border-dashed ${drag ? "border-brand bg-brand-50" : "border-slate-300 bg-white"} ${aspect}`}
       >
         {value ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={mediaUrl(value)} alt="" className="absolute inset-0 size-full object-cover" />
         ) : (
-          <button type="button" onClick={() => inputRef.current?.click()} className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-stone-500">
+          <button type="button" onClick={() => inputRef.current?.click()} className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-slate-500">
             <ImagePlus className="size-8" />
             <span className="text-sm">Toque para subir o arrastre una imagen</span>
           </button>
         )}
         {busy && (
-          <div className="absolute inset-0 grid place-items-center bg-white/80"><LoaderCircle className="size-7 animate-spin text-amber-600" /></div>
+          <div className="absolute inset-0 grid place-items-center bg-white/80"><LoaderCircle className="size-7 animate-spin text-brand-600" /></div>
         )}
       </div>
       <input ref={inputRef} type="file" accept="image/*" className="hidden" onChange={(e) => { handle(e.target.files?.[0]); e.target.value = ""; }} />

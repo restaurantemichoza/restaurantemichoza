@@ -49,6 +49,8 @@ export type MenuItem = {
   is_featured: boolean;
   is_available: boolean;
   sort: number;
+  /** Opciones para pedir (término, salsa…) */
+  options?: { name: string; required?: boolean; max?: number; choices: { name: string; price?: number }[] }[];
 };
 
 export type MenuCategory = {
@@ -58,6 +60,8 @@ export type MenuCategory = {
   note: string | null;
   sort: number;
   active: boolean;
+  /** Pantalla que recibe los pedidos de esta categoría */
+  station?: "cocina" | "bar";
   menu_items: MenuItem[];
 };
 
