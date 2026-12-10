@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import type { Session, SupabaseClient } from "@supabase/supabase-js";
 import { browserClient } from "@/lib/supabase/browser";
 import type { StaffRole } from "@/lib/orders";
+import { effectiveModules, type Module } from "@/lib/pos";
 
 type Toast = { id: number; kind: "ok" | "error"; text: string };
 
@@ -15,6 +16,10 @@ type Ctx = {
   isManager: boolean;
   /** Rol de la persona en el personal (null si no es parte del personal) */
   role: StaffRole | null;
+  /** Pantallas operativas que puede usar (comandas, cocina, bar, caja) */
+  modules: Module[];
+  /** Nombre de la persona conectada */
+  staffName: string | null;
   loading: boolean;
   /** El sitio lee los datos en vivo desde Supabase: lo guardado ya está publicado. */
   publish: () => Promise<void>;
@@ -28,6 +33,8 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
   const sb = useMemo(() => browserClient(), []);
   const [session, setSession] = useState<Session | null>(null);
   const [role, setRole] = useState<StaffRole | null>(null);
+  const [rawModules, setRawModules] = useState<string[] | null>(null);
+  const [staffName, setStaffName] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [toasts, setToasts] = useState<Toast[]>([]);
 
@@ -41,9 +48,12 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         setLoading(false);
         return;
       }
-      const { data } = await sb.rpc("staff_role");
+      const { data } = await sb.rpc("my_staff");
       if (!alive) return;
-      setRole((data as StaffRole | null) ?? null);
+      const me = (data as { role: StaffRole; modules: string[] | null; full_name: string | null }[] | null)?.[0];
+      setRole(me?.role ?? null);
+      setRawModules(me?.modules ?? null);
+      setStaffName(me?.full_name ?? null);
       setLoading(false);
     };
     sb.auth.getSession().then(({ data }) => check(data.session));
@@ -67,7 +77,8 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
 
   const isAdmin = session ? role === "owner" || role === "admin" || role === "editor" : null;
   const isManager = role === "owner" || role === "admin";
-  return <AdminCtx value={{ sb, session, isAdmin, isManager, role, loading, publish, toast, toasts }}>{children}</AdminCtx>;
+  const modules = useMemo(() => effectiveModules(role, rawModules), [role, rawModules]);
+  return <AdminCtx value={{ sb, session, isAdmin, isManager, role, modules, staffName, loading, publish, toast, toasts }}>{children}</AdminCtx>;
 }
 
 export function useAdmin() {

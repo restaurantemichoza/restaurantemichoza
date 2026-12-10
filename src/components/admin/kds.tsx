@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, Check, ChefHat, Flame, LoaderCircle, PackageX, RotateCcw, Search, StickyNote, Wine } from "lucide-react";
+import { ArrowLeft, Check, ChefHat, Flame, LoaderCircle, LogOut, PackageX, RotateCcw, Search, StickyNote, Wine } from "lucide-react";
 import { useAdmin } from "./admin-context";
 import { LiveStatus, useLiveOrders, useNewIds, useNow, useSoundPref, type LiveOrder } from "./live-orders";
 import { Modal, inputCls } from "./ui";
@@ -17,7 +17,8 @@ function ageTone(min: number) {
 }
 
 export function KitchenDisplay({ station }: { station: Station }) {
-  const { sb, isManager, isAdmin } = useAdmin();
+  const { sb, isManager, isAdmin, modules, staffName } = useAdmin();
+  const other: Station = station === "cocina" ? "bar" : "cocina";
   const { data, ready, online, act } = useLiveOrders();
   const [sound, setSound] = useSoundPref(station);
   const [stock, setStock] = useState(false);
@@ -61,7 +62,7 @@ export function KitchenDisplay({ station }: { station: Station }) {
   return (
     <div className="min-h-dvh bg-slate-100">
       <header className="sticky top-0 z-20 flex flex-wrap items-center gap-3 border-b border-slate-200 bg-white/95 px-4 py-3 backdrop-blur sm:px-6">
-        {(isManager || isAdmin) && (
+        {(isManager || isAdmin || modules.includes("comandas")) && (
           <Link href="/admin/comandas" className="grid size-10 place-items-center rounded-xl text-slate-500 hover:bg-slate-100" aria-label="Volver al panel"><ArrowLeft className="size-5" /></Link>
         )}
         <div className={`grid size-11 place-items-center rounded-2xl ${station === "cocina" ? "bg-brand text-white" : "bg-mint text-white"}`}><Icon className="size-6" /></div>
@@ -74,7 +75,15 @@ export function KitchenDisplay({ station }: { station: Station }) {
         <button type="button" onClick={() => setStock(true)} className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-white px-3 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50">
           <PackageX className="size-4" /> Agotados
         </button>
+        {modules.includes(other) && (
+          <Link href={`/admin/${other}`} className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-white px-3 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50">
+            {other === "bar" ? <Wine className="size-4" /> : <ChefHat className="size-4" />} {other === "bar" ? "Bar" : "Cocina"}
+          </Link>
+        )}
         <LiveStatus online={online} sound={sound} setSound={setSound} />
+        <button type="button" onClick={() => sb.auth.signOut({ scope: "local" })} title={staffName ? `Salir (${staffName})` : "Salir"} className="inline-flex min-h-10 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-slate-500 hover:bg-slate-100">
+          <LogOut className="size-4" /> <span className="hidden sm:inline">Salir</span>
+        </button>
       </header>
 
       {!ready ? (

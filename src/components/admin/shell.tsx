@@ -12,8 +12,10 @@ import { LoginForm } from "./login-form";
 import { Button } from "./ui";
 import { asset } from "@/lib/format";
 import { ROLE_LABEL, type StaffRole } from "@/lib/orders";
+import { getDevice, isPinOnlyEmail, type Module } from "@/lib/pos";
 
-type NavItem = { href: string; label: string; Icon: typeof Inbox; roles: StaffRole[] };
+/** module: pantalla operativa que se habilita por persona; roles: acceso fijo por rol */
+type NavItem = { href: string; label: string; Icon: typeof Inbox; roles: StaffRole[]; module?: Module };
 
 const MANAGERS: StaffRole[] = ["owner", "admin"];
 const CONTENT: StaffRole[] = ["owner", "admin", "editor"];
@@ -22,10 +24,10 @@ export const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
   {
     title: "Pedidos en vivo",
     items: [
-      { href: "/admin/comandas", label: "Comandas", Icon: ClipboardList, roles: [...MANAGERS, "mesero", "caja"] },
-      { href: "/admin/cocina", label: "Cocina", Icon: ChefHat, roles: [...MANAGERS, "cocina"] },
-      { href: "/admin/bar", label: "Bar", Icon: Wine, roles: [...MANAGERS, "bar"] },
-      { href: "/admin/caja", label: "Caja", Icon: Wallet, roles: [...MANAGERS, "caja", "mesero"] },
+      { href: "/admin/comandas", label: "Comandas", Icon: ClipboardList, roles: MANAGERS, module: "comandas" },
+      { href: "/admin/cocina", label: "Cocina", Icon: ChefHat, roles: MANAGERS, module: "cocina" },
+      { href: "/admin/bar", label: "Bar", Icon: Wine, roles: MANAGERS, module: "bar" },
+      { href: "/admin/caja", label: "Caja", Icon: Wallet, roles: MANAGERS, module: "caja" },
     ],
   },
   {
@@ -59,10 +61,12 @@ export const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
 /** Compatibilidad con código anterior */
 export const ADMIN_NAV = NAV_GROUPS.flatMap((g) => g.items);
 
-/** Pantalla de inicio de cada rol */
-export const HOME_BY_ROLE: Record<StaffRole, string> = {
-  owner: "/admin", admin: "/admin", editor: "/admin", mesero: "/admin/comandas", cocina: "/admin/cocina", bar: "/admin/bar", caja: "/admin/caja",
-};
+/** Pantalla de inicio según rol y módulos */
+export function homeFor(role: StaffRole, modules: Module[]) {
+  if (CONTENT.includes(role)) return "/admin";
+  const first = ["comandas", "caja", "cocina", "bar"].find((m) => modules.includes(m as Module));
+  return first ? `/admin/${first}` : "/admin/cuenta";
+}
 
 /** Pantallas a pantalla completa (tabletas de cocina y bar) */
 const FULLSCREEN = ["/admin/cocina", "/admin/bar"];
@@ -92,18 +96,24 @@ function Logo({ className = "" }: { className?: string }) {
 }
 
 function Gate({ children }: { children: React.ReactNode }) {
-  const { session, role, loading, sb } = useAdmin();
+  const { session, role, modules, staffName, loading, sb } = useAdmin();
   const pathname = clean(usePathname());
   const router = useRouter();
   const [open, setOpen] = useState(false);
 
-  const allowed = (href: string) => !!role && ADMIN_NAV.some((n) => n.href === href && n.roles.includes(role));
+  const allowed = (href: string) =>
+    !!role && ADMIN_NAV.some((n) => n.href === href && (n.module ? modules.includes(n.module) : n.roles.includes(role)));
+  const home = role ? homeFor(role, modules) : "/admin";
+  const [pinDevice, setPinDevice] = useState(false);
+  useEffect(() => setPinDevice(!!getDevice()), [session]);
+  // Cierra solo en este equipo (otras tabletas con la misma cuenta siguen abiertas)
+  const signOut = () => sb.auth.signOut({ scope: "local" });
   const current = ADMIN_NAV.filter((n) => (n.href === "/admin" ? pathname === "/admin" : pathname.startsWith(n.href))).sort((a, b) => b.href.length - a.href.length)[0];
   const canSee = !current || allowed(current.href);
 
   // El personal entra directo a su pantalla
   useEffect(() => {
-    if (role && pathname === "/admin" && !allowed("/admin")) router.replace(HOME_BY_ROLE[role]);
+    if (role && pathname === "/admin" && !allowed("/admin")) router.replace(home);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [role, pathname]);
 
@@ -115,7 +125,7 @@ function Gate({ children }: { children: React.ReactNode }) {
       <div className="grid min-h-dvh place-items-center p-6 text-center">
         <div>
           <p className="text-lg font-semibold">Esta cuenta no tiene acceso al panel.</p>
-          <Button className="mt-4" onClick={() => sb.auth.signOut()}>Cerrar sesión</Button>
+          <Button className="mt-4" onClick={signOut}>Cerrar sesión</Button>
         </div>
       </div>
     );
@@ -123,8 +133,8 @@ function Gate({ children }: { children: React.ReactNode }) {
   const denied = (
     <div className="grid min-h-[60dvh] place-items-center text-center">
       <div>
-        <p className="text-lg font-semibold">Esta sección no está disponible para su rol ({ROLE_LABEL[role]}).</p>
-        <Link href={HOME_BY_ROLE[role]} className="mt-4 inline-flex min-h-10 items-center rounded-xl bg-slate-900 px-4 text-sm font-semibold text-white">Ir a mi pantalla</Link>
+        <p className="text-lg font-semibold">Esta sección no está habilitada para su usuario ({ROLE_LABEL[role]}).</p>
+        <Link href={home} className="mt-4 inline-flex min-h-10 items-center rounded-xl bg-slate-900 px-4 text-sm font-semibold text-white">Ir a mi pantalla</Link>
       </div>
     </div>
   );
@@ -150,7 +160,7 @@ function Gate({ children }: { children: React.ReactNode }) {
       ))}
       <div className="mt-auto space-y-0.5 border-t border-slate-200 pt-3">
         <a href={asset("/")} target="_blank" className="flex items-center gap-3 rounded-xl px-3 py-2 text-[15px] font-medium text-slate-600 hover:bg-slate-100"><ExternalLink className="size-[18px]" /> Ver sitio web</a>
-        <button type="button" onClick={() => sb.auth.signOut()} className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-[15px] font-medium text-slate-600 hover:bg-slate-100"><LogOut className="size-[18px]" /> Cerrar sesión</button>
+        <button type="button" onClick={signOut} className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-[15px] font-medium text-slate-600 hover:bg-slate-100"><LogOut className="size-[18px]" /> {pinDevice ? "Cambiar de usuario" : "Cerrar sesión"}</button>
       </div>
     </nav>
   );
@@ -169,7 +179,7 @@ function Gate({ children }: { children: React.ReactNode }) {
         <Logo className="mb-6" />
         {nav}
         <div className="mt-4 rounded-xl bg-slate-50 px-3 py-2">
-          <p className="truncate text-xs font-medium text-slate-700">{session.user.email}</p>
+          <p className="truncate text-xs font-medium text-slate-700">{staffName ?? (isPinOnlyEmail(session.user.email) ? "Personal" : session.user.email)}</p>
           <p className="text-xs text-slate-400">{ROLE_LABEL[role]}</p>
         </div>
       </aside>
