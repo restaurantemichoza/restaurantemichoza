@@ -13,6 +13,7 @@ import { HeroCartel, HeroCentrado, HeroDividido, HeroMarco, HeroMosaico, type He
 import { HeroLateral, HeroPizarra, HeroRetro, HeroSuiza } from "@/components/home/heroes2";
 import { FeaturedTabla, MenusCarrusel, MenusPizarra, MenusRetro, MenusSuiza } from "@/components/home/blocks2";
 import { FeaturedCarta, MenuPhotoCard, MenusBento, MenusLista, MenusTarjetas, MenusZigzag } from "@/components/home/blocks";
+import { Experience, Fishing, ViewBand } from "@/components/home/experience";
 import { qEvents, qFeatured, qGallery, qPromotions, qSpaces, type EventsSplit, type FeaturedItem } from "@/lib/queries";
 import type { GalleryImage, Promotion, Space } from "@/lib/types";
 
@@ -109,6 +110,8 @@ export function HomeView({ initial }: { initial: HomeData }) {
       </section>
 
       </L>
+      {/* ============ LA EXPERIENCIA (video) ============ */}
+      <Experience s={s} />
 
       {/* ============ PLATOS ESTRELLA ============ */}
       <L show="elegante dividido"><FeaturedCarta featured={featured} /></L>
@@ -187,12 +190,15 @@ export function HomeView({ initial }: { initial: HomeData }) {
         </div>
       </section>
 
+      {/* ============ ÁREA DE PESCA ============ */}
+      <Fishing s={s} />
+
       {/* ============ HISTORIA ============ */}
       <section className="s-hist wood-lines py-20 sm:py-28">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
           <div className="hist-img reveal relative">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-cream/10">
-              <Image src={mediaUrl(s.about_image)} alt="Fachada del Restaurante Mi Choza en Juigalpa" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+              <Image src={mediaUrl(s.about_image)} alt="Terraza del Restaurante Mi Choza en Juigalpa, Chontales" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
             </div>
             <div className="absolute -bottom-6 -right-2 rounded-3xl border border-amber/30 bg-night/90 p-6 text-center shadow-2xl backdrop-blur sm:-right-6">
               <p className="font-display text-5xl font-semibold text-amber">{s.founded_year ?? 1992}</p>
@@ -221,6 +227,9 @@ export function HomeView({ initial }: { initial: HomeData }) {
           </div>
         </div>
       </section>
+
+      {/* ============ VISTA PANORÁMICA ============ */}
+      <ViewBand s={s} />
 
       {/* ============ GALERÍA ============ */}
       {galleryPreview.length > 0 && (

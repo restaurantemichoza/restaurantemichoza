@@ -497,6 +497,7 @@ html:has(#mobile-nav.visible) { overflow: hidden; }
 .home .s-hero { order: -2; }
 .home .s-cinta { order: -1; }
 .home .s-menus { order: 1; } .home .s-featured { order: 2; } .home .s-promos { order: 3; } .home .s-spaces { order: 4; }
+.home .s-video { order: 2; } .home .s-pesca { order: 4; } .home .s-vista { order: 5; }
 .home .s-hist { order: 5; } .home .s-gallery { order: 6; } .home .s-events { order: 7; } .home .s-visit { order: 8; }
 
 html[data-layout="elegante"] .home .s-hist { order: 1; }
@@ -763,6 +764,12 @@ html[data-layout="pizarra"] .home .s-featured { display: none; }
 html[data-layout="pizarra"] .home .s-promos { order: 2; }
 html[data-layout="pizarra"] .home .s-gallery { order: 4; }
 html[data-layout="pizarra"] .home .s-spaces { order: 3; }
+html[data-layout="pizarra"] .home .s-pesca { order: 3; }
+html[data-layout="pizarra"] .home .s-vista { order: 4; }
+/* Video vertical y bandas de foto */
+.s-vista .vista-img { animation: vista-zoom 24s ease-in-out infinite alternate; }
+@keyframes vista-zoom { from { scale: 1; } to { scale: 1.08; } }
+@media (prefers-reduced-motion: reduce) { .s-vista .vista-img { animation: none; } }
 html[data-layout="pizarra"] .sh h2, html[data-layout="pizarra"] .page-title, html[data-layout="pizarra"] [data-cat] h2 {
   font-family: var(--font-caveat), cursive; font-weight: 700; letter-spacing: 0;
 }
