@@ -105,7 +105,8 @@ function Gate({ children }: { children: React.ReactNode }) {
     !!role && ADMIN_NAV.some((n) => n.href === href && (n.module ? modules.includes(n.module) : n.roles.includes(role)));
   const home = role ? homeFor(role, modules) : "/admin";
   const [pinDevice, setPinDevice] = useState(false);
-  useEffect(() => setPinDevice(!!getDevice()), [session]);
+  // Se revisa también al navegar: el equipo se activa justo después de iniciar sesión
+  useEffect(() => setPinDevice(!!getDevice()), [session, pathname]);
   // Cierra solo en este equipo (otras tabletas con la misma cuenta siguen abiertas)
   const signOut = () => sb.auth.signOut({ scope: "local" });
   const current = ADMIN_NAV.filter((n) => (n.href === "/admin" ? pathname === "/admin" : pathname.startsWith(n.href))).sort((a, b) => b.href.length - a.href.length)[0];
