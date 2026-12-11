@@ -112,11 +112,12 @@ function Gate({ children }: { children: React.ReactNode }) {
   const current = ADMIN_NAV.filter((n) => (n.href === "/admin" ? pathname === "/admin" : pathname.startsWith(n.href))).sort((a, b) => b.href.length - a.href.length)[0];
   const canSee = !current || allowed(current.href);
 
-  // El personal entra directo a su pantalla
+  // El personal entra directo a su pantalla. Si la tableta quedó en una pantalla
+  // de otra persona (p. ej. "Personal" del dueño), al entrar con PIN se le lleva a la suya.
   useEffect(() => {
-    if (role && pathname === "/admin" && !allowed("/admin")) router.replace(home);
+    if (role && ((pathname === "/admin" && !allowed("/admin")) || !canSee)) router.replace(home);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [role, pathname]);
+  }, [role, pathname, canSee]);
 
   if (pathname === "/admin/restablecer") return <>{children}</>;
   if (loading) return <div className="grid min-h-dvh place-items-center"><LoaderCircle className="size-8 animate-spin text-brand" /></div>;
