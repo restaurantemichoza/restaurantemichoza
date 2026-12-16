@@ -6,6 +6,7 @@ import { useAdmin } from "./admin-context";
 import { inputCls } from "./ui";
 import { asset, BASE_PATH } from "@/lib/format";
 import { forgetDevice, getDevice, registerThisDevice, staffFn, type Device } from "@/lib/pos";
+import { ORDERS_ENABLED } from "@/lib/features";
 
 export function LoginForm() {
   const [device, setDevice] = useState<Device | null>(null);
@@ -34,13 +35,13 @@ export function LoginForm() {
         <Image src={`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/media/hero/terraza-amerrisque.webp`} alt="" fill sizes="50vw" className="object-cover opacity-50" />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent" />
         <div className="absolute inset-x-10 bottom-10 text-white">
-          <Image src={asset("/brand/logo-full.webp")} alt="Mi Choza" width={709} height={264} className="h-auto w-72" />
-          <p className="mt-4 max-w-sm text-lg text-slate-200">Pedidos, cocina, caja y sitio web en un solo lugar.</p>
+          <Image src={asset("/brand/logo-full.webp")} alt="Mi Choza" width={760} height={297} className="h-auto w-72" />
+          <p className="mt-4 max-w-sm text-lg text-slate-200">{ORDERS_ENABLED ? "Pedidos, cocina, caja y sitio web en un solo lugar." : "Administre su sitio web: menú, promociones, eventos y fotos."}</p>
         </div>
       </div>
       <div className="flex items-center justify-center p-6">
         <div className="w-full max-w-sm">
-          <div className="mb-8 rounded-2xl bg-slate-900 p-5 lg:hidden"><Image src={asset("/brand/logo.webp")} alt="Mi Choza" width={694} height={183} className="mx-auto h-auto w-60" /></div>
+          <div className="mb-8 rounded-2xl bg-slate-900 p-5 lg:hidden"><Image src={asset("/brand/logo.webp")} alt="Mi Choza" width={680} height={211} className="mx-auto h-auto w-60" /></div>
           {mode === null ? (
             <LoaderCircle className="mx-auto size-8 animate-spin text-brand" />
           ) : mode === "pin" && device ? (
@@ -152,7 +153,7 @@ function EmailForm({ notice, hasDevice, onPin }: { notice: string | null; hasDev
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPw, setShowPw] = useState(false);
-  const [activate, setActivate] = useState(!hasDevice);
+  const [activate, setActivate] = useState(ORDERS_ENABLED && !hasDevice);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
@@ -197,7 +198,7 @@ function EmailForm({ notice, hasDevice, onPin }: { notice: string | null; hasDev
             </button>
           </div>
         </label>
-        {!hasDevice && (
+        {ORDERS_ENABLED && !hasDevice && (
           <label className="flex cursor-pointer gap-3 rounded-xl bg-slate-50 p-3 ring-1 ring-slate-200">
             <input type="checkbox" className="mt-0.5 size-4 accent-[var(--color-brand)]" checked={activate} onChange={(e) => setActivate(e.target.checked)} />
             <span className="text-sm">

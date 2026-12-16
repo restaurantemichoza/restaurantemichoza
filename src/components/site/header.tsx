@@ -11,7 +11,7 @@ export function Header() {
           <p className="mx-auto max-w-7xl px-4 py-2">{s.announcement}</p>
         </div>
       ) : null}
-      <HeaderClient phone={s.phone} whatsapp={s.whatsapp} />
+      <HeaderClient phone={s.phone} whatsapp={s.whatsapp} s={s} />
     </>
   );
 }

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight, BookOpen, CalendarDays, ChefHat, ClipboardList, Images, Inbox, QrCode, Settings, Tag, Wallet } from "lucide-react";
 import { useAdmin } from "@/components/admin/admin-context";
 import { PageHeader } from "@/components/admin/ui";
+import { ORDERS_ENABLED } from "@/lib/features";
 
 type Stats = { nuevos: number; platos: number; agotados: number; promos: number; eventos: number; fotos: number };
 
@@ -13,6 +14,7 @@ export default function Dashboard() {
   const [live, setLive] = useState<{ nuevos: number; cocina: number; abiertas: number; mesas: number } | null>(null);
 
   useEffect(() => {
+    if (!ORDERS_ENABLED) return;
     (async () => {
       const [a, b, c, d] = await Promise.all([
         sb.from("orders").select("id", { count: "exact", head: true }).eq("status", "enviado"),
@@ -58,6 +60,7 @@ export default function Dashboard() {
   return (
     <div>
       <PageHeader title={`${saludo} 👋`} description={`Bienvenido al panel de Restaurante Mi Choza · ${session?.user.email}`} />
+      {ORDERS_ENABLED && (
       <section className="mb-8 overflow-hidden rounded-3xl bg-gradient-to-br from-brand to-[#ff8a65] p-5 text-white shadow-lg shadow-brand/20 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -81,6 +84,7 @@ export default function Dashboard() {
           ))}
         </div>
       </section>
+      )}
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
         {cards.map(({ href, label, value, sub, Icon, tone }) => (

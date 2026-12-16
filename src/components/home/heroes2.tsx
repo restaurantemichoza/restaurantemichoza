@@ -177,7 +177,7 @@ export function HeroRetro({ s, menus }: HeroProps) {
           <div className="flex flex-col items-center px-8">
             <span className="text-xs tracking-[0.4em] text-amber">★ ★ ★</span>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={asset("/brand/logo.webp")} alt="Restaurante Mi Choza" width={694} height={183} className="mt-2 w-full max-w-[15rem]" />
+            <img src={asset("/brand/logo.webp")} alt="Restaurante Mi Choza" width={680} height={211} className="mt-2 w-full max-w-[15rem]" />
             <span className="retro-ribbon mt-3 px-6 py-1.5 font-label text-sm uppercase tracking-[0.3em] text-white">Desde {s.founded_year ?? 1992}</span>
             <span className="mt-2 text-[0.65rem] uppercase tracking-[0.35em] text-sand/80">Juigalpa · Chontales</span>
           </div>

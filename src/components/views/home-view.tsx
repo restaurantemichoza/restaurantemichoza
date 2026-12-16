@@ -14,6 +14,7 @@ import { HeroLateral, HeroPizarra, HeroRetro, HeroSuiza } from "@/components/hom
 import { FeaturedTabla, MenusCarrusel, MenusPizarra, MenusRetro, MenusSuiza } from "@/components/home/blocks2";
 import { FeaturedCarta, MenuPhotoCard, MenusBento, MenusLista, MenusTarjetas, MenusZigzag } from "@/components/home/blocks";
 import { Experience, Fishing, ViewBand } from "@/components/home/experience";
+import { SocialFollow } from "@/components/home/social-follow";
 import { qEvents, qFeatured, qGallery, qPromotions, qSpaces, type EventsSplit, type FeaturedItem } from "@/lib/queries";
 import type { GalleryImage, Promotion, Space } from "@/lib/types";
 
@@ -279,6 +280,8 @@ export function HomeView({ initial }: { initial: HomeData }) {
       </section>
 
       {/* ============ VISÍTENOS ============ */}
+      <SocialFollow s={s} />
+
       <section className="s-visit bg-bark py-20 sm:py-28">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-5 lg:px-8">
           <div className="reveal lg:col-span-2">

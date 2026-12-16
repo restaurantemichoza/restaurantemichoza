@@ -83,7 +83,7 @@ export function Footer() {
     <footer className="ftr scope-dark grain relative mt-0 border-t border-amber/10 bg-bark pb-24 md:pb-0">
       <div className="ftr-grid mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div className="ftr-brand space-y-5">
-          <Image src={asset("/brand/logo-full.webp")} alt="Restaurante Mi Choza — Nicaragua limpia y verde" width={709} height={264} className="h-auto w-56" />
+          <Image src={asset("/brand/logo-full.webp")} alt="Restaurante Mi Choza — Nicaragua limpia y verde" width={760} height={297} className="h-auto w-56" />
           <p className="text-sm leading-relaxed text-sand/80">{s.tagline}. Sabor chontaleño desde {s.founded_year ?? 1992}.</p>
           {socials.length > 0 && (
             <div className="flex gap-2">

@@ -498,7 +498,7 @@ html:has(#mobile-nav.visible) { overflow: hidden; }
 .home .s-cinta { order: -1; }
 .home .s-menus { order: 1; } .home .s-featured { order: 2; } .home .s-promos { order: 3; } .home .s-spaces { order: 4; }
 .home .s-video { order: 2; } .home .s-pesca { order: 4; } .home .s-vista { order: 5; }
-.home .s-hist { order: 5; } .home .s-gallery { order: 6; } .home .s-events { order: 7; } .home .s-visit { order: 8; }
+.home .s-hist { order: 5; } .home .s-gallery { order: 6; } .home .s-events { order: 7; } .home .s-visit { order: 8; } .home .s-social { order: 8; }
 
 html[data-layout="elegante"] .home .s-hist { order: 1; }
 html[data-layout="elegante"] .home .s-featured { order: 2; }
@@ -828,3 +828,14 @@ html[data-layout="retro"] .page-hero-in .eyebrow { justify-content: center; }
 html[data-layout="retro"] .page-hero-in > p { margin-inline: auto; }
 @media (min-width: 768px) { html[data-layout="retro"] .page-hero-in nav { justify-content: center; } }
 html[data-layout="retro"] .menu-thumb { border-radius: 999px; border: 3px solid var(--color-amber); }
+
+/* ---- Síganos: tarjetas de redes sociales ---- */
+.soc-card::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .9; transition: opacity .3s; }
+.soc-card::after { content: ""; position: absolute; right: -3rem; top: -3rem; width: 12rem; height: 12rem; border-radius: 9999px; background: rgb(255 255 255 / .12); z-index: -1; }
+.soc-card:hover::before { opacity: 1; }
+.soc-fb::before { background: linear-gradient(135deg, #1877f2 0%, #0b4fb3 100%); }
+.soc-tt::before { background: linear-gradient(135deg, #111 0%, #1b1b1b 55%, #2a0d16 100%); }
+.soc-tt { box-shadow: inset 3px 0 0 #25f4ee, inset -3px 0 0 #fe2c55; }
+.soc-ig::before { background: linear-gradient(135deg, #feda75, #fa7e1e 25%, #d62976 55%, #962fbf 80%, #4f5bd5); }
+.hdr-soc { display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 9999px; transition: background .2s, color .2s; }
+.hdr-soc:hover { background: rgb(127 127 127 / .15); }

@@ -231,7 +231,7 @@ export function MesaApp() {
       <header className="sticky top-0 z-30 border-b border-slate-100 bg-white/95 px-4 pb-3 pt-[max(.75rem,env(safe-area-inset-top))] backdrop-blur">
         <div className="flex items-center gap-3">
           <div className="grid h-11 w-24 shrink-0 place-items-center rounded-xl bg-slate-900 px-2">
-            <Image src={asset("/brand/logo.webp")} alt="Mi Choza" width={694} height={183} className="h-auto w-full" priority />
+            <Image src={asset("/brand/logo.webp")} alt="Mi Choza" width={680} height={211} className="h-auto w-full" priority />
           </div>
           <div className="min-w-0 flex-1">
             <p className="truncate text-lg font-extrabold leading-tight">Mesa {table.label}</p>

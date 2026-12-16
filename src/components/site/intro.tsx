@@ -86,10 +86,10 @@ export function Intro({ look }: { look: Look }) {
         <div>
           <div className="intro-logo">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="intro-choza" src={asset("/brand/choza.webp")} alt="" width={176} height={123} fetchPriority="high" />
+            <img className="intro-choza" src={asset("/brand/choza.webp")} alt="" width={300} height={220} fetchPriority="high" />
             <div className="intro-word">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={asset("/brand/wordmark.webp")} alt="" width={507} height={183} fetchPriority="high" />
+              <img src={asset("/brand/wordmark.webp")} alt="" width={840} height={352} fetchPriority="high" />
             </div>
           </div>
           <div className="intro-line" />

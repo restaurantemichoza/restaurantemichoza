@@ -11,8 +11,10 @@ import { L } from "./layout-variant";
 import { telHref, waHref } from "@/lib/format";
 import { WhatsAppIcon } from "@/components/ui/brand-icons";
 import { asset } from "@/lib/format";
+import { SocialIcons } from "@/components/home/social-follow";
+import type { Settings } from "@/lib/types";
 
-export function HeaderClient({ phone, whatsapp }: { phone: string | null; whatsapp: string | null }) {
+export function HeaderClient({ phone, whatsapp, s }: { phone: string | null; whatsapp: string | null; s: Settings }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -42,7 +44,7 @@ export function HeaderClient({ phone, whatsapp }: { phone: string | null; whatsa
     >
       <div className="hdr-in mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-4 sm:h-20 sm:px-6 lg:px-8">
         <Link href="/" className="hdr-logo relative z-10 flex shrink-0 items-center" aria-label="Restaurante Mi Choza — inicio">
-          <Image src={asset("/brand/logo.webp")} alt="Restaurante Mi Choza" width={694} height={183} priority className="h-10 w-auto sm:h-12" />
+          <Image src={asset("/brand/logo.webp")} alt="Restaurante Mi Choza" width={680} height={211} priority className="h-11 w-auto sm:h-14" />
         </Link>
 
         <nav aria-label="Principal" className="hdr-nav hidden lg:block">
@@ -70,6 +72,9 @@ export function HeaderClient({ phone, whatsapp }: { phone: string | null; whatsa
           </div>
         </L>
         <div className="hdr-act flex items-center gap-2">
+          <span className="hidden items-center sm:flex">
+            <SocialIcons s={s} className="hdr-soc text-cream/80 hover:text-amber" />
+          </span>
           <a href={telHref(phone)} className="hidden items-center gap-2 rounded-full px-3 py-2 text-sm text-cream/80 transition hover:text-amber md:flex">
             <Phone className="size-4" /> {phone}
           </a>
@@ -115,6 +120,10 @@ export function HeaderClient({ phone, whatsapp }: { phone: string | null; whatsa
             ))}
           </ul>
           <div className="grid grid-cols-2 gap-3">
+            <div className="col-span-2 flex items-center justify-center gap-3 pb-1">
+              <span className="font-label text-xs uppercase tracking-[0.25em] text-sand/70">Síganos</span>
+              <SocialIcons s={s} size="size-5" className="grid size-11 place-items-center rounded-full border border-cream/15 text-cream transition hover:border-amber hover:text-amber" />
+            </div>
             <a href={telHref(phone)} className="flex items-center justify-center gap-2 rounded-2xl border border-cream/15 py-4 font-label uppercase tracking-wider">
               <Phone className="size-5" /> Llamar
             </a>

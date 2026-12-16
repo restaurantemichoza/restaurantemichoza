@@ -13,6 +13,7 @@ import { Button } from "./ui";
 import { asset } from "@/lib/format";
 import { ROLE_LABEL, type StaffRole } from "@/lib/orders";
 import { getDevice, isPinOnlyEmail, type Module } from "@/lib/pos";
+import { ORDERS_ENABLED } from "@/lib/features";
 
 /** module: pantalla operativa que se habilita por persona; roles: acceso fijo por rol */
 type NavItem = { href: string; label: string; Icon: typeof Inbox; roles: StaffRole[]; module?: Module };
@@ -20,7 +21,7 @@ type NavItem = { href: string; label: string; Icon: typeof Inbox; roles: StaffRo
 const MANAGERS: StaffRole[] = ["owner", "admin"];
 const CONTENT: StaffRole[] = ["owner", "admin", "editor"];
 
-export const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
+const ALL_NAV_GROUPS: { title: string; items: NavItem[] }[] = [
   {
     title: "Pedidos en vivo",
     items: [
@@ -58,6 +59,10 @@ export const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
   },
 ];
 
+/** Sin pedidos en mesa, el panel muestra solo la administración del sitio web */
+const ORDER_GROUPS = ["Pedidos en vivo", "Gestión"];
+export const NAV_GROUPS = ORDERS_ENABLED ? ALL_NAV_GROUPS : ALL_NAV_GROUPS.filter((g) => !ORDER_GROUPS.includes(g.title));
+
 /** Compatibilidad con código anterior */
 export const ADMIN_NAV = NAV_GROUPS.flatMap((g) => g.items);
 
@@ -90,7 +95,7 @@ function Toasts() {
 function Logo({ className = "" }: { className?: string }) {
   return (
     <div className={`rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 p-4 ${className}`}>
-      <Image src={asset("/brand/logo.webp")} alt="Mi Choza" width={694} height={183} className="h-auto w-full" />
+      <Image src={asset("/brand/logo.webp")} alt="Mi Choza" width={680} height={211} className="h-auto w-full" />
     </div>
   );
 }
