@@ -25,6 +25,17 @@ export default function Dashboard() {
     const t = setInterval(load, 60_000);
     return () => clearInterval(t);
   }, [sb]);
+  // Si entra alguien nuevo, el resumen se actualiza enseguida
+  const onlineKeys = online.map((o) => o.key).sort().join(",");
+  useEffect(() => {
+    if (!onlineKeys) return;
+    const t = setTimeout(() => {
+      sb.rpc("visit_overview").then(({ data }) => {
+        if (data) setVisits({ today: data.today.visits, week: data.week.visits, month: data.month.visits });
+      });
+    }, 2500);
+    return () => clearTimeout(t);
+  }, [onlineKeys, sb]);
 
   useEffect(() => {
     if (!ORDERS_ENABLED) return;

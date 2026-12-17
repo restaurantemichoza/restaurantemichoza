@@ -79,6 +79,21 @@ export default function EstadisticasPage() {
     return () => clearInterval(t);
   }, [loadOverview]);
 
+  // Cuando entra alguien nuevo, las tarjetas y el gráfico se actualizan enseguida
+  const keys = online.map((o) => o.key).sort().join(",");
+  const [seen, setSeen] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    if (!ready) return;
+    const now = keys ? keys.split(",") : [];
+    const fresh = now.some((k) => !seen.has(k));
+    if (!fresh) return;
+    setSeen((s) => new Set([...s, ...now]));
+    if (seen.size === 0 && !ov) return; // primera carga: ya se está consultando
+    const t = setTimeout(() => { loadOverview(); loadReport(unit); }, 2500);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [keys, ready]);
+
   const refresh = () => { loadOverview(); loadReport(unit); };
   const meta = UNITS.find((u) => u.id === unit)!;
 
