@@ -38,6 +38,14 @@ export function pageLabel(path: string): string {
   const clean = path.replace(/\/+$/, "") || "/";
   const fixed: Record<string, string> = { "/": "Inicio", "/menu": "Menú", "/promociones": "Promociones", "/eventos": "Eventos", "/galeria": "Galería", "/contacto": "Contacto", "/videos": "Videos" };
   if (fixed[clean]) return fixed[clean];
+  // Cartas del código QR (incluye las direcciones de los QR impresos del sitio anterior)
+  const qr: Record<string, string> = {
+    "/menu-mi-choza-2": "Mi Choza", "/menu-sport-bar-2": "Sports Bar", "/menu-ta-rico": "Ta' Rico", "/elementor-236": "Ta' Rico",
+    "/menu-runway-2": "Runway", "/carta": "Mi Choza", "/carta/mi-choza": "Mi Choza", "/carta/sports-bar": "Sports Bar",
+    "/carta/ta-rico": "Ta' Rico", "/carta/runway": "Runway",
+  };
+  if (qr[clean]) return `Menú QR · ${qr[clean]}`;
+  if (clean.startsWith("/carta/")) return `Menú QR · ${clean.slice(7)}`;
   const m = clean.match(/^\/menu\/(.+)$/);
   if (m) return `Menú · ${decodeURIComponent(m[1]).replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase())}`;
   return clean;

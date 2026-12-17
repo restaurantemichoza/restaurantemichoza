@@ -47,6 +47,7 @@ const ALL_NAV_GROUPS: { title: string; items: NavItem[] }[] = [
       { href: "/admin/estadisticas", label: "Estadísticas", Icon: LineChart, roles: CONTENT },
       { href: "/admin/mensajes", label: "Mensajes", Icon: Inbox, roles: CONTENT },
       { href: "/admin/menus", label: "Menús y platos", Icon: BookOpen, roles: CONTENT },
+      { href: "/admin/cartas", label: "Cartas del QR", Icon: QrCode, roles: CONTENT },
       { href: "/admin/promociones", label: "Promociones", Icon: Tag, roles: CONTENT },
       { href: "/admin/eventos", label: "Eventos", Icon: CalendarDays, roles: CONTENT },
       { href: "/admin/areas", label: "Espacios", Icon: MapPinned, roles: CONTENT },

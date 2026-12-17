@@ -77,6 +77,18 @@ export type Menu = {
   active: boolean;
 };
 
+/** Carta del código QR: páginas del menú impreso, como libro */
+export type Carta = {
+  slug: string;
+  title: string;
+  pages: string[];
+  pdf: string | null;
+  menu_slug: string | null;
+  sort: number;
+  active: boolean;
+  updated_at?: string;
+};
+
 export type MenuWithCategories = Menu & { menu_categories: MenuCategory[] };
 
 export type Promotion = {

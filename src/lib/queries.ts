@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { EventRow, GalleryImage, Menu, MenuItem, MenuWithCategories, Promotion, Settings, Space } from "./types";
+import type { Carta, EventRow, GalleryImage, Menu, MenuItem, MenuWithCategories, Promotion, Settings, Space } from "./types";
 
 /**
  * Consultas públicas. Se usan en dos momentos:
@@ -17,6 +17,12 @@ export async function qMenus(sb: SupabaseClient): Promise<Menu[]> {
   const { data, error } = await sb.from("menus").select("*").eq("active", true).order("sort");
   if (error) throw error;
   return data as Menu[];
+}
+
+export async function qCartas(sb: SupabaseClient): Promise<Carta[]> {
+  const { data, error } = await sb.from("menu_cartas").select("*").eq("active", true).order("sort");
+  if (error) throw error;
+  return data as Carta[];
 }
 
 export async function qMenu(sb: SupabaseClient, slug: string): Promise<MenuWithCategories | null> {
