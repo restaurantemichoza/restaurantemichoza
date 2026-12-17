@@ -1,10 +1,11 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowRight, BookOpen, CalendarDays, ChefHat, ClipboardList, Images, Inbox, QrCode, Settings, Tag, Wallet } from "lucide-react";
+import { ArrowRight, LineChart, BookOpen, CalendarDays, ChefHat, ClipboardList, Images, Inbox, QrCode, Settings, Tag, Wallet } from "lucide-react";
 import { useAdmin } from "@/components/admin/admin-context";
 import { PageHeader } from "@/components/admin/ui";
 import { ORDERS_ENABLED } from "@/lib/features";
+import { useOnline } from "@/lib/visits";
 
 type Stats = { nuevos: number; platos: number; agotados: number; promos: number; eventos: number; fotos: number };
 
@@ -12,6 +13,18 @@ export default function Dashboard() {
   const { sb, session } = useAdmin();
   const [st, setSt] = useState<Stats | null>(null);
   const [live, setLive] = useState<{ nuevos: number; cocina: number; abiertas: number; mesas: number } | null>(null);
+  const { online, ready } = useOnline(sb);
+  const [visits, setVisits] = useState<{ today: number; week: number; month: number } | null>(null);
+
+  useEffect(() => {
+    const load = () =>
+      sb.rpc("visit_overview").then(({ data }) => {
+        if (data) setVisits({ today: data.today.visits, week: data.week.visits, month: data.month.visits });
+      });
+    load();
+    const t = setInterval(load, 60_000);
+    return () => clearInterval(t);
+  }, [sb]);
 
   useEffect(() => {
     if (!ORDERS_ENABLED) return;
@@ -86,6 +99,30 @@ export default function Dashboard() {
       </section>
       )}
 
+      <Link href="/admin/estadisticas" className="group mb-4 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 p-4 text-white shadow-lg shadow-emerald-700/20 transition hover:-translate-y-0.5 sm:p-5">
+        <div className="flex items-center gap-3">
+          <span className="relative flex size-3">
+            <span className="absolute inline-flex size-full animate-ping rounded-full bg-white opacity-75" />
+            <span className="relative inline-flex size-3 rounded-full bg-white" />
+          </span>
+          <div>
+            <p className="text-3xl font-extrabold leading-none tabular-nums">{ready ? online.length : "–"}</p>
+            <p className="mt-1 text-xs font-medium text-white/85">En línea ahora</p>
+          </div>
+        </div>
+        <div className="flex flex-1 flex-wrap gap-x-6 gap-y-2 border-white/25 sm:border-l sm:pl-6">
+          {([["Visitas hoy", visits?.today], ["Esta semana", visits?.week], ["Este mes", visits?.month]] as const).map(([l, v]) => (
+            <div key={l}>
+              <p className="text-xl font-bold leading-none tabular-nums">{v ?? "–"}</p>
+              <p className="mt-1 text-xs text-white/85">{l}</p>
+            </div>
+          ))}
+        </div>
+        <span className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-sm font-semibold text-emerald-800">
+          <LineChart className="size-4" /> Ver estadísticas <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
+        </span>
+      </Link>
+
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
         {cards.map(({ href, label, value, sub, Icon, tone }) => (
           <Link key={href} href={href} className={`group rounded-2xl border border-slate-200 p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:p-5 ${tone ?? "bg-white"}`}>
@@ -107,6 +144,8 @@ export default function Dashboard() {
             ["/admin/galeria", "Subir varias fotos a la vez desde el celular"],
             ["/admin/ajustes", "Actualizar horario, teléfonos y la portada"],
             ["/admin/mensajes", "Responder cotizaciones por WhatsApp con un toque"],
+            ["/admin/estadisticas", "Ver cuántas personas visitan la página, en vivo"],
+            ["/admin/apariencia", "Cambiar el diseño, los colores y la animación del logo"],
           ].map(([href, t]) => (
             <li key={href}><Link href={href} className="flex items-center gap-2 rounded-xl bg-white/70 px-3 py-2.5 hover:bg-white"><ArrowRight className="size-4 text-brand-600" />{t}</Link></li>
           ))}

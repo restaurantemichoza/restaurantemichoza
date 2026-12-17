@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   BarChart3, BookOpen, CalendarDays, ChefHat, CircleAlert, CircleCheck, ClipboardList, ExternalLink, Images, Inbox, KeyRound, LayoutDashboard,
-  LoaderCircle, LogOut, MapPinned, Menu as MenuIcon, Palette, QrCode, Settings, Tag, Users, Wallet, Wine, X,
+  LineChart, LoaderCircle, LogOut, MapPinned, Menu as MenuIcon, Palette, QrCode, Settings, Tag, Users, Wallet, Wine, X,
 } from "lucide-react";
 import { AdminProvider, useAdmin } from "./admin-context";
 import { LoginForm } from "./login-form";
@@ -14,6 +14,7 @@ import { asset } from "@/lib/format";
 import { ROLE_LABEL, type StaffRole } from "@/lib/orders";
 import { getDevice, isPinOnlyEmail, type Module } from "@/lib/pos";
 import { ORDERS_ENABLED } from "@/lib/features";
+import { STAFF_FLAG } from "@/lib/visits";
 
 /** module: pantalla operativa que se habilita por persona; roles: acceso fijo por rol */
 type NavItem = { href: string; label: string; Icon: typeof Inbox; roles: StaffRole[]; module?: Module };
@@ -43,6 +44,7 @@ const ALL_NAV_GROUPS: { title: string; items: NavItem[] }[] = [
     title: "Sitio web",
     items: [
       { href: "/admin", label: "Inicio", Icon: LayoutDashboard, roles: CONTENT },
+      { href: "/admin/estadisticas", label: "Estadísticas", Icon: LineChart, roles: CONTENT },
       { href: "/admin/mensajes", label: "Mensajes", Icon: Inbox, roles: CONTENT },
       { href: "/admin/menus", label: "Menús y platos", Icon: BookOpen, roles: CONTENT },
       { href: "/admin/promociones", label: "Promociones", Icon: Tag, roles: CONTENT },
@@ -112,6 +114,10 @@ function Gate({ children }: { children: React.ReactNode }) {
   const [pinDevice, setPinDevice] = useState(false);
   // Se revisa también al navegar: el equipo se activa justo después de iniciar sesión
   useEffect(() => setPinDevice(!!getDevice()), [session, pathname]);
+  // Este navegador es del personal: sus visitas al sitio no se cuentan en Estadísticas
+  useEffect(() => {
+    if (session) try { localStorage.setItem(STAFF_FLAG, "1"); } catch {}
+  }, [session]);
   // Cierra solo en este equipo (otras tabletas con la misma cuenta siguen abiertas)
   const signOut = () => sb.auth.signOut({ scope: "local" });
   const current = ADMIN_NAV.filter((n) => (n.href === "/admin" ? pathname === "/admin" : pathname.startsWith(n.href))).sort((a, b) => b.href.length - a.href.length)[0];

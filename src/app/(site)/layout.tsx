@@ -6,6 +6,7 @@ import { getMenus, getSettings } from "@/lib/data";
 import { SiteProvider } from "@/lib/live";
 import { buildThemeCss } from "@/lib/themes";
 import { LookSync, PreviewBar, ThemeDecor } from "@/components/site/look";
+import { VisitTracker } from "@/components/site/visit-tracker";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const [settings, menus] = await Promise.all([getSettings(), getMenus()]);
@@ -15,6 +16,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <style dangerouslySetInnerHTML={{ __html: buildThemeCss() }} />
       <Intro look={{ theme: settings.theme ?? "clasico", intro: settings.intro_style ?? "auto", decor: settings.theme_decor !== false, layout: settings.layout ?? "auto" }} />
       <LookSync />
+      <VisitTracker />
       <ThemeDecor />
       <PreviewBar />
       <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-amber focus:px-4 focus:py-2 focus:text-ink">
