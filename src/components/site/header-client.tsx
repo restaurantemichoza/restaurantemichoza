@@ -72,10 +72,10 @@ export function HeaderClient({ phone, whatsapp, s }: { phone: string | null; wha
           </div>
         </L>
         <div className="hdr-act flex items-center gap-2">
-          <span className="hidden items-center sm:flex">
+          <span className="hidden items-center sm:flex lg:hidden xl:flex">
             <SocialIcons s={s} className="hdr-soc text-cream/80 hover:text-amber" />
           </span>
-          <a href={telHref(phone)} className="hidden items-center gap-2 rounded-full px-3 py-2 text-sm text-cream/80 transition hover:text-amber md:flex">
+          <a href={telHref(phone)} className="hidden items-center gap-2 whitespace-nowrap rounded-full px-3 py-2 text-sm text-cream/80 transition hover:text-amber md:flex lg:hidden xl:flex">
             <Phone className="size-4" /> {phone}
           </a>
           <a
