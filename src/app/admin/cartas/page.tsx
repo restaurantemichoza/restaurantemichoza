@@ -215,8 +215,8 @@ function CartaCard({ c, busy, disabled, onImport, onMove, onRemove, onToggle, on
             <Button variant="secondary" onClick={download} className="w-full"><Download className="size-4" /> Descargar QR</Button>
             <Button variant="secondary" onClick={onPrint} className="w-full"><Printer className="size-4" /> Imprimir QR</Button>
             {BUILT.includes(c.slug) && OLD_QR[c.slug] && (
-              <a href={asset(`/cartas/${c.slug}/qr-original.jpg`)} download={`QR-original-${c.slug}.jpg`} className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl px-3 text-center text-sm font-semibold text-brand-700 hover:bg-brand-50">
-                <Download className="size-4" /> QR original (el impreso)
+              <a href={asset(`/cartas/${c.slug}/qr-original.jpg`)} download={`QR-original-${c.slug}.jpg`} title="Descargar la imagen original del QR que ya está impreso" className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl px-3 text-center text-sm font-semibold text-brand-700 hover:bg-brand-50">
+                <Download className="size-4" /> QR original
               </a>
             )}
           </div>
