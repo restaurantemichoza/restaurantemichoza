@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import QRCode from "qrcode";
-import { ArrowLeft, ArrowRight, Download, LoaderCircle, ExternalLink, FileUp, ImagePlus, Info, Plus, Printer, QrCode, Trash2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Download, LoaderCircle, ExternalLink, FileUp, ImagePlus, Info, Plus, Printer, QrCode, Trash2, X } from "lucide-react";
 import { useAdmin } from "@/components/admin/admin-context";
 import { useUploader } from "@/components/admin/image-field";
 import { Badge, Button, Field, Modal, PageHeader, Spinner, Toggle, inputCls } from "@/components/admin/ui";
@@ -20,6 +20,9 @@ const OLD_QR: Record<string, string[]> = {
   "ta-rico": ["/menu-ta-rico/", "/elementor-236/"],
   runway: ["/menu-runway-2/"],
 };
+
+/** El QR de cada carta: si ya tenía uno impreso, se usa la misma dirección, así el código es el mismo de siempre */
+const qrUrl = (slug: string) => (OLD_QR[slug] ? `${SITE}${OLD_QR[slug][0]}` : cartaUrl(slug));
 
 type Progress = { slug: string; text: string } | null;
 
@@ -184,7 +187,7 @@ function CartaCard({ c, busy, disabled, onImport, onMove, onRemove, onToggle, on
   const [qr, setQr] = useState<string>("");
   const replaceRef = useRef<HTMLInputElement>(null);
   const appendRef = useRef<HTMLInputElement>(null);
-  const url = cartaUrl(c.slug);
+  const url = qrUrl(c.slug);
   useEffect(() => {
     QRCode.toDataURL(url, { errorCorrectionLevel: "H", margin: 1, width: 360, color: { dark: "#1c140d", light: "#ffffff" } }).then(setQr, () => {});
   }, [url]);
@@ -211,6 +214,11 @@ function CartaCard({ c, busy, disabled, onImport, onMove, onRemove, onToggle, on
           <div className="grid flex-1 content-start gap-2 lg:flex-none">
             <Button variant="secondary" onClick={download} className="w-full"><Download className="size-4" /> Descargar QR</Button>
             <Button variant="secondary" onClick={onPrint} className="w-full"><Printer className="size-4" /> Imprimir QR</Button>
+            {BUILT.includes(c.slug) && OLD_QR[c.slug] && (
+              <a href={asset(`/cartas/${c.slug}/qr-original.jpg`)} download={`QR-original-${c.slug}.jpg`} className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl px-3 text-center text-sm font-semibold text-brand-700 hover:bg-brand-50">
+                <Download className="size-4" /> QR original (el impreso)
+              </a>
+            )}
           </div>
         </div>
 
@@ -224,7 +232,7 @@ function CartaCard({ c, busy, disabled, onImport, onMove, onRemove, onToggle, on
               </h2>
               <p className="mt-0.5 break-all text-xs text-slate-500"><QrCode className="mr-1 inline size-3.5" />{url.replace(/^https?:\/\//, "")}</p>
               {OLD_QR[c.slug] && (
-                <p className="mt-0.5 text-xs text-slate-500">QR impreso anterior: {OLD_QR[c.slug].map((p) => <code key={p} className="mr-1 rounded bg-slate-100 px-1">{p}</code>)}</p>
+                <p className="mt-1 inline-flex items-center gap-1 rounded-md bg-green-50 px-2 py-0.5 text-xs font-medium text-green-700"><Check className="size-3.5" /> Es el mismo QR de la carta impresa. No hay que reimprimir.</p>
               )}
             </div>
             <a href={asset(BUILT.includes(c.slug) ? `/carta/${c.slug}/` : `/carta/?c=${c.slug}`)} target="_blank" rel="noopener" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 shadow-sm hover:bg-slate-50">
@@ -313,12 +321,12 @@ async function qrPoster(c: Carta): Promise<string> {
   ctx.font = "500 40px Inter, system-ui, sans-serif"; ctx.fillStyle = "#7a5a3a"; ctx.fillText(c.title, W / 2, 470);
   // QR
   const qrCanvas = document.createElement("canvas");
-  await QRCode.toCanvas(qrCanvas, cartaUrl(c.slug), { errorCorrectionLevel: "H", margin: 0, width: 820, color: { dark: "#1c140d", light: "#ffffff" } });
+  await QRCode.toCanvas(qrCanvas, qrUrl(c.slug), { errorCorrectionLevel: "H", margin: 0, width: 820, color: { dark: "#1c140d", light: "#ffffff" } });
   ctx.drawImage(qrCanvas, (W - 820) / 2, 540);
   ctx.font = "500 30px Inter, system-ui, sans-serif"; ctx.fillStyle = "#555";
   ctx.fillText("Abra la cámara de su celular y apunte al código", W / 2, 1440);
   ctx.font = "600 30px Inter, system-ui, sans-serif"; ctx.fillStyle = "#1c140d";
-  ctx.fillText(cartaUrl(c.slug).replace(/^https?:\/\//, "").replace(/\/$/, ""), W / 2, 1500);
+  ctx.fillText(qrUrl(c.slug).replace(/^https?:\/\//, "").replace(/\/$/, ""), W / 2, 1500);
   return canvas.toDataURL("image/png");
 }
 
