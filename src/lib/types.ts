@@ -148,3 +148,20 @@ export type Message = {
   status: "nuevo" | "leido" | "respondido" | "archivado";
   created_at: string;
 };
+
+/** Canción subida como archivo a una lista de reproducción */
+export type Track = { title: string; path: string };
+
+/** Lista de reproducción de la página: enlace (Spotify/YouTube) o canciones propias */
+export type Playlist = {
+  id: string;
+  name: string;
+  kind: "link" | "files";
+  url: string | null;
+  tracks: Track[];
+  active: boolean;
+  autoplay: boolean;
+  shuffle: boolean;
+  sort: number;
+  updated_at?: string;
+};

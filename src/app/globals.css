@@ -881,3 +881,14 @@ html[data-layout="retro"] .menu-thumb { border-radius: 999px; border: 3px solid 
 .carta-overlay { position: fixed; inset: 0; background: #0e0a07; color: #fff; }
 @media (prefers-reduced-motion: reduce) { .carta-turn-next, .carta-turn-prev, .carta-out, .carta-in { animation-duration: .01s; } }
 }
+
+/* Música de la página: ecualizador animado */
+@layer components {
+  .music-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; width: 14px; flex-shrink: 0; }
+  .music-eq i { display: block; width: 3px; height: 4px; border-radius: 2px; background: var(--color-amber); }
+  .music-eq-on i { animation: music-eq 0.9s ease-in-out infinite; }
+  .music-eq-on i:nth-child(2) { animation-delay: -0.3s; }
+  .music-eq-on i:nth-child(3) { animation-delay: -0.6s; }
+  @keyframes music-eq { 0%, 100% { height: 4px; } 50% { height: 14px; } }
+  @media (prefers-reduced-motion: reduce) { .music-eq-on i { animation: none; height: 10px; } }
+}

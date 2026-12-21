@@ -7,6 +7,7 @@ import { SiteProvider } from "@/lib/live";
 import { buildThemeCss } from "@/lib/themes";
 import { LookSync, PreviewBar, ThemeDecor } from "@/components/site/look";
 import { VisitTracker } from "@/components/site/visit-tracker";
+import { MusicPlayer } from "@/components/site/music-player";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const [settings, menus] = await Promise.all([getSettings(), getMenus()]);
@@ -26,6 +27,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <main id="contenido">{children}</main>
       <Footer />
       <MobileBar />
+      <MusicPlayer />
     </SiteProvider>
   );
 }

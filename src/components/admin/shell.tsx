@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   BarChart3, BookOpen, CalendarDays, ChefHat, CircleAlert, CircleCheck, ClipboardList, ExternalLink, Images, Inbox, KeyRound, LayoutDashboard,
-  LineChart, LoaderCircle, LogOut, MapPinned, Menu as MenuIcon, Palette, QrCode, Settings, Tag, Users, Wallet, Wine, X,
+  LineChart, Music2, LoaderCircle, LogOut, MapPinned, Menu as MenuIcon, Palette, QrCode, Settings, Tag, Users, Wallet, Wine, X,
 } from "lucide-react";
 import { AdminProvider, useAdmin } from "./admin-context";
 import { LoginForm } from "./login-form";
@@ -48,6 +48,7 @@ const ALL_NAV_GROUPS: { title: string; items: NavItem[] }[] = [
       { href: "/admin/mensajes", label: "Mensajes", Icon: Inbox, roles: CONTENT },
       { href: "/admin/menus", label: "Menús y platos", Icon: BookOpen, roles: CONTENT },
       { href: "/admin/cartas", label: "Cartas del QR", Icon: QrCode, roles: CONTENT },
+      { href: "/admin/musica", label: "Música", Icon: Music2, roles: CONTENT },
       { href: "/admin/promociones", label: "Promociones", Icon: Tag, roles: CONTENT },
       { href: "/admin/eventos", label: "Eventos", Icon: CalendarDays, roles: CONTENT },
       { href: "/admin/areas", label: "Espacios", Icon: MapPinned, roles: CONTENT },
