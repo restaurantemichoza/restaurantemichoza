@@ -190,7 +190,7 @@ function ListCard({ l, busy, onPlay, onStop, onSave, onRemove }: {
           </Field>
           {url && !info && <p className="text-sm font-medium text-red-600">No reconocemos este enlace. Copie el enlace de una lista de Spotify o de YouTube.</p>}
           {info && (
-            <iframe title={`Vista previa: ${l.name}`} src={info.embed} className="block w-full rounded-xl border-0 bg-slate-100" style={{ height: info.height === 352 ? 232 : info.height }}
+            <iframe title={`Vista previa: ${l.name}`} src={info.embed} className="block w-full rounded-xl border-0 bg-slate-100" style={{ height: info.provider === "spotify" ? 152 : info.height }}
               allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" />
           )}
         </div>

@@ -73,12 +73,12 @@ function LinkPlayer({ list }: { list: Playlist }) {
       <button
         type="button"
         onClick={() => { setLoaded(true); setOpen((o) => !o); }}
-        className="flex h-12 items-center gap-2 rounded-full border border-amber/40 bg-night/90 pl-3 pr-4 text-sm font-semibold text-cream shadow-xl backdrop-blur-xl transition hover:border-amber"
+        className="flex h-12 items-center gap-2 rounded-full border border-amber/40 bg-night/90 px-2 text-sm sm:pl-3 sm:pr-4 font-semibold text-cream shadow-xl backdrop-blur-xl transition hover:border-amber"
         aria-expanded={open}
         aria-label={`Música: ${list.name}`}
       >
         <span className="grid size-8 place-items-center rounded-full bg-amber text-ink"><Music2 className="size-4" /></span>
-        <span className="max-w-[9.5rem] truncate">{list.name}</span>
+        <span className="hidden max-w-[9.5rem] truncate sm:inline">{list.name}</span>
       </button>
     </div>
   );
@@ -136,7 +136,7 @@ function FilesPlayer({ list }: { list: Playlist }) {
         onPause={() => setPlaying(false)}
         onPlay={() => setPlaying(true)}
       />
-      <div className="flex items-center gap-1 rounded-full border border-amber/40 bg-night/92 p-1.5 pr-2 text-cream shadow-xl backdrop-blur-xl">
+      <div className="flex items-center gap-1 rounded-full border border-amber/40 bg-night/92 p-1.5 pr-2.5 text-cream shadow-xl backdrop-blur-xl">
         <button
           type="button"
           onClick={() => (playing ? pause() : (play(), (() => { try { sessionStorage.removeItem(MUSIC_OFF_KEY); } catch {} })()))}
@@ -147,7 +147,7 @@ function FilesPlayer({ list }: { list: Playlist }) {
         </button>
         <button type="button" onClick={() => setOpen((o) => !o)} className="flex min-w-0 items-center gap-2 rounded-full px-2 py-1 text-left" aria-expanded={open} aria-label="Ver controles de música">
           <Equalizer on={playing} />
-          <span className="min-w-0 leading-tight">
+          <span className={`min-w-0 leading-tight ${open ? "" : "hidden sm:block"}`}>
             <span className="block max-w-[8.5rem] truncate text-[0.8rem] font-semibold sm:max-w-[12rem]">{playing ? track.title : list.name}</span>
             <span className="block text-[0.65rem] uppercase tracking-[0.14em] text-amber">{playing ? list.name : "Música"}</span>
           </span>
