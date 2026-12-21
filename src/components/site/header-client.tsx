@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import { LockKeyhole, Menu, Phone, X } from "lucide-react";
 import { NAV } from "./nav-links";
 import { ThemeToggle } from "./theme-toggle";
-import { AdminShortcut } from "./admin-shortcut";
 import { L } from "./layout-variant";
 import { telHref, waHref } from "@/lib/format";
 import { WhatsAppIcon } from "@/components/ui/brand-icons";
@@ -86,7 +85,6 @@ export function HeaderClient({ phone, whatsapp, s }: { phone: string | null; wha
           >
             <WhatsAppIcon className="size-4" /> Reservar
           </a>
-          <AdminShortcut />
           <ThemeToggle />
           <button
             type="button"
